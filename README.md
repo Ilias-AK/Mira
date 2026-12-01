@@ -62,3 +62,16 @@ powershell -ExecutionPolicy Bypass -File .\mira\eval_mira.ps1      # самоп�
 ```
 
 История ранних экспериментов с генератором — в `docs/ARENA_HISTORY.md`.
+
+## Обучение нейросети тем на другом компьютере или в Colab
+
+Основная модель (`runs/main/dialogue/best.pt`, 247 МБ) лежит частями на ветке `base-model` и скачивается командой
+`python scripts/fetch_base_model.py` с проверкой SHA-256.
+
+- **Windows с видеокартой NVIDIA:** `scripts\bootstrap_lenovo.ps1 -Cuda cu128` (RTX 50 — только `cu128`), затем
+  `scripts\train_and_compare.ps1 -Seed 7 -Tag pc5060`. Скрипт обучит модель, прогонит закрытые тесты и соберёт архив.
+- **Google Colab:** [открыть ноутбук](https://colab.research.google.com/github/Ilias-AK/mira/blob/main/notebooks/mira_colab_train.ipynb),
+  выбрать GPU и «Выполнить все».
+
+Рабочую модель `runs/mira_intent` эти скрипты не заменяют: новая ставится, только если лучше на закрытых тестах.
+
