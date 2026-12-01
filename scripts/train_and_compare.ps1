@@ -1,4 +1,4 @@
-# Обучить нейросеть тем Миры и сравнить со старой — одной командой (Windows, после bootstrap_lenovo.ps1).
+﻿# Обучить нейросеть тем Миры и сравнить со старой — одной командой (Windows, после bootstrap_lenovo.ps1).
 # Скачивает основную модель с GitHub, если её нет, обучает с заданным seed, гоняет закрытые тесты
 # и собирает архив результатов. Рабочую модель runs\mira_intent НЕ заменяет.
 #   ПК с RTX 5060:  powershell -ExecutionPolicy Bypass -File scripts\train_and_compare.ps1 -Seed 7  -Tag pc5060
