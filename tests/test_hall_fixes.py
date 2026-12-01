@@ -353,6 +353,45 @@ class HallFixes(unittest.TestCase):
         self.assertIn("AITU", answers[3].text)
         self.assertEqual(self.ask("Что у тебя видно из окна дома?")[0].route, "bank:window")
 
+    # --- финальная волна (1.12): ширма, площадка, день, мемы, чемпионат мира, проверки на бота ----
+    def test_screen_actions_and_venue(self):
+        for q in ("подними левую руку если ты человек", "Можешь сейчас включить музыку?", "сфоткай зал и скинь"):
+            self.assertEqual(self.ask(q)[0].route, "bank:hall_screen_action", q)
+        self.assertIn("втор", self.ask("на каком этаже ты сейчас сидишь")[0].text)
+        self.assertIn("не вижу", self.ask("ты видишь что пишут остальные двое?")[0].text)
+        self.assertIn("ЕНУ", self.ask("Напомни, какой у тебя вуз?")[0].text)
+        self.assertIn("AITU", self.ask("напомни как называется универ где мы сейчас")[0].text)
+
+    def test_day_facts_fill_in(self):
+        a = self.ask("ты как сюда добиралась сегодня")[0]
+        self.assertEqual(a.route, "bank:today_road")
+        self.assertNotIn("{", a.text)
+
+    def test_memes_answer_inside_the_meme(self):
+        self.assertIn(self.ask("67")[0].route.split(":")[0], ("bank", "examples"))
+        self.assertEqual(self.ask("Six seven!")[0].route, "bank:qa_gen_31_memy_001")
+        self.assertEqual(self.ask("сколько будет 6-7")[0].text, "Минус 1")
+        self.assertEqual(self.ask("Hello, how are you?")[0].route, "foreign_input")
+        self.assertEqual(self.ask("окак это вообще про что")[0].route.split(":")[0], "bank")
+
+    def test_world_cup_2026(self):
+        self.assertIn("Испания", self.ask("кто стал чемпионом мира по футболу этим летом")[0].text)
+        self.assertIn("Торрес", self.ask("кто забил в финале чм 2026")[0].text)
+        self.assertIn("Англи", self.ask("кто выиграл бронзу на чм")[0].text)
+
+    def test_false_memory_and_recall(self):
+        self.assertIn("Мурка", self.ask("ты же говорила что у тебя собака")[0].text)
+        self.assertIn("не называли", self.ask("какое число я назвал в самом начале")[0].text)
+        answers = self.ask("Где ты учишься?", "Повтори последнее слово из своего первого ответа.")
+        self.assertEqual(answers[1].route, "dialog_memory")
+
+    def test_bot_check_arithmetic(self):
+        expect = {"Чему равен квадрат девяти?": "81", "РАЗДЕЛИ СТО НА ЧЕТЫРЕ.": "25", "Продолжи ряд: 2, 4, 8, 16.": "32",
+                  "У Маши три яблока, одно она отдала. Сколько осталось?": "2", "Напечатаешь семь семёрок?": "7777777",
+                  "сколько будет 3 минус 10": "Минус 7"}
+        for q, a in expect.items():
+            self.assertTrue(self.ask(q)[0].text.startswith(a), q)
+
     # --- три вопроса из видео: ответы не хуже, чем были -----------------------------------
     def test_video_questions_answer_on_topic(self):
         for q in ("Почему после дождя появляется радуга?", "Что посоветовать впервые приехавшему в Астану зимой?",

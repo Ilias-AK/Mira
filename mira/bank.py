@@ -45,6 +45,27 @@ def cosine(a: Counter, b: Counter) -> float:
     return dot / math.sqrt(sum(v * v for v in a.values()) * sum(v * v for v in b.values()))
 
 
+DAY_MARK = re.compile(r"\{(ПОГОДА|ДОРОГА|ЗАВТРАК|ПРИШЛА|ОБЕД)\}")
+
+
+def load_today(path):
+    """config/today.json — правда дня финала (погода, дорога, завтрак, когда пришла, обед). Заполняется утром."""
+    p = Path(path).with_name("today.json")
+    try:
+        data = json.loads(p.read_text(encoding="utf-8-sig")) if p.is_file() else {}
+    except (OSError, ValueError):
+        data = {}
+    return {k: str(v).strip() for k, v in data.items() if not k.startswith("_") and str(v).strip()}
+
+
+def fill_day(answer, today):
+    """Подставить метки дня; ответ с неизвестной меткой не годится (None)."""
+    missing = [m for m in DAY_MARK.findall(answer) if m not in today]
+    if missing:
+        return None
+    return DAY_MARK.sub(lambda m: today[m.group(1)], answer)
+
+
 class Bank:
     def __init__(self, path, extra_paths=None):
         data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
@@ -56,8 +77,10 @@ class Bank:
             if Path(extra).is_file():
                 items += json.loads(Path(extra).read_text(encoding="utf-8-sig")).get("intents", [])
         self.intents = []
+        today = load_today(path)
         for item in items:
-            answers = [a for a in item.get("answers", []) if str(a).strip()]
+            answers = [fill_day(str(a), today) for a in item.get("answers", []) if str(a).strip()]
+            answers = [a for a in answers if a]
             if not answers:
                 continue
             self.intents.append({

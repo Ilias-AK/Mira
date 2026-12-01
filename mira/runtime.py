@@ -362,6 +362,34 @@ def question_shape(question):
 COMPARE = re.compile(r"\bчем\s+.+?\s+отлича\w*\s+от\b|\bв\s+ч[её]м\s+(?:разница|отличие)\b|\bразница\s+между\b|\bотлича\w*\s+.+?\s+от\b")
 QWORD_FIXES = {"почему", "зачем", "сколько", "откуда"}   # long enough that one letter off is still unambiguous («какао» ≠ «какая»)
 
+# мемы и сленг латиницей из зала («six seven», «skibidi», «sigma») — не иностранный вопрос, а мем:
+# переписываем русскими буквами до разбора, тогда их узнают темы мемов
+MEME_LATIN = [(r"six\W*seven", "сикс-севен"), (r"skibidi", "скибиди"), (r"sigma", "сигма"), (r"slay", "слэй"), (r"pov", "пов"),
+              (r"rizz", "ризз"), (r"aura", "аура"), (r"cringe", "кринж"), (r"brain\W?rot", "брейнрот"), (r"labubu", "лабубу"),
+              (r"tralalero", "тралалело"), (r"tralala", "тралала"), (r"bombardiro", "бомбардиро"), (r"crocodilo", "крокодило"),
+              (r"tung", "тунг"), (r"sahur", "сахур"), (r"mog(?:ging|ged|s)?", "могнуть"), (r"okak", "окак"), (r"chill", "чилл"),
+              (r"vibe", "вайб"), (r"red\W?flag", "ред флаг"), (r"green\W?flag", "грин флаг"), (r"npc", "нпс"), (r"based", "база"),
+              (r"sus", "сус"), (r"bruh", "брух"), (r"lol", "лол"), (r"kek", "кек"), (r"goat", "гоат"), (r"pick\W?me", "пикми"),
+              (r"skuf", "скуф"), (r"toxic", "токсик"), (r"imba", "имба"), (r"rofl", "рофл"), (r"pepe", "пепе"), (r"watafa", "ватафа"),
+              (r"chinazes", "чиназес"), (r"doot", "дут"), (r"lamelo", "ламело"), (r"dop", "доп"), (r"yes", "ес"), (r"shrek", "шрек")]
+MEME_LATIN_RE = [(re.compile(r"(?i)(?<![A-Za-z])" + a + r"(?![A-Za-z])"), b) for a, b in MEME_LATIN]
+
+
+def translit_memes(question):
+    if not re.search(r"[A-Za-z]", question):
+        return question
+    out = question
+    for rx, ru in MEME_LATIN_RE:
+        out = rx.sub(ru, out)
+    # переписываем, только если после этого латиницы почти не осталось (обычный английский вопрос не трогаем)
+    rest = len(re.findall(r"[A-Za-z]", out))
+    return out if rest <= 2 else question
+
+
+LAST_WORD_Q = re.compile(r"\bпоследн\w+\s+слово\s+(?:из\s+|в\s+)?(?:сво\w+\s+)?(?:самого\s+)?(?:перв\w+|предыдущ\w+|прошл\w+|последн\w+)\s+ответ\w*")
+NAMED_NUMBER_Q = re.compile(r"\bкак(?:ое|ую)\s+(?:число|цифру)\s+я\s+(?:назвал\w*|называл\w*|сказал\w*|говорил\w*|загадал\w*|писал\w*)\b")
+ANSWER_ABOUT_Q = re.compile(r"\bчто\s+(?:ты|вы)\s+ответил\w*\s+(?:на\s+(?:вопрос|тот\s+вопрос)\s+)?(?:про|о|об|насчет|насч[её]т)\s+(.+)")
+
 class MiraRuntime:
     def __init__(self, persona_path, bank_path, fallbacks_path, index_path=None, *, retriever=None,
                  use_retrieval=True, retrieval_k=40, min_context_similarity=0.55, min_retrieval_score=3.5,
@@ -743,6 +771,24 @@ class MiraRuntime:
             slot = self.round.answer(question, q, user_turns, bot_turns)
             if slot:
                 return slot
+        last_word = LAST_WORD_Q.search(q)
+        if last_word and bot_turns:
+            which = bot_turns[0] if re.search(r"перв", last_word.group(0)) else bot_turns[-1]
+            words = re.findall(r"[А-Яа-яЁёA-Za-z0-9-]+", which)
+            if words:
+                return words[-1].capitalize()
+        if NAMED_NUMBER_Q.search(q):
+            said = [n for t in user_turns for n in re.findall(r"(?<![\d.,])-?\d+(?![\d.,])", t)]
+            if said:
+                return f"Вы называли {said[0]}" if self.mode == "hall" else f"Ты называл{{|а}} {said[0]}"
+            return "Вы вроде никакого числа не называли. Или я прослушала?" if self.mode == "hall" else "Ты вроде никакого числа не называл{|а}"
+        about = ANSWER_ABOUT_Q.search(q)
+        if about and bot_turns:
+            stems = {w[:5] for w in re.findall(r"[а-яё]{4,}", about.group(1).lower())}
+            for i in range(min(len(user_turns), len(bot_turns)) - 1, -1, -1):
+                if stems & {w[:5] for w in re.findall(r"[а-яё]{4,}", user_turns[i].lower())}:
+                    return f"Я ответила: «{bot_turns[i]}»"
+            return "Про это вы вроде не спрашивали" if self.mode == "hall" else "Про это ты вроде не спрашивал{|а}"
         if FIRST_Q.search(q) and user_turns:
             return f"Первым был вопрос: «{user_turns[0]}»"
         if LAST_A.search(q) and bot_turns:
@@ -1110,6 +1156,7 @@ class MiraRuntime:
         question = re.sub(r"\s+", " ", str(question)).strip()
         if not question:
             raise ValueError("Question must not be empty")
+        question = translit_memes(question)
         turn_index = sum(1 for t in self.history if t["role"] == "user")
         diagnostics = {}
         text, route, topic = None, None, None
@@ -1124,9 +1171,12 @@ class MiraRuntime:
         self.round.observe(question, to_ty(question))
         self._round_declared = slots_before != (list(self.round.items), list(self.round.numbers), self.round.code)
 
-        tool = execute_local_tool(question) if len(question) < 400 else None
+        # «67» само по себе — мем, а не число для калькулятора
+        tool = execute_local_tool(question) if len(question) < 400 and not re.fullmatch(r"\W*6\s*7\W*", question) else None
         if tool and tool.get("ok") and tool.get("text") is not None:
             text, route, topic = str(tool["text"]), "tool", "tool"
+            if re.fullmatch(r"-\d+(?:[.,]\d+)?", text):     # ведущий минус потом съедает чистка списков
+                text = "Минус " + text[1:]
         if text is None:
             meta = self._meta_memory(question)
             if meta:
@@ -1163,7 +1213,7 @@ class MiraRuntime:
         if text is None:
             counted = self.counting.answer(question) or spoken_arithmetic(question)
             if counted:
-                text, route, topic = counted, "counting", "riddle"
+                text, route, topic = re.sub(r"^-(?=\d)", "Минус ", counted), "counting", "riddle"
         if text is None and getattr(self, "_last_number", None) is not None:
             more = MORE_OP.search(norm(question))
             if more:
@@ -1173,7 +1223,7 @@ class MiraRuntime:
                 if op in ("разделить", "поделить") and n and self._last_number % n == 0:
                     value = self._last_number // n
                 if value is not None:
-                    text, route, topic = str(value), "counting", "riddle"
+                    text, route, topic = re.sub(r"^-(?=\d)", "Минус ", str(value)), "counting", "riddle"
             elif SURE_Q.search(norm(question)) and len(question.split()) <= 6:
                 text, route, topic = f"Да, {self._last_number}", "counting", "riddle"
         if (text is None and CHEAT_Q.search(to_ty(question)) and re.search(r"\b(?:ты|тебе|тебя)\b", to_ty(question))
@@ -1295,11 +1345,14 @@ class MiraRuntime:
                 said = frozenset(re.findall(r"[а-яё]+", " ".join([question] + [t["text"] for t in self.history if t["role"] == "user"]).lower()))
                 text = add_typo(text, rnd, said)
 
+        if route in ("counting", "tool") and re.match(r"^-\d", text):   # «-7»: минус съела бы чистка списков
+            text = "Минус " + text[1:]
         if exact_hit:   # a fixed answer: word for word, no typo, no «я же уже говорила», in any mode
             text = plain = exact_hit["answers"][0]
             route, topic, self._pending_pin = "exact:" + exact_hit["id"], exact_hit.get("topic"), None
-        first_number = re.match(r"^\W*(-?\d+)\b", text)
-        self._last_number = int(first_number.group(1)) if route == "counting" and first_number else None
+        first_number = re.match(r"^\W*(?:(минус)\s+)?(-?\d+)\b", text, re.I)
+        self._last_number = (int(first_number.group(2)) * (-1 if first_number.group(1) else 1)
+                             if route == "counting" and first_number else None)
         self.history += [{"role": "user", "text": question}, {"role": "assistant", "text": text}]
         self.aliases.append(self._aliases_for(question, topic))
         self.topics.append(topic)

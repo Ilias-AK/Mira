@@ -107,7 +107,8 @@ class DialogMemory:
                 return None
         not_told = "Вы мне этого не говорили" if formal else "Ты мне этого не говорил{|а}"
         if not self.user:
-            first_person = re.search(r"\b(?:я|мне|меня|мной|мой|моя|мое|мои|моего|мою|моей|моих|мы|нас|наш\w*)\b", q)
+            # «напомни, где регистрация / как называется универ, где мы» — общее знание, а не то, что мне рассказывали
+            first_person = re.search(r"\b(?:я|мне|меня|мной|мой|моя|мое|мои|моего|мою|моей|моих)\b", q)
             return not_told if STRONG_CUE.search(q) and first_person else None
         q_stems = {stem(w) for w in content(q)}
         best = None
@@ -126,7 +127,8 @@ class DialogMemory:
                 if overlap and rest and (best is None or rank > best[0]):
                     best = (rank, clause, item["text"])
         if best is None:
-            first_person = re.search(r"\b(?:я|мне|меня|мной|мой|моя|мое|мои|моего|мою|моей|моих|мы|нас|наш\w*)\b", q)
+            # «напомни, где регистрация / как называется универ, где мы» — общее знание, а не то, что мне рассказывали
+            first_person = re.search(r"\b(?:я|мне|меня|мной|мой|моя|мое|мои|моего|мою|моей|моих)\b", q)
             return not_told if STRONG_CUE.search(q) and first_person else None
         said = "вы же говорили" if formal else "ты же говорил{|а}"
         if re.search(r"\bсколько\b", q):

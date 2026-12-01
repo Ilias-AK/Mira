@@ -164,6 +164,65 @@ def build(paths):
     return intents, dropped, examples_dropped
 
 
+MEME_SPECIAL = {"67": [r"(?<![\d.,])6\s*[-–—]?\s*7(?![\d.,])", r"\bшесть\W{0,3}семь\b", r"\bсикс\W{0,3}севен\b"],
+                "база": [r"\bбаза\b(?!\s+данн)"], "ватафа": [r"\bватаф\w*"], "чилить": [r"\bчил(?:ить|ю|им|ишь|ит|ил\w*|л\w*)\b"],
+                "Лабубу": [r"\bлабуб\w*"], "Черемша": [r"\bчеремш\w*"], "нормис": [r"\bнормис\w{0,3}\b"],
+                "Колобок из Последнего богатыря": [r"\bколоб\w*"], "пингвин-нигилист": [r"\bпингвин\w*\W{0,3}нигил\w*", r"\bпингвин\w*.{0,40}\b(?:гор\w*|уход\w*|для\s+чего)"],
+                "Холанд-викинг": [r"\bхоланд\w*"]}
+SLANG = {"кринж", "рофл", "имба", "база", "сигма", "скуф", "альтушка", "пикми", "нормис", "вайб", "ред флаг", "грин флаг",
+         "чиназес", "душнила", "токсик", "чилить"}
+SLANG_ASK = r"(?:(?:что\s+(?:значит|такое|означает)|кто\s+так\w+|знаешь|переведи\w*|объясни\w*|это\s+что)\W+(?:\w+\W+){0,3}%s|%s\W+(?:это\s+)?(?:что|кто)\b|^\W*%s\W*$)"
+MEME_ASK = re.compile(r"^(?:что значит|объясни мем|ты знаешь мем|слышала про|подхвати фразу|что ответишь на|что такое)\b", re.I)
+
+
+def meme_pattern(name):
+    """Регэксп по названию мема: «Сам решу-у» -> \bсам\W{0,3}реш\w{0,3}. Сленговое слово — только в вопросе
+    «что значит / кто такой / знаешь X» или само по себе, чтобы «ты душнила?» не получил определение."""
+    if name in MEME_SPECIAL:
+        pats = MEME_SPECIAL[name]
+    else:
+        words = re.findall(r"[а-яёa-z0-9]+", name.lower().replace("ё", "е"))
+        if not words or sum(len(w) for w in words) < 4:
+            return []
+        parts = [re.escape(w[:-1] if len(w) > 5 else w) + (r"\w{0,3}" if len(w) > 3 else r"\b") for w in words]
+        pats = [r"\b" + r"(?:\W{1,3}\w+){0,1}?\W{0,3}".join(parts)]
+    if name.lower() in SLANG:
+        core = pats[0].lstrip("\\b") if pats[0].startswith("\\b") else pats[0]
+        core = r"\b" + core
+        pats = [SLANG_ASK % (core, core, core)]
+    return pats
+
+
+# словарные пояснения у мемов (не у сленга): основной ответ должен быть «изнутри мема», пояснение — только на «А почему?»
+MEME_GLOSS_START = ("Лев всё делает", "Детская песенка", "Итальянский брейнрот", "Та самая зубастая", "Шоколад с модной",
+                    "Это вздох вместо", "Универсальный ответ", "Пингвин идёт от стаи", "Тигр в болоте", "Так можно закончить",
+                    "Вежливый ответ, когда", "Бульдог-серфер", "Заяц с головой", "Нейросетевые", "Грустно-милый",
+                    "Тредс стал", "Классика для момента", "Существо для", "За столом.", "Братан.")
+SLANG_FIX = {"Того, кто портит веселье лишними придирками.": "Человек, который портит веселье лишними придирками. Я иногда сама такая на парах.",
+             "Человека, после общения с которым постоянно неприятно.": "Человек, после общения с которым всегда неприятный осадок."}
+
+
+def add_meme_patterns(intents):
+    """Мемы узнаются по названию в любом вопросе («окак это вообще про что», «ну что, 67 или как»):
+    паттерн ставится теме, где есть «Что значит «X»?» / «Подхвати фразу «X»?». Приоритет 2 — выше старых тем банка."""
+    seen = set()
+    for item in intents:
+        if item.get("file") != "hall_qa_gen_31_memy.txt" or item.get("after"):
+            continue
+        names = [m for q in item["examples"] if MEME_ASK.search(q) for m in re.findall(r"«([^»]{1,40})»", q)]
+        if not names or names[0].lower() in seen:
+            continue
+        seen.add(names[0].lower())
+        pats = meme_pattern(names[0])
+        if pats:
+            item["patterns"], item["priority"], item["meme"] = pats, 2, names[0]
+            inside = [a for a in item["answers"] if not a.startswith(MEME_GLOSS_START)]
+            item["answers"] = [SLANG_FIX.get(a, a) for a in (inside or item["answers"])]
+            if names[0] == "67":
+                item["not"] = [r"\bсколько\b", r"\bбудет\b", r"[+*/=×÷]", r"\b(?:плюс|минус|умнож\w*|раздел\w*|прибав\w*|отним\w*)\b"]
+    return intents
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--pattern", default=str(HERE / "data/team_raw/hall_qa_gen_*.txt"))
@@ -172,6 +231,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     paths = sorted(glob.glob(args.pattern))
     intents, dropped, examples = build(paths)
+    intents = add_meme_patterns(intents)
     Path(args.out).write_text(json.dumps({
         "_note": "Сгенерированные темы (разрешение организаторов, 26.11.2026). Собирается из data/team_raw/hall_qa_gen_*.txt "
                  "командой python -m mira.gen_import. Чтобы убрать — удалите этот файл.",

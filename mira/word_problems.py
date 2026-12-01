@@ -128,6 +128,9 @@ def spoken_arithmetic(question: str) -> str | None:
     for pattern, answer in FACTS:
         if re.search(pattern, q):
             return answer
+    extra = _bot_checks(q)
+    if extra:
+        return extra
     sisters = re.search(NUMBER + r"\s+сест[её]?р\w*\b.*\bу\s+каждой\b.*\b(?:один|одна|1|по\s+одному)\s+брат", q)
     if sisters:
         n = to_number(sisters.group(1)) + 2
@@ -167,3 +170,81 @@ def spoken_arithmetic(question: str) -> str | None:
     if isinstance(value, Fraction) and value.denominator == 1:
         text = str(int(value))
     return text
+
+
+DIGIT_WORDS = {"нул": "0", "единиц": "1", "двоек": "2", "троек": "3", "четверок": "4", "пятерок": "5", "шестерок": "6",
+               "семерок": "7", "восьмерок": "8", "девяток": "9"}
+
+
+def _num(text):
+    text = text.replace(",", ".")
+    return float(text) if re.fullmatch(r"-?\d+(?:\.\d+)?", text) else None
+
+
+def _fmt(x):
+    return str(int(x)) if float(x).is_integer() else f"{x:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+CASE_FORMS = {"одного": "один", "одно": "один", "двух": "два", "трех": "три", "четырех": "четыре", "пяти": "пять", "шести": "шесть",
+              "семи": "семь", "восьми": "восемь", "девяти": "девять", "десяти": "десять", "шестью": "шесть", "семью": "семь",
+              "восемью": "восемь", "восьмью": "восемь", "пятью": "пять", "девятью": "девять", "десятью": "десять", "двадцати": "двадцать"}
+
+
+def _bot_checks(q):
+    q = re.sub(r"[а-я]+", lambda m: CASE_FORMS.get(m.group(0), m.group(0)), q.replace("ё", "е"))
+    return _bot_checks_inner(q)
+
+
+def _bot_checks_inner(q):
+    """Типичные проверки на бота, которых не было: квадрат числа, «раздели сто на четыре», «у Маши три яблока,
+    одно отдала», ряд чисел, «что больше: 0,9 или 0,89», «число между шестью и восьмью», «семь семёрок»."""
+    m = re.search(r"\bквадрат\w*\s+(?:числа\s+)?" + NUMBER, q)
+    if m:
+        n = to_number(m.group(1))
+        return f"{n * n}"
+    m = re.search(r"\b(?:раздели|подели|умножь|прибавь|сложи|отними|вычти)\w*\s+" + NUMBER + r"\s+(?:на|к|и|из|от)\s+" + NUMBER, q)
+    if m:
+        verb, a, b = m.group(0).split()[0], to_number(m.group(1)), to_number(m.group(2))
+        if verb.startswith(("раздел", "подел")):
+            return "На ноль же делить нельзя" if b == 0 else _fmt(a / b)
+        if verb.startswith("умнож"):
+            return str(a * b)
+        if verb.startswith(("приба", "слож")):
+            return str(a + b)
+        return str(b - a if re.search(r"\s(?:из|от)\s", m.group(0)) else a - b)
+    m = re.search(NUMBER + r"\s+(яблок\w*|конфет\w*|груш\w*|апельсин\w*|книг\w*|мандарин\w*|печень\w*|шарик\w*|рубл\w*|тенге)\b.{0,40}?\b"
+                  + NUMBER + r"\s+(?:из\s+них\s+)?(?:она|он|они)?\s*(?:отдал\w*|съел\w*|потерял\w*|подарил\w*|продал\w*)", q)
+    if m and re.search(r"\bсколько\b", q):
+        left = to_number(m.group(1)) - to_number(m.group(3))
+        return f"{left}" if left >= 0 else None
+    m = re.search(r"\bсколько\s+рукопожати\w*", q)
+    n = re.search(NUMBER + r"\s+(?:человек|друзей|людей)", q)
+    if m and n:
+        k = to_number(n.group(1))
+        return f"{k * (k - 1) // 2}, каждый с каждым"
+    m = re.search(r"\bпродолжи\w*\s+(?:ряд|последовательност\w*)\W+((?:-?\d+\W+){2,}-?\d+)", q)
+    if m:
+        xs = [int(x) for x in re.findall(r"-?\d+", m.group(1))]
+        d = {xs[i + 1] - xs[i] for i in range(len(xs) - 1)}
+        if len(d) == 1:
+            return str(xs[-1] + d.pop())
+        if all(xs[i] and xs[i + 1] % xs[i] == 0 for i in range(len(xs) - 1)):
+            r = {xs[i + 1] // xs[i] for i in range(len(xs) - 1)}
+            if len(r) == 1:
+                return str(xs[-1] * r.pop())
+        return None
+    m = re.search(r"\bчто\s+больше\W+(-?\d+(?:[.,]\d+)?)\s+или\s+(-?\d+(?:[.,]\d+)?)", q)
+    if m:
+        a, b = _num(m.group(1)), _num(m.group(2))
+        if a is not None and b is not None and a != b:
+            return m.group(1) if a > b else m.group(2)
+    m = re.search(r"\bчисло\s+между\s+" + NUMBER + r"\w*\s+и\s+" + NUMBER, q)
+    if m:
+        a, b = to_number(m.group(1)), to_number(m.group(2))
+        if abs(a - b) >= 2:
+            return str((a + b) // 2)
+    m = re.search(r"\b(?:напечата\w*|напиши|набери)\s+" + NUMBER + r"\s+(" + "|".join(DIGIT_WORDS) + r")\w*", q.replace("ё", "е"))
+    if m:
+        k = to_number(m.group(1))
+        return DIGIT_WORDS[m.group(2)] * k if 0 < k <= 30 else None
+    return None
