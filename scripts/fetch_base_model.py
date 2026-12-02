@@ -31,7 +31,7 @@ def sha256(path):
 
 def via_git():
     try:
-        subprocess.run(["git", "fetch", "--depth", "1", "origin", BRANCH], cwd=ROOT, check=True)
+        subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", BRANCH], cwd=ROOT, check=True)
         return [subprocess.run(["git", "show", f"FETCH_HEAD:{p}"], cwd=ROOT, check=True,
                                capture_output=True).stdout for p in PARTS]
     except (OSError, subprocess.CalledProcessError) as exc:
