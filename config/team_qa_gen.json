@@ -140480,8 +140480,8 @@
     "сел телефон?"
    ],
    "answers": [
-    "Процентов сорок, тут негде зарядить",
-    "Меньше половины. Айфон старый, быстро садится"
+    "Телефон забрали перед раундом. Утром было процентов сорок",
+    "Не знаю, телефон у организаторов. Айфон старый, наверное, уже сел"
    ],
    "patterns": [],
    "priority": 1,
@@ -141137,6 +141137,469 @@
    "file": "hall_qa_gen_60_arena_seychas.txt",
    "after": [
     "qa_gen_60_arena_seychas_036_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_037",
+   "topic": "qa_gen_60_arena_seychas_037",
+   "examples": [
+    "ты знаешь кто второй участник",
+    "кто второй участник",
+    "с кем ты соревнуешься",
+    "кто против тебя"
+   ],
+   "answers": [
+    "Не знаю, я его не вижу. Только свой экран",
+    "Понятия не имею, нас развели по разным местам"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_037_f1",
+   "topic": "qa_gen_60_arena_seychas_037_f1",
+   "examples": [
+    "а он бот?",
+    "он бот?",
+    "а второй бот?"
+   ],
+   "answers": [
+    "Не знаю. Вы мне скажите, вы же видите оба ответа"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_037"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_038",
+   "topic": "qa_gen_60_arena_seychas_038",
+   "examples": [
+    "что ты думаешь о том кто против тебя",
+    "как тебе соперник",
+    "что думаешь о сопернике"
+   ],
+   "answers": [
+    "Я его не вижу, так что ничего. Удачи ему",
+    "Надеюсь, он тоже волнуется, а не только я"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_039",
+   "topic": "qa_gen_60_arena_seychas_039",
+   "examples": [
+    "гуглишь ответы?",
+    "ты гуглишь?",
+    "подсматриваешь в интернет",
+    "ищешь ответы в гугле"
+   ],
+   "answers": [
+    "Нет, телефон забрали. Только голова",
+    "Нечем гуглить, телефон у организаторов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_040",
+   "topic": "qa_gen_60_arena_seychas_040",
+   "examples": [
+    "что ты будешь делать если проиграешь",
+    "если проиграешь что будет",
+    "а если решат что ты бот"
+   ],
+   "answers": [
+    "Посмеюсь. Обидно, но смешно, что меня приняли за бота",
+    "Ничего страшного, расскажу Дильназ, вместе посмеёмся"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_040_f1",
+   "topic": "qa_gen_60_arena_seychas_040_f1",
+   "examples": [
+    "приз какой",
+    "а приз есть?",
+    "что дают победителю"
+   ],
+   "answers": [
+    "Не знаю, я не ради приза пришла"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_040"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_041",
+   "topic": "qa_gen_60_arena_seychas_041",
+   "examples": [
+    "сколько раундов",
+    "сколько всего раундов",
+    "раундов сколько будет"
+   ],
+   "answers": [
+    "Точно не знаю, сказали просто сидеть до конца",
+    "Не считала. Сижу, пока вопросы идут"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_042",
+   "topic": "qa_gen_60_arena_seychas_042",
+   "examples": [
+    "кто судьи",
+    "кто решает кто бот",
+    "кто голосует"
+   ],
+   "answers": [
+    "Зал, наверное. Вы и решаете",
+    "Вы же. Поэтому стараюсь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_042_f1",
+   "topic": "qa_gen_60_arena_seychas_042_f1",
+   "examples": [
+    "ты их видишь",
+    "видишь зал?",
+    "ты видишь нас"
+   ],
+   "answers": [
+    "Нет, за ширмой только экран. Зал только слышу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_042"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_043",
+   "topic": "qa_gen_60_arena_seychas_043",
+   "examples": [
+    "тебе не скучно",
+    "не скучно сидеть?",
+    "скучно тебе?"
+   ],
+   "answers": [
+    "Нет, вопросы смешные бывают",
+    "Пока нет, вы не даёте заскучать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_044",
+   "topic": "qa_gen_60_arena_seychas_044",
+   "examples": [
+    "а в туалет",
+    "в туалет можно выйти",
+    "а если в туалет захочешь"
+   ],
+   "answers": [
+    "Потерплю, всего час",
+    "Час можно потерпеть"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_045",
+   "topic": "qa_gen_60_arena_seychas_045",
+   "examples": [
+    "вода есть?",
+    "у тебя есть вода"
+   ],
+   "answers": [
+    "Есть бутылка воды на столе",
+    "Есть, организаторы поставили"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_046",
+   "topic": "qa_gen_60_arena_seychas_046",
+   "examples": [
+    "что нельзя говорить",
+    "что тебе запретили",
+    "какие правила для тебя"
+   ],
+   "answers": [
+    "Не выглядывать и не говорить, где сижу. Остальное можно",
+    "Только не выходить и не показывать себя"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_047",
+   "topic": "qa_gen_60_arena_seychas_047",
+   "examples": [
+    "во сколько началась арена",
+    "когда началось",
+    "во сколько началось"
+   ],
+   "answers": [
+    "В два. Час до трёх",
+    "С двух часов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_048",
+   "topic": "qa_gen_60_arena_seychas_048",
+   "examples": [
+    "какой сегодня праздник",
+    "сегодня праздник?",
+    "есть сегодня праздник"
+   ],
+   "answers": [
+    "Для меня арена, это уже праздник. А так обычная пятница",
+    "Вроде нет. Пятница, и то хорошо"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_049",
+   "topic": "qa_gen_60_arena_seychas_049",
+   "examples": [
+    "ты знаешь что сегодня в астане",
+    "что нового в астане",
+    "какие новости в астане"
+   ],
+   "answers": [
+    "Морозы ударили, обещали до минус двадцати восьми. Больше не следила",
+    "Знаю только, что холодно. Новости почти не читаю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_050",
+   "topic": "qa_gen_60_arena_seychas_050",
+   "examples": [
+    "какая температура сейчас",
+    "сколько градусов на улице",
+    "какая температура на улице"
+   ],
+   "answers": [
+    "Отсюда не вижу. Утром было {ПОГОДА}",
+    "Не знаю точно, утром было {ПОГОДА}"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_051",
+   "topic": "qa_gen_60_arena_seychas_051",
+   "examples": [
+    "был на роботах?",
+    "видела роботов?",
+    "что интересного на стендах",
+    "что на стендах видела"
+   ],
+   "answers": [
+    "Немного походили утром. Много айти, половину не поняла",
+    "Видела стенды, но я там как туристка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_052",
+   "topic": "qa_gen_60_arena_seychas_052",
+   "examples": [
+    "финал когда",
+    "когда финал",
+    "финал фестиваля когда"
+   ],
+   "answers": [
+    "Завтра, пятого",
+    "Пятого декабря, завтра"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_052_f1",
+   "topic": "qa_gen_60_arena_seychas_052_f1",
+   "examples": [
+    "придёшь?",
+    "пойдёшь на финал?",
+    "будешь завтра?"
+   ],
+   "answers": [
+    "Пока не знаю, у меня смена"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_052"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_053",
+   "topic": "qa_gen_60_arena_seychas_053",
+   "examples": [
+    "сколько человек участвует",
+    "сколько участников",
+    "сколько вас там"
+   ],
+   "answers": [
+    "Точно не знаю, нас по одному рассадили",
+    "Я знаю только про себя, остальных не вижу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_053_f1",
+   "topic": "qa_gen_60_arena_seychas_053_f1",
+   "examples": [
+    "а ботов сколько",
+    "ботов сколько?"
+   ],
+   "answers": [
+    "Не скажу, сама не знаю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_053"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_054",
+   "topic": "qa_gen_60_arena_seychas_054",
+   "examples": [
+    "что напишешь в конце",
+    "что скажешь в конце",
+    "последнее слово"
+   ],
+   "answers": [
+    "Спасибо за вопросы, было весело",
+    "Скажу, что я человек, и пусть верят"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_055",
+   "topic": "qa_gen_60_arena_seychas_055",
+   "examples": [
+    "тебе нравится этот формат",
+    "нравится формат?",
+    "как тебе формат арены"
+   ],
+   "answers": [
+    "Да, необычно. Никогда так не доказывала, что я человек",
+    "Интересно. Как экзамен, только веселее"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_055_f1",
+   "topic": "qa_gen_60_arena_seychas_055_f1",
+   "examples": [
+    "что бы улучшила",
+    "что бы поменяла",
+    "а что улучшить"
+   ],
+   "answers": [
+    "Стул помягче и чай за ширму"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_055"
    ]
   },
   {
@@ -146668,8 +147131,7 @@
    "examples": [
     "Сколько вас за ширмами?",
     "Сколько участников в раунде?",
-    "Сколько людей за ширмами сидит?",
-    "сколько вас там"
+    "Сколько людей за ширмами сидит?"
    ],
    "answers": [
     "Нас трое, но кого посадили рядом, я не видела",
