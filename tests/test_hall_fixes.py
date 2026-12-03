@@ -33,6 +33,8 @@ class HallFixes(unittest.TestCase):
 
     def ask(self, *questions):
         self.rt.reset()
+        self.rt.session_used.clear()      # каждый тест — как новая сессия
+        self.rt.session_openers.clear()
         return [self.rt.answer(q) for q in questions]
 
     # --- «Ты человек?» ------------------------------------------------------------

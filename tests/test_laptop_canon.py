@@ -72,3 +72,30 @@ class LaptopCanon(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Followups(unittest.TestCase):
+    def test_chain_about_favourite_work(self):
+        rt = MiraRuntime(str(ROOT / "config/persona.json"), str(ROOT / "config/bank.json"),
+                         str(ROOT / "config/fallbacks.json"), None, use_retrieval=False, mode="hall",
+                         seed=1, typo_rate=0.0, intent_path=None)
+        for opener_q, chain in [("любимый сериал?", [("кто главный герой", "фиби"), ("сколько сезонов", "десять"),
+                                                      ("чем закончился", "росс")]),
+                                ("любимое аниме?", [("кто главный герой", "лелуш"), ("чем закончилось", "умирает")])]:
+            rt.reset()
+            rt.answer(opener_q)
+            for q, key in chain:
+                text = rt.answer(q).text
+                self.assertIn(key, text.lower(), f"{opener_q} / {q} -> {text}")
+
+    def test_some_answers_start_lowercase_with_typos_on(self):
+        rt = MiraRuntime(str(ROOT / "config/persona.json"), str(ROOT / "config/bank.json"),
+                         str(ROOT / "config/fallbacks.json"), None, use_retrieval=False, mode="hall",
+                         seed=1, typo_rate=0.04, intent_path=None)
+        texts = []
+        for q in ["как дела?", "откуда ты?", "любишь кофе?", "где учишься?", "сколько тебе лет?", "какое аниме любишь?",
+                  "у тебя есть кошка?", "чем занимаешься?", "что делала вчера?", "какой у тебя телефон?"]:
+            rt.reset()
+            texts.append(rt.answer(q).text)
+        lower = sum(1 for t in texts if t[:1].islower())
+        self.assertTrue(1 <= lower <= 7, texts)

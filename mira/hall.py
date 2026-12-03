@@ -398,10 +398,11 @@ def future_answer(question: str, now: _dt.datetime | None = None) -> str | None:
 
 def clock_answer(question: str, now: _dt.datetime | None = None) -> str | None:
     q = to_ty(question)
+    q = re.sub(r"\bесли\s+(?:ты|вы)\s+(?:человек|не\s+бот|живой|живая)\W*(?:то\s+)?", "", q)   # «Если вы человек, то какое число?»
     if re.search(r"\b(?:самый|самое|самая|любим\w*|нелюбим\w*|тяжел\w*|лучш\w*|был\s+бы|если|запомн\w*|просил\w*|загадал\w*|выбрал\w*|назвал\w*|сказал\w*|говорил\w*|в\s+день|в\s+неделю|в\s+месяц|сидиш\w*|сидите|трат\w*|занима\w*|уход\w*|провод\w*)\b", q):
         return None
     now = now or _dt.datetime.now()
-    if re.search(r"\b(?:какое|какой)\s+(?:сегодня\s+)?(?:число|дата)\b|\bкакое\s+сегодня\b|\bсегодняшн\w+\s+дат", q):
+    if re.search(r"\b(?:какое|какой|какая)\s+(?:сегодня\s+|сейчас\s+)?(?:число|дата)\b|\bкакое\s+сегодня\b|\bсегодняшн\w+\s+(?:дат|числ)\w*|\b(?:нынешн|текущ)\w+\s+дат\w*|^\W*(?:а\s+)?(?:дата|число)\s+(?:сегодня|какое|какая)\W*$", q):
         return f"Сегодня {now.day} {MONTHS[now.month - 1]}"
     if re.search(r"\bкакой\s+(?:сегодня\s+)?день\s+недели\b|\bкакой\s+сегодня\s+день\b", q):
         return f"Сегодня {WEEKDAYS[now.weekday()]}"

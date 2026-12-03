@@ -219,6 +219,12 @@ def _bot_checks_inner(q):
     if m:
         n = to_number(m.group(1))
         return f"{n * n}" if m.group(2) == "квадрат" else f"{n * n * n}"
+    m = re.search(NUMBER + r"\s+в\s+(\d+|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят)\w*\s+степен\w*", q)
+    if m:
+        ordinals = {"втор": 2, "трет": 3, "четверт": 4, "четвёрт": 4, "пят": 5, "шест": 6, "седьм": 7, "восьм": 8, "девят": 9, "десят": 10}
+        n, p = to_number(m.group(1)), (int(m.group(2)) if m.group(2).isdigit() else ordinals.get(m.group(2)))
+        if p is not None and p <= 20 and abs(n) <= 100:
+            return str(n ** p)
     m = re.search(r"\bкуб\w*\s+(?:числа\s+)?" + NUMBER, q)
     if m:
         n = to_number(m.group(1))

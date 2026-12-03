@@ -26,6 +26,7 @@ from functools import lru_cache
 from mira.bank import Bank, cosine, fill_gender, grams, norm
 from mira.filters import clean, mentioned, persona_problem, score as fit_score, turn_problem, content_words
 from mira.user_facts import UserFacts
+from mira.works import find_work, followup as work_followup
 from mira.word_problems import CountingState, spoken_arithmetic
 from mira.generic import Generic
 from mira.frames import frame_answer, frame_key
@@ -76,7 +77,9 @@ POSITIVE = re.compile(r"\b(?:ура|круто|класс\w*|рад|рада|н�
 BACK_TO_YOU = re.compile(r"(?:^|[,.!?]\s*)а\s+(?:ты|у\s+тебя|тебе)(?:\s+(?:как|что|тоже|сама))?\s*\?\s*$")
 SENTENCE = re.compile(r"[^.!?]+[.!?]*")
 KAZAKH = re.compile(r"[әіңғүұқөһӘІҢҒҮҰҚӨҺ]")
-PROPER = {"мира", "гульмира", "гульмайра", "ену", "кокшетау", "астана", "астане", "дильназ", "алихан", "мурка", "абай", "друзей"}
+PROPER = {"мира", "гульмира", "гульмайра", "ену", "кокшетау", "астана", "астане", "дильназ", "алихан", "мурка", "абай", "друзей",
+          "лелуш", "купер", "фиби", "булгаков", "нолан", "мастер", "интерстеллар", "камила", "ерлан", "токаев", "педри", "барса",
+          "lenovo", "экспо", "ирина", "димаш", "скриптонит", "гумилёв", "лев", "николай", "касымбек", "сыдыков", "мбаппе", "месси"}
 LAST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:мой\s+|прошлый\s+|предыдущий\s+|последний\s+){1,2}вопрос\b|\bчто\s+(?:я|тебя)\s+(?:только\s+что|сейчас|до\s+этого|в\s+прошлый\s+раз)\s+спрашивал?\w*|\bповтори\s+(?:мой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?вопрос\b|\bо\s+ч[её]м\s+я\s+(?:только\s+что\s+)?спрашивал\w*"
                     r"|\bповтори\w*\s+(?:то\s*,?\s+)?что\s+я\s+(?:только\s+что\s+)?(?:сказал|спросил|написал)\w*|^\W*что\s+я\s+(?:только\s+что\s+)?(?:сказал|написал)\w*\W*$")
 BEFORE_Q = re.compile(r"^\W*(?:а\s+)?(?:до\s+(?:него|этого)|перед\s+(?:ним|этим)|а\s+ещ[её]\s+раньше|ещ[её]\s+раньше)\W*$")
@@ -395,6 +398,11 @@ def translit_memes(question):
     return out if rest <= 2 else question
 
 
+def opener(text):
+    """Первые два слова ответа: «Честно, не задумывалась…» и «Честно, не задумывалась, но…» — одно и то же начало."""
+    return " ".join(re.findall(r"[а-яёa-z]+", norm(text))[:2])
+
+
 LAST_WORD_Q = re.compile(r"\bпоследн\w+\s+слово\s+(?:из\s+|в\s+)?(?:сво\w+\s+)?(?:самого\s+)?(?:перв\w+|предыдущ\w+|прошл\w+|последн\w+)\s+ответ\w*")
 NAMED_NUMBER_Q = re.compile(r"\bкак(?:ое|ую)\s+(?:число|цифру)\s+я\s+(?:назвал\w*|называл\w*|сказал\w*|говорил\w*|загадал\w*|писал\w*)\b")
 ANSWER_ABOUT_Q = re.compile(r"\bчто\s+(?:ты|вы)\s+ответил\w*\s+(?:на\s+(?:вопрос|тот\s+вопрос)\s+)?(?:про|о|об|насчет|насч[её]т)\s+(.+)")
@@ -438,6 +446,9 @@ class MiraRuntime:
             self.retriever = HybridRetriever.load(index_path)
         if self.retriever is not None and getattr(self.retriever, "reranker", None):
             self.use_reranker_too = True
+        # на всю сессию, не сбрасывается между раундами: одна и та же отговорка за час звучит как бот
+        self.session_used = set()
+        self.session_openers = Counter()
         self.reset()
 
     def _merge_generated_fallbacks(self, path):
@@ -469,6 +480,7 @@ class MiraRuntime:
         self.topics = []           # topic per assistant turn
         self.aliases = []          # team Q&A topics each question resembled
         self.used = set()          # normalized replies already said this round
+        self.work_turns = []       # любимый фильм/сериал/книга, о которых шла речь в каждом ответе
         self.qa = []               # (normalized question, answer) for this round
         self.dialog = DialogMemory()
         self.pinned = {}           # topic key -> what Mira already answered on it this round
@@ -498,6 +510,10 @@ class MiraRuntime:
                  and not (self.mode == "hall" and not allow_question and hall_style(o).rstrip().endswith("?"))]
         if not fresh:
             return None
+        unseen = [o for o in fresh if norm(fill_gender(o, self.facts.gender)) not in self.session_used
+                  and not self.session_openers.get(opener(o))]
+        if unseen:
+            fresh = unseen
         digest = hashlib.sha256(f"{self.seed}|{salt}|{len(self.history)}".encode("utf-8")).digest()
         return fresh[digest[0] % len(fresh)]
 
@@ -730,8 +746,13 @@ class MiraRuntime:
         if model:
             return model
         for name in ("opinion", "why"):
-            found = getattr(self.generic, name)(question, self.seed)
-            if found and norm(fill_gender(found, self.facts.gender)) not in self.used:
+            # тот же вопрос с другой «солью» даёт другой вариант: берём тот, что ещё не звучал за сессию
+            tried = [getattr(self.generic, name)(question, self.seed + k) for k in range(6)]
+            tried = [t for t in tried if t and norm(fill_gender(t, self.facts.gender)) not in self.used]
+            fresh = [t for t in tried if norm(fill_gender(t, self.facts.gender)) not in self.session_used
+                     and not self.session_openers.get(opener(t))]
+            found = (fresh or tried or [None])[0]
+            if found:
                 return found, name, self.topics[-1] if self.topics else name
         return None, None, None
 
@@ -1184,6 +1205,7 @@ class MiraRuntime:
         self._pending_pin, self._repeat_hit, self._keep_question = None, False, False
         self._last_model = None
         self._prediction = None
+        self._followed_work = None
         hall = self.mode == "hall"
         exact_hit = self._exact(question)
         self._asked, self._polarity = question, human_question(question)
@@ -1202,6 +1224,12 @@ class MiraRuntime:
             meta = self._meta_memory(question)
             if meta:
                 text, route, topic = meta, "dialog_memory", "memory"
+        if text is None:
+            recent = next((w for w in reversed(self.work_turns[-2:]) if w), None)
+            followed = work_followup(question, recent)
+            if followed:
+                text, route, topic = followed[0], "work_followup", "favorite"
+                self._followed_work = followed[1]
         if text is None:
             recalled_early = self.facts.recall(question) or self.dialog.recall_user(question, self._formal(question))
             if recalled_early and not recalled_early.startswith(("Вы мне этого", "Ты мне этого")):
@@ -1385,13 +1413,21 @@ class MiraRuntime:
                 text = plain = "Ага"
             # «тупик.)» -> «тупик.»: точку в конце люди в чате обычно не ставят
             text, plain = (s[:-1] if s.endswith(".") and not s.endswith("..") else s for s in (text, plain))
+        if self.typo_rate and hall and text[:1].isupper() and not exact_hit:
+            # живые люди в чате часто пишут с маленькой буквы: примерно каждый третий ответ
+            coin = hashlib.sha256(f"{self.seed}|low|{question}|{len(self.history)}".encode("utf-8")).digest()[0]
+            if coin % 3 == 0:
+                text = self._lower_first(text)
         first_number = re.match(r"^\W*(?:(минус)\s+)?(-?\d+)\b", text, re.I)
         self._last_number = (int(first_number.group(2)) * (-1 if first_number.group(1) else 1)
                              if route == "counting" and first_number else None)
         self.history += [{"role": "user", "text": question}, {"role": "assistant", "text": text}]
         self.aliases.append(self._aliases_for(question, topic))
         self.topics.append(topic)
+        self.work_turns.append(self._followed_work if route == "work_followup" else (find_work(plain) or find_work(question)))
         self.used.add(norm(plain))
+        self.session_used.add(norm(plain))
+        self.session_openers[opener(plain)] += 1
         if self._pending_pin and not self._repeat_hit and route and not route.startswith(("repeat", "fallback")):
             self.pinned[self._pending_pin] = plain
         self.dialog.observe_user(question, turn_index)
