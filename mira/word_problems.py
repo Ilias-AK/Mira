@@ -215,6 +215,14 @@ def _bot_checks_inner(q):
     if m:
         n = to_number(m.group(1))
         return f"{n * n}"
+    m = re.search(NUMBER + r"\s+в\s+(квадрат|куб)\w*", q)
+    if m:
+        n = to_number(m.group(1))
+        return f"{n * n}" if m.group(2) == "квадрат" else f"{n * n * n}"
+    m = re.search(r"\bкуб\w*\s+(?:числа\s+)?" + NUMBER, q)
+    if m:
+        n = to_number(m.group(1))
+        return f"{n * n * n}"
     m = re.search(r"\b(?:раздели|подели|умножь|прибавь|сложи|отними|вычти)\w*\s+" + NUMBER + r"\s+(?:на|к|и|из|от)\s+" + NUMBER, q)
     if m:
         verb, a, b = m.group(0).split()[0], to_number(m.group(1)), to_number(m.group(2))
