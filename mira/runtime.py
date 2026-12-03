@@ -387,7 +387,7 @@ MEME_LATIN = [(r"six\W*seven", "сикс-севен"), (r"skibidi", "скиби�
               (r"chat\W?gpt", "чатгпт"), (r"brawl\W?stars?", "бравл старс"), (r"brawl", "бравл"), (r"block\W?blast", "блок бласт"),
               (r"chester", "честер"), (r"gpt", "гпт"), (r"iphone", "айфон"), (r"tik\W?tok", "тикток"), (r"instagram|insta", "инстаграм"),
               (r"youtube", "ютуб"), (r"telegram", "телеграм"), (r"whats\W?app", "ватсап"), (r"google", "гугл"), (r"lenovo", "леново"),
-              (r"samsung", "самсунг"), (r"android", "андроид"), (r"windows", "виндовс"), (r"apple", "эпл"), (r"ai", "ии")]
+              (r"samsung", "самсунг"), (r"python", "питон"), (r"java", "джава"), (r"excel", "эксель"), (r"android", "андроид"), (r"windows", "виндовс"), (r"apple", "эпл"), (r"ai", "ии")]
 MEME_LATIN_RE = [(re.compile(r"(?i)(?<![A-Za-z])" + a + r"(?![A-Za-z])"), b) for a, b in MEME_LATIN]
 
 
@@ -400,6 +400,28 @@ def translit_memes(question):
     # переписываем, только если после этого латиницы почти не осталось (обычный английский вопрос не трогаем)
     rest = len(re.findall(r"[A-Za-z]", out))
     return out if rest <= 2 else question
+
+
+TYPO_WORDS = {"првиет": "привет", "привт": "привет", "приветик": "привет", "прив": "привет", "дила": "дела", "дла": "дела",
+              "занемаешься": "занимаешься", "занимаешся": "занимаешься", "занимаешьс": "занимаешься", "учишся": "учишься",
+              "сколко": "сколько", "скока": "сколько", "скоко": "сколько", "щас": "сейчас", "чо": "что", "че": "что", "шо": "что",
+              "тя": "тебя", "норм": "нормально", "спс": "спасибо", "пжлст": "пожалуйста",
+              "седня": "сегодня", "сёдня": "сегодня", "севодня": "сегодня", "зовут": "зовут", "завут": "зовут", "зовуд": "зовут",
+              "любиш": "любишь", "работаеш": "работаешь", "живеш": "живешь", "знаеш": "знаешь", "делаеш": "делаешь",
+              "думаеш": "думаешь", "играеш": "играешь", "смотриш": "смотришь", "слушаеш": "слушаешь", "хочеш": "хочешь",
+              "можеш": "можешь", "будеш": "будешь", "пишеш": "пишешь", "ктото": "кто-то", "чтото": "что-то", "вобще": "вообще",
+              "ваще": "вообще", "оч": "очень", "канеш": "конечно", "конеш": "конечно", "кароче": "короче", "типо": "типа"}
+
+
+def fix_common_typos(question):
+    """«првиет как дила» → «привет как дела»: частые опечатки и сокращения, только целые слова."""
+    def repl(m):
+        w = m.group(0)
+        fixed = TYPO_WORDS.get(w.lower())
+        if not fixed or fixed == w.lower():
+            return w
+        return fixed.capitalize() if w[:1].isupper() else fixed
+    return re.sub(r"[А-Яа-яЁё]+", repl, question)
 
 
 def opener(text):
@@ -688,6 +710,9 @@ class MiraRuntime:
         """Favourites, bank, then generic handlers. Returns (text, route, topic) or Nones."""
         question = self._fix_question_words(question)
         original, question = question, to_ty(question)
+        combo = self._combo(original, turn_index)
+        if combo:
+            return combo, "bank:combo", "persona"
         follow = self._followup_reply(original)
         if follow:
             return follow
@@ -915,6 +940,19 @@ class MiraRuntime:
             return longer[0] if len(longer) == 1 else options[0] if len(options) == 1 else word
 
         return re.sub(r"[А-Яа-яЁё]+", fix, question)
+
+    def _combo(self, question, turn_index):
+        """«как тебя зовут и сколько тебе лет?» → «Мира, двадцать»: два вопроса в одном — два ответа банка."""
+        q = str(question)
+        parts = re.split(r"\s*,?\s+(?:и|а\s+ещ[её]|а\s+также)\s+(?=(?:как|сколько|откуда|где|кем|чем|какой|какая|какое|когда|ты|у\s+тебя)\b)",
+                         q, maxsplit=1, flags=re.IGNORECASE)
+        if len(parts) != 2 or len(parts[0].split()) < 2 or len(parts[1].split()) < 2:
+            return None
+        first, item1 = self._bank_reply(parts[0].strip() + "?", turn_index)
+        second, item2 = self._bank_reply(parts[1].strip(), turn_index)
+        if not (first and second) or item1["id"] == item2["id"]:
+            return None
+        return f"{first.rstrip(' .')}, {second[:1].lower() + second[1:]}"
 
     def _shaped_example(self, text):
         """«Ситуация — что бы ты ответил?» / «что бы ты посоветовал…?»: ситуации разные, буквы совпадают меньше,
@@ -1239,6 +1277,7 @@ class MiraRuntime:
         if not question:
             raise ValueError("Question must not be empty")
         question = translit_memes(question)
+        question = fix_common_typos(question)
         turn_index = sum(1 for t in self.history if t["role"] == "user")
         diagnostics = {}
         text, route, topic = None, None, None
