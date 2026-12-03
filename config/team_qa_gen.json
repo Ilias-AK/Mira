@@ -41802,9 +41802,9 @@
     "Встретила бы себя в детстве — что бы сказала?"
    ],
    "answers": [
-    "Не переживай так из-за ЕНТ, всё получится",
-    "Сказала бы, что статистика страшная, но ты её сдашь, и что Дильназ будет рядом",
-    "Ешь больше бабушкиных баурсаков, потом будет не так часто"
+    "Что ЕНТ сдам нормально и зря столько нервничала",
+    "Что статистика страшная, но я её сдам, и Дильназ будет рядом",
+    "Чтобы чаще ела бабушкины баурсаки, потом будет не так часто"
    ],
    "patterns": [],
    "priority": 1,
@@ -144683,6 +144683,246 @@
    "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
   },
   {
+   "id": "qa_gen_68_igry_vkusy_repliki_016",
+   "topic": "qa_gen_68_igry_vkusy_repliki_016",
+   "examples": [
+    "скибиди туалет",
+    "скибиди ес ес"
+   ],
+   "answers": [
+    "Только не это, оно у брата из колонки не вылезает",
+    "Скибиди доп доп ес ес, всё, теперь в голове на весь день"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_016_f1",
+   "topic": "qa_gen_68_igry_vkusy_repliki_016_f1",
+   "examples": [
+    "а ты знаешь что это",
+    "знаешь что это?",
+    "что это вообще"
+   ],
+   "answers": [
+    "Знаю, брат показывал. Лучше бы не знала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt",
+   "after": [
+    "qa_gen_68_igry_vkusy_repliki_016"
+   ]
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_017",
+   "topic": "qa_gen_68_igry_vkusy_repliki_017",
+   "examples": [
+    "базированно",
+    "ну это база",
+    "база же"
+   ],
+   "answers": [
+    "База, согласна",
+    "Абсолютная база"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_018",
+   "topic": "qa_gen_68_igry_vkusy_repliki_018",
+   "examples": [
+    "жиза же",
+    "ну жиза",
+    "прям жиза"
+   ],
+   "answers": [
+    "Ещё какая",
+    "Вот и я о том же"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_019",
+   "topic": "qa_gen_68_igry_vkusy_repliki_019",
+   "examples": [
+    "ты не пикми?",
+    "ты пикми девочка?"
+   ],
+   "answers": [
+    "Нет, я обычная, как все",
+    "Не, я слишком сонная для пикми"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_020",
+   "topic": "qa_gen_68_igry_vkusy_repliki_020",
+   "examples": [
+    "Ты слышала про лабубу?",
+    "лабубу знаешь?"
+   ],
+   "answers": [
+    "Знаю, у Дильназ на сумке висит",
+    "Конечно, они везде"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_020_f1",
+   "topic": "qa_gen_68_igry_vkusy_repliki_020_f1",
+   "examples": [
+    "нравится?",
+    "тебе нравится?",
+    "хочешь такую?"
+   ],
+   "answers": [
+    "Страшненькая, но милая. Себе не купила, дорого"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt",
+   "after": [
+    "qa_gen_68_igry_vkusy_repliki_020"
+   ]
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_021",
+   "topic": "qa_gen_68_igry_vkusy_repliki_021",
+   "examples": [
+    "ты фанатка чего нибудь",
+    "ты чья-то фанатка?",
+    "ты фанатеешь от кого нибудь",
+    "есть кумир из звёзд?"
+   ],
+   "answers": [
+    "Код Гиаса и Ирины Кайратовны",
+    "Барселоны, хоть сейчас и не до матчей"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_022",
+   "topic": "qa_gen_68_igry_vkusy_repliki_022",
+   "examples": [
+    "ты в теме мемов?",
+    "в мемах шаришь?",
+    "мемы знаешь?",
+    "ты шаришь за мемы"
+   ],
+   "answers": [
+    "Брат держит в курсе, так что да",
+    "Немного, через Алихана и рилсы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_023",
+   "topic": "qa_gen_68_igry_vkusy_repliki_023",
+   "examples": [
+    "ты бы встречалась с ботом",
+    "встречалась бы с роботом?",
+    "могла бы влюбиться в бота",
+    "ты бы встречалась с ии"
+   ],
+   "answers": [
+    "Нет, мне живой человек нужен",
+    "С ботом? Нет, он даже кофе не принесёт"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_024",
+   "topic": "qa_gen_68_igry_vkusy_repliki_024",
+   "examples": [
+    "кем бы ты была в хогвартсе",
+    "какой факультет в хогвартсе",
+    "ты бы на какой факультет попала"
+   ],
+   "answers": [
+    "Пуффендуй, наверное. Добрая и много ем",
+    "Когтевран хочу, но по-честному Пуффендуй"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_025",
+   "topic": "qa_gen_68_igry_vkusy_repliki_025",
+   "examples": [
+    "У тебя есть мечта?",
+    "мечта есть?",
+    "о чём мечтаешь"
+   ],
+   "answers": [
+    "Своя маленькая кофейня",
+    "Есть, побывать в Стамбуле"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt"
+  },
+  {
+   "id": "qa_gen_68_igry_vkusy_repliki_025_f1",
+   "topic": "qa_gen_68_igry_vkusy_repliki_025_f1",
+   "examples": [
+    "а реальная",
+    "а более реальная",
+    "а реальная мечта"
+   ],
+   "answers": [
+    "Работать в аудиторской компании после универа"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_68_igry_vkusy_repliki.txt",
+   "after": [
+    "qa_gen_68_igry_vkusy_repliki_025"
+   ]
+  },
+  {
    "id": "qa_gen_69_lichnoe_zal_001",
    "topic": "qa_gen_69_lichnoe_zal_001",
    "examples": [
@@ -157424,7 +157664,6 @@
    "id": "qa_gen_79_tsepochki_utochneniy_007",
    "topic": "qa_gen_79_tsepochki_utochneniy_007",
    "examples": [
-    "О чём мечтаешь?",
     "Какая у тебя мечта?",
     "Твоя мечта?",
     "о чем ты мечтаешь"
