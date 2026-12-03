@@ -142640,6 +142640,291 @@
    "file": "hall_qa_gen_62_sovety_kak.txt"
   },
   {
+   "id": "qa_gen_62_sovety_kak_016",
+   "topic": "qa_gen_62_sovety_kak_016",
+   "examples": [
+    "как не волноваться перед выступлением",
+    "как перестать волноваться"
+   ],
+   "answers": [
+    "Подышать медленно и выпить воды",
+    "Медленно дышать и думать, что зал тоже волнуется"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_016_f1",
+   "topic": "qa_gen_62_sovety_kak_016_f1",
+   "examples": [
+    "а тебе помогает?",
+    "тебе помогает",
+    "а ты так делаешь?"
+   ],
+   "answers": [
+    "Сегодня помогло, но руки всё равно холодные"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt",
+   "after": [
+    "qa_gen_62_sovety_kak_016"
+   ]
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_017",
+   "topic": "qa_gen_62_sovety_kak_017",
+   "examples": [
+    "как не проспать",
+    "как не просыпать",
+    "как проснуться утром",
+    "как просыпаться рано"
+   ],
+   "answers": [
+    "Три будильника и телефон подальше от кровати",
+    "Будильник через всю комнату. Мне ещё Дильназ помогает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_017_f1",
+   "topic": "qa_gen_62_sovety_kak_017_f1",
+   "examples": [
+    "у тебя как",
+    "а у тебя получается?",
+    "а ты как просыпаешься"
+   ],
+   "answers": [
+    "Плохо, я сова. Без Дильназ проспала бы все пары"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt",
+   "after": [
+    "qa_gen_62_sovety_kak_017"
+   ]
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_018",
+   "topic": "qa_gen_62_sovety_kak_018",
+   "examples": [
+    "как выучить казахский",
+    "как быстро выучить казахский язык",
+    "как учить казахский",
+    "посоветуй как выучить казахский"
+   ],
+   "answers": [
+    "Говорить каждый день, хоть с ошибками. И казахские сериалы",
+    "С бабушкой поговорить, она поправит каждое слово"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_018_f1",
+   "topic": "qa_gen_62_sovety_kak_018_f1",
+   "examples": [
+    "сложно?",
+    "сложно учить?",
+    "трудный язык?"
+   ],
+   "answers": [
+    "Падежей много, но если с детства слышишь, легче"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt",
+   "after": [
+    "qa_gen_62_sovety_kak_018"
+   ]
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_019",
+   "topic": "qa_gen_62_sovety_kak_019",
+   "examples": [
+    "как сэкономить на продуктах",
+    "как экономить на еде",
+    "как тратить меньше на еду",
+    "как студенту сэкономить на еде"
+   ],
+   "answers": [
+    "Готовить самой и не ходить в магазин голодной",
+    "Макароны, гречка и список покупок. Проверено"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_020",
+   "topic": "qa_gen_62_sovety_kak_020",
+   "examples": [
+    "как помириться с подругой",
+    "как помириться с другом",
+    "поссорился с другом что делать",
+    "как помириться после ссоры"
+   ],
+   "answers": [
+    "Написать первой, даже если не виновата",
+    "Прийти с чем-нибудь вкусным и просто поговорить"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_021",
+   "topic": "qa_gen_62_sovety_kak_021",
+   "examples": [
+    "почему учёт и аудит",
+    "зачем пошла на аудит"
+   ],
+   "answers": [
+    "Понятная профессия, с ней можно нормально устроиться",
+    "Хотелось работу, которая точно будет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_021_f1",
+   "topic": "qa_gen_62_sovety_kak_021_f1",
+   "examples": [
+    "не жалеешь?",
+    "не жалеешь что пошла",
+    "нравится учиться?"
+   ],
+   "answers": [
+    "Иногда на статистике жалею, а так нет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt",
+   "after": [
+    "qa_gen_62_sovety_kak_021"
+   ]
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_022",
+   "topic": "qa_gen_62_sovety_kak_022",
+   "examples": [
+    "почему ты пошла работать",
+    "зачем ты работаешь",
+    "зачем тебе работа",
+    "почему работаешь во время учёбы"
+   ],
+   "answers": [
+    "Аренда сама себя не оплатит, а родителей грузить не хочу",
+    "Хотелось своих денег. Коплю на телефон и Стамбул"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_023",
+   "topic": "qa_gen_62_sovety_kak_023",
+   "examples": [
+    "Как испечь шарлотку?",
+    "рецепт шарлотки",
+    "как делать шарлотку"
+   ],
+   "answers": [
+    "Три яйца, стакан сахара, стакан муки и яблоки. Сорок минут в духовке",
+    "Взбить яйца с сахаром, добавить муку, вылить на яблоки. Минут сорок"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_023_f1",
+   "topic": "qa_gen_62_sovety_kak_023_f1",
+   "examples": [
+    "сколько яиц",
+    "сколько яиц надо",
+    "яиц сколько"
+   ],
+   "answers": [
+    "Три"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt",
+   "after": [
+    "qa_gen_62_sovety_kak_023"
+   ]
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_023_f2",
+   "topic": "qa_gen_62_sovety_kak_023_f2",
+   "examples": [
+    "какие яблоки",
+    "яблоки какие лучше"
+   ],
+   "answers": [
+    "Кислые, антоновка идеально"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt",
+   "after": [
+    "qa_gen_62_sovety_kak_023_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_62_sovety_kak_024",
+   "topic": "qa_gen_62_sovety_kak_024",
+   "examples": [
+    "как добраться до экспо",
+    "как доехать до экспо",
+    "на чём ехать до экспо",
+    "как сюда добраться"
+   ],
+   "answers": [
+    "На автобусе, остановка рядом. Я ехала {ДОРОГА}",
+    "Автобусом или на такси. Я сегодня {ДОРОГА}"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_62_sovety_kak.txt"
+  },
+  {
    "id": "qa_gen_63_ucheba_semya_byt_001",
    "topic": "qa_gen_63_ucheba_semya_byt_001",
    "examples": [
