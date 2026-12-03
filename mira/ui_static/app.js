@@ -18,10 +18,10 @@
     // вложения вставляют текст файла в сообщение, голос работает через Web Speech API браузера.
     features: { attach: true, search: true, think: true, voice: true },
     typewriter: false,         // ответ показывается целиком, одним сообщением
-    replyBaseMs: 4200,         // естественная пауза перед ответом: 4,2–5,0 с,
-    replyPerCharMs: 3,         //   чуть дольше для длинного ответа (не больше +0,4 с)
-    replyLengthCapMs: 400,
-    replyJitterMs: 400,        //   и разная для разных вопросов, но одинаковая для одного и того же
+    replyBaseMs: 0,            // без искусственной паузы: ответ показывается сразу, как только готов
+    replyPerCharMs: 0,
+    replyLengthCapMs: 0,
+    replyJitterMs: 0,
     historyLimit: 50,
     counterFrom: 420,          // с какого числа символов показывать счётчик
     maxFileBytes: 512 * 1024,  // вложения: только текстовые файлы до 512 КБ
