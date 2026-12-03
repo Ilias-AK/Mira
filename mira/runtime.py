@@ -27,6 +27,7 @@ from mira.bank import Bank, cosine, fill_gender, grams, norm
 from mira.filters import clean, mentioned, persona_problem, score as fit_score, turn_problem, content_words
 from mira.user_facts import UserFacts
 from mira.works import find_work, followup as work_followup
+from mira.context_followups import find_context, followup as context_followup
 from mira.sayings import complete as complete_saying, special as special_task
 from mira.word_problems import CountingState, spoken_arithmetic
 from mira.generic import Generic
@@ -484,6 +485,7 @@ class MiraRuntime:
         self.aliases = []          # team Q&A topics each question resembled
         self.used = set()          # normalized replies already said this round
         self.work_turns = []       # любимый фильм/сериал/книга, о которых шла речь в каждом ответе
+        self.ctx_turns = []        # тема каждого ответа: кошка, брат, Педри, Стамбул… — для «как зовут?», «почему?»
         self.qa = []               # (normalized question, answer) for this round
         self.dialog = DialogMemory()
         self.pinned = {}           # topic key -> what Mira already answered on it this round
@@ -1244,6 +1246,7 @@ class MiraRuntime:
         self._last_model = None
         self._prediction = None
         self._followed_work = None
+        self._followed_ctx = None
         hall = self.mode == "hall"
         exact_hit = self._exact(question)
         self._asked, self._polarity = question, human_question(question)
@@ -1268,6 +1271,20 @@ class MiraRuntime:
             if followed:
                 text, route, topic = followed[0], "work_followup", "favorite"
                 self._followed_work = followed[1]
+        recent_user = [t["text"] for t in self.history if t["role"] == "user"][-2:]
+        user_told = (any("?" not in u and re.search(r"(?i)\b(?:у\s+меня|мой|моя|мое|моё|мои|я)\b", u) for u in recent_user)
+                     and not re.search(r"(?i)\b(?:у\s+тебя|твой|твоя|твоё|твое|твои|тебе)\b", question))
+        if text is None and user_told and re.search(r"(?i)^\W*(?:а\s+)?как\s+(?:его|е[её])\s+зовут\W*$", question):
+            for animal in ("кота", "кошку", "собаку", "питомца"):
+                said = self.dialog.recall_user(f"как зовут моего {animal}?", True)
+                if said and not said.startswith(("Вы мне этого", "Ты мне этого")):
+                    text, route, topic = said, "user_memory", "memory"
+                    break
+        if text is None and not user_told:   # «у меня кот Пельмень» → «а как его зовут?» — про кота собеседника
+            ctx = context_followup(question, self.ctx_turns[-2:] + [find_context(question)])
+            if ctx:
+                text, route, topic = ctx[0], "ctx_followup", "persona"
+                self._followed_ctx = ctx[1]
         if text is None:
             recalled_early = self.facts.recall(question) or self.dialog.recall_user(question, self._formal(question))
             if recalled_early and not recalled_early.startswith(("Вы мне этого", "Ты мне этого")):
@@ -1466,6 +1483,10 @@ class MiraRuntime:
         self.aliases.append(self._aliases_for(question, topic))
         self.topics.append(topic)
         self.work_turns.append(self._followed_work if route == "work_followup" else (find_work(plain) or find_work(question)))
+        self.ctx_turns.append((find_context(plain) or [self._followed_ctx]) if route == "ctx_followup"
+                              else find_context(plain) + [k for k in find_context(question) if k not in find_context(plain)
+                                                           and "?" in question
+                                                           and not re.search(r"(?i)\b(?:у\s+меня|мой|моя|мое|моё|мои|моего|моей|я)\b", question)])
         self.used.add(norm(plain))
         self.session_used.add(norm(plain))
         self.session_openers[opener(plain)] += 1
