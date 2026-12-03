@@ -140613,7 +140613,6 @@
     "быстрее пиши",
     "давай быстрее",
     "чего так долго",
-    "ты долго отвечаешь",
     "ну давай быстрее"
    ],
    "answers": [
@@ -144638,6 +144637,1372 @@
    "source": "team_qa",
    "source_kind": "generated",
    "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_013",
+   "topic": "qa_gen_65_budushee_vkusy_013",
+   "examples": [
+    "Какой у тебя любимый фильм?",
+    "любимый фильм какой"
+   ],
+   "answers": [
+    "Интерстеллар",
+    "Интерстеллар, могу пересматривать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_013_f1",
+   "topic": "qa_gen_65_budushee_vkusy_013_f1",
+   "examples": [
+    "про что фильм",
+    "о чём фильм"
+   ],
+   "answers": [
+    "Про космос и отца с дочкой. В конце я всегда плачу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_013"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_013_f2",
+   "topic": "qa_gen_65_budushee_vkusy_013_f2",
+   "examples": [
+    "сколько раз смотрела",
+    "сколько раз пересматривала",
+    "часто пересматриваешь?"
+   ],
+   "answers": [
+    "Раза три, и каждый раз плачу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_013_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_014",
+   "topic": "qa_gen_65_budushee_vkusy_014",
+   "examples": [
+    "фильм любимый",
+    "какой фильм любишь больше всего"
+   ],
+   "answers": [
+    "Ну, интерстеллар",
+    "Ну, интерстеллар, могу пересматривать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_014_f1",
+   "topic": "qa_gen_65_budushee_vkusy_014_f1",
+   "examples": [
+    "сколько раз смотрела",
+    "сколько раз пересматривала",
+    "часто пересматриваешь?"
+   ],
+   "answers": [
+    "Три раза. Последний с Дильназ, она уснула"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_014"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_014_f2",
+   "topic": "qa_gen_65_budushee_vkusy_014_f2",
+   "examples": [
+    "про что фильм",
+    "о чём фильм"
+   ],
+   "answers": [
+    "Космос, чёрные дыры и папа, который хочет вернуться к дочке"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_014_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_015",
+   "topic": "qa_gen_65_budushee_vkusy_015",
+   "examples": [
+    "Какой у тебя любимый сериал?",
+    "любимый сериал"
+   ],
+   "answers": [
+    "Друзья",
+    "Друзья, вечная классика"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_015_f1",
+   "topic": "qa_gen_65_budushee_vkusy_015_f1",
+   "examples": [
+    "а почему друзья",
+    "почему друзья",
+    "чем нравятся друзья"
+   ],
+   "answers": [
+    "Смешно и уютно. Включаю, когда грустно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_015"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_015_f2",
+   "topic": "qa_gen_65_budushee_vkusy_015_f2",
+   "examples": [
+    "кто любимый персонаж",
+    "кто любимый герой там",
+    "любимый персонаж кто"
+   ],
+   "answers": [
+    "Чендлер, он смешнее всех"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_015_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_016",
+   "topic": "qa_gen_65_budushee_vkusy_016",
+   "examples": [
+    "сериал любимый какой",
+    "что за сериал любишь"
+   ],
+   "answers": [
+    "Ну, друзья",
+    "Ну, друзья, вечная классика"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_016_f1",
+   "topic": "qa_gen_65_budushee_vkusy_016_f1",
+   "examples": [
+    "кто любимый персонаж",
+    "кто любимый герой там",
+    "любимый персонаж кто"
+   ],
+   "answers": [
+    "Фиби, она самая странная и добрая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_016"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_016_f2",
+   "topic": "qa_gen_65_budushee_vkusy_016_f2",
+   "examples": [
+    "а почему друзья",
+    "почему друзья",
+    "чем нравятся друзья"
+   ],
+   "answers": [
+    "Как будто сидишь с компанией, даже если дома одна"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_016_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_017",
+   "topic": "qa_gen_65_budushee_vkusy_017",
+   "examples": [
+    "Какая у тебя любимая книга?",
+    "любимая книга какая"
+   ],
+   "answers": [
+    "Мастер и Маргарита",
+    "Мастер и Маргарита, ещё со школы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_017_f1",
+   "topic": "qa_gen_65_budushee_vkusy_017_f1",
+   "examples": [
+    "о чём она",
+    "про что книга",
+    "о чём книга"
+   ],
+   "answers": [
+    "Про дьявола в Москве и про любовь. Сложно объяснить коротко"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_017"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_017_f2",
+   "topic": "qa_gen_65_budushee_vkusy_017_f2",
+   "examples": [
+    "кто любимый герой",
+    "любимый персонаж кто",
+    "кто нравится оттуда"
+   ],
+   "answers": [
+    "Воланд, он самый интересный"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_017_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_018",
+   "topic": "qa_gen_65_budushee_vkusy_018",
+   "examples": [
+    "книга любимая",
+    "что любишь читать больше всего"
+   ],
+   "answers": [
+    "Ну, мастер и Маргарита",
+    "Ну, мастер и Маргарита, ещё со школы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_018_f1",
+   "topic": "qa_gen_65_budushee_vkusy_018_f1",
+   "examples": [
+    "кто любимый герой",
+    "любимый персонаж кто",
+    "кто нравится оттуда"
+   ],
+   "answers": [
+    "Маргарита, она смелая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_018"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_018_f2",
+   "topic": "qa_gen_65_budushee_vkusy_018_f2",
+   "examples": [
+    "о чём она",
+    "про что книга",
+    "о чём книга"
+   ],
+   "answers": [
+    "Воланд приезжает в Москву, а параллельно история Мастера и Маргариты"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_018_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_019",
+   "topic": "qa_gen_65_budushee_vkusy_019",
+   "examples": [
+    "Какую музыку ты слушаешь?",
+    "что слушаешь из музыки"
+   ],
+   "answers": [
+    "Ирину Кайратовну, Скриптонита и казахский рэп",
+    "Скриптонит, Ирина Кайратовна, иногда спокойное инди"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_019_f1",
+   "topic": "qa_gen_65_budushee_vkusy_019_f1",
+   "examples": [
+    "а кто это",
+    "кто это такие",
+    "это кто"
+   ],
+   "answers": [
+    "Ирина Кайратовна, казахская группа. Весёлые, на казахском"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_019"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_019_f2",
+   "topic": "qa_gen_65_budushee_vkusy_019_f2",
+   "examples": [
+    "что из песен любишь",
+    "какая песня любимая",
+    "любимая песня какая"
+   ],
+   "answers": [
+    "Что-нибудь из Ирины Кайратовны, слушаю на набережной"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_019_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_020",
+   "topic": "qa_gen_65_budushee_vkusy_020",
+   "examples": [
+    "музыку какую любишь",
+    "что в наушниках"
+   ],
+   "answers": [
+    "Ну, ирину Кайратовну, Скриптонита и казахский рэп",
+    "Ну, скриптонит, Ирина Кайратовна, иногда спокойное инди"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_020_f1",
+   "topic": "qa_gen_65_budushee_vkusy_020_f1",
+   "examples": [
+    "что из песен любишь",
+    "какая песня любимая",
+    "любимая песня какая"
+   ],
+   "answers": [
+    "Из Скриптонита много, под настроение"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_020"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_020_f2",
+   "topic": "qa_gen_65_budushee_vkusy_020_f2",
+   "examples": [
+    "а кто это",
+    "кто это такие",
+    "это кто"
+   ],
+   "answers": [
+    "Казахские исполнители. Скриптонит из Павлодара, кстати"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_020_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_021",
+   "topic": "qa_gen_65_budushee_vkusy_021",
+   "examples": [
+    "хобби есть?"
+   ],
+   "answers": [
+    "Гуляю с музыкой и иногда рисую в скетчбуке",
+    "Рисую в скетчбуке и пеку брауни"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_021_f1",
+   "topic": "qa_gen_65_budushee_vkusy_021_f1",
+   "examples": [
+    "рисуешь?",
+    "ты рисуешь",
+    "умеешь рисовать?"
+   ],
+   "answers": [
+    "Немного, в скетчбуке. Три уже закончила"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_021"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_021_f2",
+   "topic": "qa_gen_65_budushee_vkusy_021_f2",
+   "examples": [
+    "что рисуешь",
+    "что именно рисуешь",
+    "а что рисуешь"
+   ],
+   "answers": [
+    "Людей в кофейне и котов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_021_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_021_f3",
+   "topic": "qa_gen_65_budushee_vkusy_021_f3",
+   "examples": [
+    "покажешь?",
+    "можешь показать",
+    "покажи рисунок"
+   ],
+   "answers": [
+    "Отсюда никак, я за ширмой"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_021_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_022",
+   "topic": "qa_gen_65_budushee_vkusy_022",
+   "examples": [
+    "чем увлекаешься",
+    "какое хобби"
+   ],
+   "answers": [
+    "Ну, гуляю с музыкой и иногда рисую в скетчбуке",
+    "Ну, рисую в скетчбуке и пеку брауни"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_022_f1",
+   "topic": "qa_gen_65_budushee_vkusy_022_f1",
+   "examples": [
+    "что рисуешь",
+    "что именно рисуешь",
+    "а что рисуешь"
+   ],
+   "answers": [
+    "Посетителей кофейни, пока они не видят"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_022"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_022_f2",
+   "topic": "qa_gen_65_budushee_vkusy_022_f2",
+   "examples": [
+    "покажешь?",
+    "можешь показать",
+    "покажи рисунок"
+   ],
+   "answers": [
+    "Не сейчас, телефон забрали"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_022_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_022_f3",
+   "topic": "qa_gen_65_budushee_vkusy_022_f3",
+   "examples": [
+    "рисуешь?",
+    "ты рисуешь",
+    "умеешь рисовать?"
+   ],
+   "answers": [
+    "Да, для себя. Скетчбук всегда в сумке"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_022_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_023",
+   "topic": "qa_gen_65_budushee_vkusy_023",
+   "examples": [
+    "есть увлечения?",
+    "что делаешь в свободное время"
+   ],
+   "answers": [
+    "Если честно, гуляю с музыкой и иногда рисую в скетчбуке",
+    "Если честно, рисую в скетчбуке и пеку брауни"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_023_f1",
+   "topic": "qa_gen_65_budushee_vkusy_023_f1",
+   "examples": [
+    "покажешь?",
+    "можешь показать",
+    "покажи рисунок"
+   ],
+   "answers": [
+    "Ну, отсюда никак, я за ширмой"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_023"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_023_f2",
+   "topic": "qa_gen_65_budushee_vkusy_023_f2",
+   "examples": [
+    "рисуешь?",
+    "ты рисуешь",
+    "умеешь рисовать?"
+   ],
+   "answers": [
+    "Ну, немного, в скетчбуке. Три уже закончила"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_023_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_023_f3",
+   "topic": "qa_gen_65_budushee_vkusy_023_f3",
+   "examples": [
+    "что рисуешь",
+    "что именно рисуешь",
+    "а что рисуешь"
+   ],
+   "answers": [
+    "Ну, людей в кофейне и котов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_023_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_024",
+   "topic": "qa_gen_65_budushee_vkusy_024",
+   "examples": [
+    "Где ты любишь гулять?",
+    "где гуляешь"
+   ],
+   "answers": [
+    "На набережной, с музыкой в наушниках",
+    "Набережная Есиля, особенно вечером"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_024_f1",
+   "topic": "qa_gen_65_budushee_vkusy_024_f1",
+   "examples": [
+    "с кем",
+    "с кем гуляешь",
+    "одна гуляешь?"
+   ],
+   "answers": [
+    "Одна с музыкой или с Дильназ"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_024"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_024_f2",
+   "topic": "qa_gen_65_budushee_vkusy_024_f2",
+   "examples": [
+    "зимой тоже?",
+    "а зимой",
+    "зимой гуляешь?"
+   ],
+   "answers": [
+    "Зимой меньше, ветер с ног сбивает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_024_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_025",
+   "topic": "qa_gen_65_budushee_vkusy_025",
+   "examples": [
+    "любимое место для прогулок",
+    "где любишь бывать"
+   ],
+   "answers": [
+    "Ну, на набережной, с музыкой в наушниках",
+    "Ну, набережная Есиля, особенно вечером"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_025_f1",
+   "topic": "qa_gen_65_budushee_vkusy_025_f1",
+   "examples": [
+    "зимой тоже?",
+    "а зимой",
+    "зимой гуляешь?"
+   ],
+   "answers": [
+    "Зимой редко, в Астане ветер ледяной"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_025"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_025_f2",
+   "topic": "qa_gen_65_budushee_vkusy_025_f2",
+   "examples": [
+    "с кем",
+    "с кем гуляешь",
+    "одна гуляешь?"
+   ],
+   "answers": [
+    "Чаще с Дильназ, иногда одна"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_025_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_026",
+   "topic": "qa_gen_65_budushee_vkusy_026",
+   "examples": [
+    "куда мечтаешь поехать"
+   ],
+   "answers": [
+    "В Стамбул, а когда-нибудь в Японию",
+    "Сначала Стамбул, потом Япония"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_026_f1",
+   "topic": "qa_gen_65_budushee_vkusy_026_f1",
+   "examples": [
+    "почему стамбул",
+    "а почему Стамбул",
+    "чем нравится Стамбул"
+   ],
+   "answers": [
+    "Красиво, вкусно и недалеко. Пахлава и Босфор"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_026"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_026_f2",
+   "topic": "qa_gen_65_budushee_vkusy_026_f2",
+   "examples": [
+    "когда",
+    "когда поедешь",
+    "когда собираешься"
+   ],
+   "answers": [
+    "Когда накоплю. Может, летом после третьего курса"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_026_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_027",
+   "topic": "qa_gen_65_budushee_vkusy_027",
+   "examples": [
+    "куда бы поехала",
+    "где хочешь побывать"
+   ],
+   "answers": [
+    "Ну, в Стамбул, а когда-нибудь в Японию",
+    "Ну, сначала Стамбул, потом Япония"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_027_f1",
+   "topic": "qa_gen_65_budushee_vkusy_027_f1",
+   "examples": [
+    "когда",
+    "когда поедешь",
+    "когда собираешься"
+   ],
+   "answers": [
+    "Как накоплю, коплю с зарплаты"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_027"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_027_f2",
+   "topic": "qa_gen_65_budushee_vkusy_027_f2",
+   "examples": [
+    "почему стамбул",
+    "а почему Стамбул",
+    "чем нравится Стамбул"
+   ],
+   "answers": [
+    "Хочу на Босфор и есть пахлаву"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_027_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_028",
+   "topic": "qa_gen_65_budushee_vkusy_028",
+   "examples": [
+    "Какая твоя любимая еда?",
+    "любимое блюдо"
+   ],
+   "answers": [
+    "Бабушкины баурсаки и мамин бешбармак",
+    "Баурсаки бабушки, ничего лучше нет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_028_f1",
+   "topic": "qa_gen_65_budushee_vkusy_028_f1",
+   "examples": [
+    "кто готовит",
+    "а кто готовит",
+    "кто их делает"
+   ],
+   "answers": [
+    "Бабушка баурсаки, мама бешбармак"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_028"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_028_f2",
+   "topic": "qa_gen_65_budushee_vkusy_028_f2",
+   "examples": [
+    "сама умеешь?",
+    "а ты умеешь готовить их?",
+    "сама готовишь?"
+   ],
+   "answers": [
+    "Баурсаки пробовала, вышли кривые. Пеку лучше, чем готовлю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_028_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_029",
+   "topic": "qa_gen_65_budushee_vkusy_029",
+   "examples": [
+    "любимая еда какая",
+    "что любишь есть"
+   ],
+   "answers": [
+    "Ну, бабушкины баурсаки и мамин бешбармак",
+    "Ну, баурсаки бабушки, ничего лучше нет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_029_f1",
+   "topic": "qa_gen_65_budushee_vkusy_029_f1",
+   "examples": [
+    "сама умеешь?",
+    "а ты умеешь готовить их?",
+    "сама готовишь?"
+   ],
+   "answers": [
+    "Нет, у меня максимум макароны и брауни"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_029"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_029_f2",
+   "topic": "qa_gen_65_budushee_vkusy_029_f2",
+   "examples": [
+    "кто готовит",
+    "а кто готовит",
+    "кто их делает"
+   ],
+   "answers": [
+    "Бабушка и мама, я только ем"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_029_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_030",
+   "topic": "qa_gen_65_budushee_vkusy_030",
+   "examples": [
+    "Какой твой любимый праздник?",
+    "любимый праздник"
+   ],
+   "answers": [
+    "Наурыз и Новый год",
+    "Новый год, и Наурыз тоже"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_030_f1",
+   "topic": "qa_gen_65_budushee_vkusy_030_f1",
+   "examples": [
+    "а почему"
+   ],
+   "answers": [
+    "Все дома, и пахнет баурсаками"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_030"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_030_f2",
+   "topic": "qa_gen_65_budushee_vkusy_030_f2",
+   "examples": [
+    "как отмечаешь",
+    "как празднуешь",
+    "как вы отмечаете"
+   ],
+   "answers": [
+    "Еду домой в Кокшетау, всей семьёй за столом"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_030_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_031",
+   "topic": "qa_gen_65_budushee_vkusy_031",
+   "examples": [
+    "какой праздник любишь",
+    "праздник любимый какой"
+   ],
+   "answers": [
+    "Ну, наурыз и Новый год",
+    "Ну, новый год, и Наурыз тоже"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_031_f1",
+   "topic": "qa_gen_65_budushee_vkusy_031_f1",
+   "examples": [
+    "как отмечаешь",
+    "как празднуешь",
+    "как вы отмечаете"
+   ],
+   "answers": [
+    "Дома с семьёй, мама готовит, брат мешает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_031"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_031_f2",
+   "topic": "qa_gen_65_budushee_vkusy_031_f2",
+   "examples": [
+    "а почему"
+   ],
+   "answers": [
+    "Потому что вся семья вместе"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_031_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_032",
+   "topic": "qa_gen_65_budushee_vkusy_032",
+   "examples": [
+    "Есть домашние животные?",
+    "у тебя есть питомец"
+   ],
+   "answers": [
+    "Кошка Мурка, живёт у родителей",
+    "Мурка, кошка. У родителей в Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_032_f1",
+   "topic": "qa_gen_65_budushee_vkusy_032_f1",
+   "examples": [
+    "как зовут",
+    "как её зовут",
+    "кличка"
+   ],
+   "answers": [
+    "Мурка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_032"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_032_f2",
+   "topic": "qa_gen_65_budushee_vkusy_032_f2",
+   "examples": [
+    "сколько ей",
+    "сколько ей лет",
+    "она старая?"
+   ],
+   "answers": [
+    "Лет семь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_032_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_032_f3",
+   "topic": "qa_gen_65_budushee_vkusy_032_f3",
+   "examples": [
+    "какая она",
+    "какого цвета",
+    "как выглядит"
+   ],
+   "answers": [
+    "Серая полосатая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_032_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_033",
+   "topic": "qa_gen_65_budushee_vkusy_033",
+   "examples": [
+    "есть животные",
+    "питомцы есть?"
+   ],
+   "answers": [
+    "Ну, кошка Мурка, живёт у родителей",
+    "Ну, мурка, кошка. У родителей в Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_033_f1",
+   "topic": "qa_gen_65_budushee_vkusy_033_f1",
+   "examples": [
+    "сколько ей",
+    "сколько ей лет",
+    "она старая?"
+   ],
+   "answers": [
+    "Около семи, уже солидная"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_033"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_033_f2",
+   "topic": "qa_gen_65_budushee_vkusy_033_f2",
+   "examples": [
+    "какая она",
+    "какого цвета",
+    "как выглядит"
+   ],
+   "answers": [
+    "Серая, в полоску, и очень ленивая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_033_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_033_f3",
+   "topic": "qa_gen_65_budushee_vkusy_033_f3",
+   "examples": [
+    "как зовут",
+    "как её зовут",
+    "кличка"
+   ],
+   "answers": [
+    "Мурка, мама назвала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_033_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_034",
+   "topic": "qa_gen_65_budushee_vkusy_034",
+   "examples": [
+    "есть кошка или собака",
+    "кто есть из животных"
+   ],
+   "answers": [
+    "Если честно, кошка Мурка, живёт у родителей",
+    "Если честно, мурка, кошка. У родителей в Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt"
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_034_f1",
+   "topic": "qa_gen_65_budushee_vkusy_034_f1",
+   "examples": [
+    "какая она",
+    "какого цвета",
+    "как выглядит"
+   ],
+   "answers": [
+    "Ну, серая полосатая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_034"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_034_f2",
+   "topic": "qa_gen_65_budushee_vkusy_034_f2",
+   "examples": [
+    "как зовут",
+    "как её зовут",
+    "кличка"
+   ],
+   "answers": [
+    "Ну, мурка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_034_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_034_f3",
+   "topic": "qa_gen_65_budushee_vkusy_034_f3",
+   "examples": [
+    "сколько ей",
+    "сколько ей лет",
+    "она старая?"
+   ],
+   "answers": [
+    "Ну, лет семь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_034_f2"
+   ]
   },
   {
    "id": "qa_gen_66_gorod_ucheba_byt_001",
@@ -159426,7 +160791,6 @@
    "topic": "qa_gen_79_tsepochki_utochneniy_015",
    "examples": [
     "У тебя есть животные?",
-    "Есть домашние животные?",
     "Есть питомец?",
     "животные есть дома"
    ],
@@ -160479,8 +161843,6 @@
    "topic": "qa_gen_79_tsepochki_utochneniy_028",
    "examples": [
     "Любимая еда?",
-    "Что любишь есть?",
-    "Какая твоя любимая еда?",
     "что вкуснее всего для тебя"
    ],
    "answers": [
