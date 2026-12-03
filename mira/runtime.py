@@ -30,7 +30,7 @@ from mira.word_problems import CountingState, spoken_arithmetic
 from mira.generic import Generic
 from mira.frames import frame_answer, frame_key
 from mira.dialog_memory import DialogMemory
-from mira.hall import to_ty, hall_style, clock_answer, constraint, apply_constraint
+from mira.hall import to_ty, hall_style, clock_answer, future_answer, constraint, apply_constraint, plain_chat, PLAIN_OK
 from mira.round_memory import RoundMemory
 import copy
 
@@ -64,6 +64,8 @@ except Exception:  # pragma: no cover - lets the module run in a bare test envir
 
 FILLERS = re.compile(r"^\W*(?:(?:мира|слушай|кстати|ну|окей|ок|ладно|хорошо|да|так|блин|короче|слушай-ка|ну\s+хорошо|ну\s+ладно)\W+)+", re.IGNORECASE)
 QUESTION_WORD = re.compile(r"(?:^|[,;:]\s*|\s)(?:а\s+)?(?:что|как|какой|какая|какое|какие|какую|какого|каком|где|когда|куда|откуда|почему|зачем|сколько|кто|кем|чем|кого|кому|ч[её]|каким|зачем)\b(?!-)")
+DATE_QUESTION = re.compile(r"\bв\s+как\w+\s+(?:году|веке|месяце)\b|\bкакого\s+(?:числа|года)\b|\bсколько\s+лет\s+назад\b"
+                           r"|^\W*(?:а\s+)?(?:как\s+давно|когда)\b")
 QUESTION_WORD_START = re.compile(r"^\W*(?:а\s+)?(?:что|как|какой|какая|какое|какие|где|когда|куда|откуда|почему|зачем|сколько|кто|чем|чего|кого|кому|ч[её]|каким)\b")
 ADVICE = re.compile(r"\b(?:посоветуй\w*|подскажи\w*|что\s+(?:мне\s+)?делать|как\s+(?:мне\s+)?(?:лучше|быть|поступить)|стоит\s+ли|"
                     r"что\s+бы\s+ты\s+(?:сделала|выбрала)|на\s+моем\s+месте|как\s+думаешь,?\s+(?:стоит|надо|нужно))\b")
@@ -75,10 +77,15 @@ BACK_TO_YOU = re.compile(r"(?:^|[,.!?]\s*)а\s+(?:ты|у\s+тебя|тебе)(?
 SENTENCE = re.compile(r"[^.!?]+[.!?]*")
 KAZAKH = re.compile(r"[әіңғүұқөһӘІҢҒҮҰҚӨҺ]")
 PROPER = {"мира", "гульмира", "гульмайра", "ену", "кокшетау", "астана", "астане", "дильназ", "алихан", "мурка", "абай", "друзей"}
-LAST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:мой\s+|прошлый\s+|предыдущий\s+|последний\s+){1,2}вопрос\b|\bчто\s+(?:я|тебя)\s+(?:только\s+что|сейчас|до\s+этого|в\s+прошлый\s+раз)\s+спрашивал?\w*|\bповтори\s+(?:мой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?вопрос\b|\bо\s+ч[её]м\s+я\s+(?:только\s+что\s+)?спрашивал\w*")
+LAST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:мой\s+|прошлый\s+|предыдущий\s+|последний\s+){1,2}вопрос\b|\bчто\s+(?:я|тебя)\s+(?:только\s+что|сейчас|до\s+этого|в\s+прошлый\s+раз)\s+спрашивал?\w*|\bповтори\s+(?:мой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?вопрос\b|\bо\s+ч[её]м\s+я\s+(?:только\s+что\s+)?спрашивал\w*"
+                    r"|\bповтори\w*\s+(?:то\s*,?\s+)?что\s+я\s+(?:только\s+что\s+)?(?:сказал|спросил|написал)\w*|^\W*что\s+я\s+(?:только\s+что\s+)?(?:сказал|написал)\w*\W*$")
 BEFORE_Q = re.compile(r"^\W*(?:а\s+)?(?:до\s+(?:него|этого)|перед\s+(?:ним|этим)|а\s+ещ[её]\s+раньше|ещ[её]\s+раньше)\W*$")
 FIRST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:самый\s+)?первый\s+вопрос\b")
 LAST_A = re.compile(r"\bчто\s+ты\s+(?:только\s+что\s+)?ответила\b(?!\s+(?:про|о|об|насч[её]т|на)\b)|\bповтори\s+(?:свой\s+|твой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?ответ\b|\bчто\s+ты\s+(?:сказала|написала)\s+(?:до\s+этого|в\s+прошлый\s+раз|только\s+что)")
+# «что?», «а?», «не поняла», «повтори» сразу после ответа — переспрос: человек повторяет, что сказал
+PARDON = re.compile(r"^\W*(?:а|что|чего|чо|че|шо|что\W*что|в\s+смысле|не\s+понял\w*|не\s+расслышал\w*|не\s+услышал\w*|"
+                    r"повтори\w*(?:\s+(?:пожалуйста|плиз))?|(?:скажи\s+)?ещ[её]\s+раз|что\s+(?:ты\s+)?сказала|"
+                    r"(?:ты\s+)?о\s+ч[её]м\s+(?:ты|это)|ч[её]\s+сказала)\W*$")
 COUNT_Q = re.compile(r"\bсколько\s+(?:вопросов|раз)\s+(?:тебе\s+)?(?:уже\s+)?(?:задали|спросили)\b")
 
 
@@ -370,7 +377,7 @@ MEME_LATIN = [(r"six\W*seven", "сикс-севен"), (r"skibidi", "скиби�
               (r"tung", "тунг"), (r"sahur", "сахур"), (r"mog(?:ging|ged|s)?", "могнуть"), (r"okak", "окак"), (r"chill", "чилл"),
               (r"vibe", "вайб"), (r"red\W?flag", "ред флаг"), (r"green\W?flag", "грин флаг"), (r"npc", "нпс"), (r"based", "база"),
               (r"sus", "сус"), (r"bruh", "брух"), (r"lol", "лол"), (r"kek", "кек"), (r"goat", "гоат"), (r"pick\W?me", "пикми"),
-              (r"skuf", "скуф"), (r"toxic", "токсик"), (r"imba", "имба"), (r"rofl", "рофл"), (r"pepe", "пепе"), (r"watafa", "ватафа"),
+              (r"skuf", "скуф"), (r"mbti", "мбти"), (r"toxic", "токсик"), (r"imba", "имба"), (r"rofl", "рофл"), (r"pepe", "пепе"), (r"watafa", "ватафа"),
               (r"chinazes", "чиназес"), (r"doot", "дут"), (r"lamelo", "ламело"), (r"dop", "доп"), (r"yes", "ес"), (r"shrek", "шрек")]
 MEME_LATIN_RE = [(re.compile(r"(?i)(?<![A-Za-z])" + a + r"(?![A-Za-z])"), b) for a, b in MEME_LATIN]
 
@@ -793,6 +800,9 @@ class MiraRuntime:
             return f"Первым был вопрос: «{user_turns[0]}»"
         if LAST_A.search(q) and bot_turns:
             return f"Я ответила: «{bot_turns[-1]}»"
+        if PARDON.search(norm(question)) and bot_turns:
+            said = re.sub(r"^(?:Говорю|Я говорю|Я ответила)[:,]\s*«?|»$", "", bot_turns[-1]).strip()
+            return f"Говорю, {self._lower_first(said)}"
         if COUNT_Q.search(q):
             n = len(user_turns)
             return f"Это уже {n + 1}-й вопрос, если считать этот" if n else "Это первый"
@@ -1037,6 +1047,8 @@ class MiraRuntime:
             return "reply_positive" if positive else "reply_situation"
         if ADVICE.search(q) or shape == "advice":
             return "advice"
+        if DATE_QUESTION.search(q) and self.fallbacks.get("q_when"):
+            return "q_when"    # «в каком году был основан рим» — вопрос о дате, даже без знака вопроса
         if "?" in q or QUESTION_WORD_START.search(q):
             wh = QUESTION_WORD.search(q) or QUESTION_WORD_START.search(q)
             if not wh:
@@ -1195,6 +1207,10 @@ class MiraRuntime:
             if remembered:
                 text, route, topic = remembered, "dialog_memory", "memory"
         if text is None:
+            future = future_answer(question)    # «что было 21 февраля 2027» — это ещё не наступило
+            if future:
+                text, route, topic = future, "future_date", "clock"
+        if text is None:
             clock = clock_answer(question)
             if clock:
                 text, route, topic = clock, "clock", "clock"
@@ -1350,6 +1366,14 @@ class MiraRuntime:
         if exact_hit:   # a fixed answer: word for word, no typo, no «я же уже говорила», in any mode
             text = plain = exact_hit["answers"][0]
             route, topic, self._pending_pin = "exact:" + exact_hit["id"], exact_hit.get("topic"), None
+        if PLAIN_OK.search(text) or PLAIN_OK.search(plain):
+            # скобки-смайлики, тире, кавычки, двоеточия и прочие знаки убираем во всех режимах, включая точные ответы:
+            # люди в чате так не пишут (дефис внутри слова, время, «%» и . , ! ? остаются)
+            text, plain = plain_chat(text), plain_chat(plain)
+            if not text.strip(" .,!?"):
+                text = plain = "Ага"
+            # «тупик.)» -> «тупик.»: точку в конце люди в чате обычно не ставят
+            text, plain = (s[:-1] if s.endswith(".") and not s.endswith("..") else s for s in (text, plain))
         first_number = re.match(r"^\W*(?:(минус)\s+)?(-?\d+)\b", text, re.I)
         self._last_number = (int(first_number.group(2)) * (-1 if first_number.group(1) else 1)
                              if route == "counting" and first_number else None)

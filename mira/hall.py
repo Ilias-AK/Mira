@@ -214,19 +214,85 @@ LAUGH = re.compile(r"(?i)[,.]?\s*\b(?:а?х[ах]{2,}\w*|хех\w*|лол)\b[,.]
 BACK_Q = re.compile(r"(?i)\b(?:а\s+ты|а\s+у\s+тебя|а\s+тебе|а\s+вы|а\s+у\s+вас|а\s+вам|ты\s+как|тебя|тебе|твой|твоя|твои|сам[аи]?|у\s+тебя)\b")
 
 
-def hall_style(text: str, keep_questions: bool = False, protect=frozenset()) -> str:
-    """Chat reply -> written answer for the hall. protect: the asker's own words, never changed."""
-    t = to_vy(plural_slots(str(text).strip()), protect)
-    t = LAUGH.sub("", t)
-    t = SMILE_MID.sub(".", t)
+def strip_smileys(text: str) -> str:
+    """Убрать чатовые смайлики-скобки «)» и «(»: люди в чате Миры ими не пишут.
+
+    «Здорово)» -> «Здорово», «Ого, круто) Расскажи» -> «Ого, круто. Расскажи»,
+    «ладно?) Сейчас» -> «ладно? Сейчас», «Эх( Надеюсь» -> «Эх. Надеюсь».
+    """
+    t = SMILE_MID.sub(".", str(text))
     t = SMILE_END.sub("", t)
     t = re.sub(r"[)(]{2,}", "", t)
     t = re.sub(r"\s*\)\s*([,.])", r"\1", t)
     t = re.sub(r"\s*\(\s*", " ", t)
     t = re.sub(r"\s*\)\s*", ". ", t)
     t = re.sub(r"(?<!\.)\.\s+\.(?!\.)", ".", t)
+    t = re.sub(r"([!?])\.(?!\.)", r"\1", t)          # «ладно?)» перед новой фразой не даёт «?.»
     t = re.sub(r"\s+([,.!?])", r"\1", t)
-    t = re.sub(r"\s{2,}", " ", t).strip(" ,;—-")
+    return re.sub(r"\s{2,}", " ", t).strip(" ,;—-")
+
+
+PLAIN_OK = re.compile(r"[^\w\s.,!?]")             # всё, кроме букв, цифр, пробелов и . , ! ?
+CLAUSE_DASH = re.compile(r"\s+[-–—]+\s+|^\s*[-–—]+\s*|\s*[-–—]+\s*$")
+QUOTE_LEAD = re.compile(r"(:\s*[«\"“„]\s*)([^\W\d_])([^\W\d_]*)")
+# имена и названия остаются с заглавной, когда цитата после двоеточия становится частью фразы
+KEEP_CAPS = {"мира", "гульмира", "гульмайра", "ену", "кокшетау", "астана", "астане", "астану", "дильназ", "алихан", "мурка",
+             "абай", "абая", "барселона", "барса", "педри", "месси", "бускетс", "стамбул", "япония", "актау", "алматы",
+             "бурабай", "казахстан", "интерстеллар", "друзья", "код", "наурыз", "aitu"}
+
+
+def _quote_lower(m):
+    word = m.group(2) + m.group(3)
+    if word.lower() in KEEP_CAPS or (len(word) > 1 and word[1].isupper()):   # имя или аббревиатура
+        return m.group(0)
+    return m.group(1) + m.group(2).lower() + m.group(3)
+
+
+def plain_chat(text: str) -> str:
+    """Ответ без «нечеловеческих» знаков: люди в чате не пишут скобки, тире, кавычки, двоеточия и прочее.
+
+    Остаётся: буквы, цифры, пробелы, . , ! ? и многоточие; дефис внутри слова («что-то», «IT-университет»),
+    апостроф внутри слова («д'Артаньян»), время и счёт («18:30», «1:0»), десятичная запятая («3,5»), «%».
+      «Я за ширмой — тут только экран» -> «Я за ширмой, тут только экран»
+      «Самое любимое — «Код Гиас».»    -> «Самое любимое, Код Гиас.»
+      «Минут 8-10 и всё»               -> «Минут 8 или 10 и всё»
+      «Хорошо: дважды два — пять»      -> «Хорошо, дважды два, пять»
+    """
+    t = strip_smileys(text)
+    if not PLAIN_OK.search(t):
+        return t
+    t = re.sub(r"(?<!\d)(\d{4})\s*[-–—]\s*(\d{4})(?!\d)", r"с \1 по \2", t)        # 1914–1918 -> с 1914 по 1918
+    t = re.sub(r"(\d)\s*[-–—]\s*(\d)", r"\1 или \2", t)                              # 8-10 -> 8 или 10
+    t = re.sub(r"(^|\s)[-−–](?=\d)", r"\1минус ", t)                                 # -5 градусов -> минус 5 градусов
+    t = QUOTE_LEAD.sub(_quote_lower, t)                  # «Вы спрашивали: «Какую книгу…»» -> «Вы спрашивали, какую книгу…»
+    t = re.sub(r"[«»“”„\"]", "", t)
+    t = re.sub(r"(?<=\d):(?=\d)", "\x00", t)                                          # 18:30, 1:0 остаются
+    t = re.sub(r"\s*[:;]\s*", ", ", t).replace("\x00", ":")
+    t = re.sub(r"\s*=\s*", " равно ", t)
+    t = re.sub(r"(?<=[^\W\d_])\s*/\s*(?=[^\W\d_])", " или ", t)                       # чай/кофе -> чай или кофе
+    t = re.sub(r"\s*&\s*", " и ", t)
+    t = CLAUSE_DASH.sub(", ", t)
+    t = re.sub(r"(?<=\s)[-–—]+|[-–—]+(?=\s)|[–—]", " ", t)                           # тире без пары пробелов
+    t = re.sub(r"(?<![^\W\d_])'|'(?![^\W\d_])", " ", t)                               # кавычка-апостроф не внутри слова
+    t = re.sub(r"[_*#~`^|\\\[\]{}<>@/+]", " ", t)
+    t = t.replace("…", "...")
+    t = re.sub(r"\s+([,.!?])", r"\1", t)
+    t = re.sub(r",+", ",", t)
+    t = re.sub(r",(?=[.!?])", "", t)                                                  # «, .» -> «.»
+    t = re.sub(r"([.!?]),", r"\1", t)
+    t = re.sub(r",(?=[^\W\d_])", ", ", t)                                             # 3,5 не трогаем
+    t = re.sub(r"\s{2,}", " ", t).strip(" ,")
+    t = re.sub(r"^[.,]+(?!\.)\s*|^\.\.\.\s*", "", t)                                  # «…из пруда» -> «из пруда»
+    if t[:1].islower() and re.sub(r"^\W+", "", str(text))[:1].isupper():   # заглавная была до снятого знака
+        t = t[0].upper() + t[1:]
+    return t
+
+
+def hall_style(text: str, keep_questions: bool = False, protect=frozenset()) -> str:
+    """Chat reply -> written answer for the hall. protect: the asker's own words, never changed."""
+    t = to_vy(plural_slots(str(text).strip()), protect)
+    t = LAUGH.sub("", t)
+    t = strip_smileys(t)
     # drop a trailing counter-question addressed to the asker when something else remains
     parts = re.findall(r"[^.!?]+[.!?]*", t)
     popped = False
@@ -245,6 +311,84 @@ MONTHS = ["января", "февраля", "марта", "апреля", "ма�
 WEEKDAYS = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
 SEASONS = {12: "зима", 1: "зима", 2: "зима", 3: "весна", 4: "весна", 5: "весна", 6: "лето", 7: "лето", 8: "лето",
            9: "осень", 10: "осень", 11: "осень"}
+
+
+MONTH_STEMS = ("янв", "фев", "мар", "апр", "ма", "июн", "июл", "авг", "сен", "окт", "ноя", "дек")
+MONTHS_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
+_MONTH_RE = r"(янв\w*|фев\w*|мар\w*|апр\w*|ма[йяе]\w*|июн\w*|июл\w*|авг\w*|сен\w*|окт\w*|ноя\w*|дек\w*)"
+FUTURE_FULL = re.compile(r"\b(\d{1,2})\s+" + _MONTH_RE + r"\s+(\d{4})\b")
+FUTURE_NUM = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b")
+FUTURE_MONTH = re.compile(r"\b" + _MONTH_RE + r"\s+(\d{4})\b")
+FUTURE_YEAR = re.compile(r"\b(2\d{3})\s*(?:г\b|год\w*)?")
+PAST_TENSE = re.compile(r"\b(?:был\w*|случил\w*|произош\w*|прош[её]л\w*|прошл\w*|выиграл\w*|победил\w*|проиграл\w*|стал[аио]?"
+                        r"|вышел|вышла|вышли|помнишь|помните|отмечал\w*|делал\w*|видел\w*|ездил\w*|ходил\w*|состоял\w*"
+                        r"|умер\w*|закончил\w*|начал\w*|приняли|выбрали|забил\w*|чем\s+запомнил\w*)\b")
+FUTURE_TENSE = re.compile(r"\b(?:будет|будешь|будете|будут|буду|станет|станешь|планиру\w*|собира\w*|хочешь|хотите|пойдешь|поедешь"
+                          r"|случится|произойдет|ждешь|ждете|исполнится|наступит|мечта\w*|через)\b")
+
+
+def _month_index(word: str) -> int | None:
+    word = word.lower()
+    if word.startswith("мар"):
+        return 2
+    if word.startswith("ма"):
+        return 4
+    for i, stem in enumerate(MONTH_STEMS):
+        if word.startswith(stem):
+            return i
+    return None
+
+
+def future_answer(question: str, now: _dt.datetime | None = None) -> str | None:
+    """«Что было 21 февраля 2027 года?» — это ещё не наступило. Планы на будущее («где будешь 31 декабря») не трогаем."""
+    q = _norm(question)
+    now = now or _dt.datetime.now()
+    today = now.date()
+    age = re.search(r"\bсколько\s+(?:тебе|вам)\s+(?:лет\s+)?(?:будет|исполнится|было)\s+(?:лет\s+)?(?:в\s+)?(\d{4})", q)
+    if age and 2006 <= int(age.group(1)) < 2100:
+        years = int(age.group(1)) - 2006                      # канон: 14 марта 2006
+        word = "год" if years % 10 == 1 and years % 100 != 11 else \
+            "года" if 2 <= years % 10 <= 4 and not 12 <= years % 100 <= 14 else "лет"
+        return f"{years} {word}, если считать после четырнадцатого марта" if years else "Я как раз в том году родилась"
+    if FUTURE_TENSE.search(q):
+        return None
+    asked, label = None, None
+    m = FUTURE_FULL.search(q)
+    if m:
+        month = _month_index(m.group(2))
+        try:
+            asked = _dt.date(int(m.group(3)), month + 1, int(m.group(1))) if month is not None else None
+        except ValueError:
+            asked = None
+        if asked:
+            label = f"{asked.day} {MONTHS[asked.month - 1]} {asked.year} года"
+    if asked is None and (m := FUTURE_NUM.search(q)):
+        try:
+            asked = _dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+            label = f"{asked.day} {MONTHS[asked.month - 1]} {asked.year} года"
+        except ValueError:
+            asked = None
+    if asked is None and (m := FUTURE_MONTH.search(q)):
+        month = _month_index(m.group(1))
+        if month is not None:
+            year = int(m.group(2))
+            if (year, month + 1) > (today.year, today.month):
+                asked, label = _dt.date(year, month + 1, 1), f"{MONTHS[month]} {year} года"
+    if asked is None and PAST_TENSE.search(q):
+        years = [int(y) for y in FUTURE_YEAR.findall(q) if 1900 < int(y) < 3000]
+        future = [y for y in years if y > today.year]
+        if future and len(years) == len(future):
+            asked, label = _dt.date(future[0], 1, 1), f"{future[0]} года"
+    if asked is None or asked <= today:
+        return None
+    if not (PAST_TENSE.search(q) or re.search(r"\bчто\s+(?:там\s+)?(?:было|случилось|произошло)?\b", q) or FUTURE_FULL.search(q)):
+        return None
+    now_label = f"{today.day} {MONTHS[today.month - 1]} {today.year}"
+    gen = label[0].upper() + label[1:]
+    options = [f"Так это ещё не наступило. Сегодня только {now_label}",
+               f"Это же будущее, до него ещё дожить надо. Сейчас {MONTHS_NOM[today.month - 1]} {today.year}",
+               f"Подловить решили? {gen} ещё не было"]
+    return options[sum(map(ord, q)) % len(options)]
 
 
 def clock_answer(question: str, now: _dt.datetime | None = None) -> str | None:

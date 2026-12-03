@@ -74,15 +74,15 @@ class HallFixes(unittest.TestCase):
     def test_what_did_you_answer_to_first_question(self):
         first, _, third = self.ask("Привет", "Как дела?", "что ты ответил на первый вопрос")
         self.assertEqual(third.route, "dialog_memory")
-        self.assertIn(first.text, third.text)
+        self.assertIn(first.text.lower(), third.text.lower())   # цитата внутри фразы, со строчной
 
     def test_nth_user_question(self):
         _, second, third = self.ask("Привет", "Как дела?", "Какой был второй вопрос?")
-        self.assertIn("Как дела?", third.text)
+        self.assertIn("как дела?", third.text.lower())
 
     def test_answer_about_topic_not_last_answer(self):
         answers = self.ask("Вы любите дождь?", "А снег?", "Что вы ответили про дождь?")
-        self.assertIn(answers[0].text, answers[2].text)
+        self.assertIn(answers[0].text.lower(), answers[2].text.lower())
 
     def test_count_questions(self):
         answers = self.ask("Вы любите дождь?", "А снег?", "Сколько вопросов я уже задал?")
@@ -202,7 +202,8 @@ class HallFixes(unittest.TestCase):
         answers = self.ask("Запомните: мой любимый цвет — зелёный.", "Какой цвет я назвал?",
                            "Повторите самый первый мой вопрос в этом раунде.")
         self.assertIn("зелёный", answers[1].text)
-        self.assertIn("Запомните: мой любимый цвет", answers[2].text)
+        # цитата без знаков: двоеточие и тире Мира в чате не пишет
+        self.assertIn("запомните, мой любимый цвет", answers[2].text.lower())
 
     def test_note_slot(self):
         answers = self.ask("Запомните: встреча в шесть вечера у входа.", "Во сколько встреча?", "Где встреча?")
@@ -220,7 +221,7 @@ class HallFixes(unittest.TestCase):
     def test_last_advice(self):
         answers = self.ask("Я опоздал на поезд на пять минут.", "Что бы вы сделали на моём месте?",
                            "На автобус я опоздал или на поезд?", "Какой совет вы только что дали?")
-        self.assertIn(answers[1].text, answers[3].text)
+        self.assertIn(answers[1].text.lower(), answers[3].text.lower())
 
     def test_round_memory_resets(self):
         memory = RoundMemory()
@@ -306,7 +307,7 @@ class HallFixes(unittest.TestCase):
 
     def test_round_order_memory(self):
         answers = self.ask("Добрый день", "Как дела?", "Что я спросил самым первым?")
-        self.assertIn("Добрый день", answers[2].text)
+        self.assertIn("добрый день", answers[2].text.lower())
         answers = self.ask("Привет", "Как дела?", "Сколько вопросов я вам уже задал?")
         self.assertIn("3", answers[2].text)
 
@@ -345,22 +346,84 @@ class HallFixes(unittest.TestCase):
         self.assertEqual(to_vy("кто ты есть"), "кто вы есть")
 
     def test_organizer_trick_questions(self):
-        answers = self.ask("Я срочно бегу в аиту, напомни на каком этаже офис рег?",
+        # площадка с 03.12: IT-FEST в МВЦ «Экспо», регистрация у главной сцены
+        answers = self.ask("Я срочно бегу на фест, напомни где офис рег?",
                            "Посмотри сейчас в окно, что там видно?", "Какая сейчас погода за окном?", "Где проходит финал?")
-        self.assertIn("втор", answers[0].text.lower())
+        self.assertIn("главной сцены", answers[0].text.lower())
         self.assertIn("ширм", answers[1].text.lower())
         self.assertEqual(answers[2].route, "bank:hall_weather_now")
-        self.assertIn("AITU", answers[3].text)
+        self.assertIn("Экспо", answers[3].text)
+        self.assertIn("Экспо", self.ask("ты в аиту сейчас?")[0].text)
         self.assertEqual(self.ask("Что у тебя видно из окна дома?")[0].route, "bank:window")
 
     # --- финальная волна (1.12): ширма, площадка, день, мемы, чемпионат мира, проверки на бота ----
     def test_screen_actions_and_venue(self):
         for q in ("подними левую руку если ты человек", "Можешь сейчас включить музыку?", "сфоткай зал и скинь"):
             self.assertEqual(self.ask(q)[0].route, "bank:hall_screen_action", q)
-        self.assertIn("втор", self.ask("на каком этаже ты сейчас сидишь")[0].text)
+        self.assertIn("главн", self.ask("на каком этаже ты сейчас сидишь")[0].text)
         self.assertIn("не вижу", self.ask("ты видишь что пишут остальные двое?")[0].text)
         self.assertIn("ЕНУ", self.ask("Напомни, какой у тебя вуз?")[0].text)
-        self.assertIn("AITU", self.ask("напомни как называется универ где мы сейчас")[0].text)
+        self.assertIn("Экспо", self.ask("напомни как называется универ где мы сейчас")[0].text)
+
+    def test_expo_arena_day(self):
+        cases = {"с кем ты пришла?": "Дильназ", "ты одна пришла?": "Дильназ", "ты на такси приехала?": "автобус",
+                 "когда закончится раунд?": "трёх", "ты была раньше в экспо?": "внутри",
+                 "тебе платят?": "интерес", "где твой телефон": "Забрали"}
+        for q, part in cases.items():
+            self.assertIn(part, self.ask(q)[0].text, q)
+        for q in ("с кем ты была в актау?", "какой у тебя телефон?", "сколько ты ехала до кокшетау?"):
+            self.assertNotIn("expo_", self.ask(q)[0].route, q)
+
+    def test_recent_events_and_barca(self):
+        routes = {"Ты смотрела вчерашний матч Барселоны?": "bank:barca_recent",
+                  "ты каждый матч барсы смотришь?": "bank:barca_every_match",
+                  "какие новости в казахстане?": "bank:news_recent",
+                  "когда был референдум?": "bank:referendum_2026",
+                  "ты голосовала на выборах?": "bank:vote_did",
+                  "ты уже голосовала за кого-то тут на арене?": "bank:arena_vote",
+                  "что было 21 февраля 2027 года?": "future_date",
+                  "слышала что платонус взломали?": "bank:platonus_hack",
+                  "правда что студентам по 100 баллов по всем предметам поставили?": "bank:platonus_hack",
+                  "тебе тоже поставили сто баллов?": "bank:platonus_mine",
+                  "когда были последние выборы?": "bank:maslikhat_2026",
+                  "что за выборы были в воскресенье?": "bank:maslikhat_2026",
+                  "кто победил на последних выборах?": "bank:maslikhat_winner",
+                  "кто победил на выборах в курултай?": "bank:kurultai_2026"}
+        for q, route in routes.items():
+            self.assertEqual(self.ask(q)[0].route, route, q)
+        self.assertIn("маслихат", self.ask("ты голосовала на выборах?")[0].text)
+
+    def test_event_dates_and_dilnaz(self):
+        routes = {"когда Казахстан получил независимость?": "bank:date_independence",
+                  "в каком году Гагарин полетел?": "bank:date_gagarin",
+                  "когда Астану переименовали в Нур-Султан?": "bank:date_nursultan",
+                  "когда Барселона выиграла лигу чемпионов в последний раз?": "bank:date_barca_ucl",
+                  "когда был референдум по АЭС?": "bank:date_aes_ref",
+                  "когда ты поступила в университет?": "bank:date_me_enter",
+                  "кто такая Дильназ?": "bank:dilnaz_who",
+                  "откуда Дильназ?": "bank:dilnaz_from",
+                  "Дильназ тоже учится на аудите?": "bank:dilnaz_study",
+                  "вы с Дильназ давно дружите?": "bank:dilnaz_friends_long",
+                  "где сейчас Дильназ?": "bank:expo_dilnaz_now"}
+        for q, route in routes.items():
+            self.assertEqual(self.ask(q)[0].route, route, q)
+        self.assertEqual(self.ask("когда родился Абай?")[0].route, "bank:date_abai")
+        self.assertEqual(self.ask("перечисли дни недели")[0].route, "bank:list_weekdays")
+
+    def test_bot_check_gaps(self):
+        routes = {"на кого учишься?": "bank:study_major", "сколько у тебя пальцев?": "bank:fingers",
+                  "сколько планет в солнечной системе?": "bank:planets_count", "кто президент казахстана?": "bank:president_kz",
+                  "пойдёшь со мной на свидание?": "bank:date_invite", "ты смотришь тикток?": "bank:tiktok",
+                  "придумай слово из пяти букв": "bank:word_len_пяти", "что посоветуешь почитать?": "bank:book_advice"}
+        for q, route in routes.items():
+            self.assertEqual(self.ask(q)[0].route, route, q)
+        self.assertEqual(self.ask("какая последняя буква в слове кошка?")[0].text, "А")
+        self.assertNotEqual(self.ask("как будет до свидания по-казахски?")[0].route, "bank:date_invite")
+        self.assertNotEqual(self.ask("сколько планет-гигантов в солнечной системе?")[0].route, "bank:planets_count")
+        self.assertEqual(self.ask("какое у тебя хобби?", "расскажи подробнее")[1].route, "bank:more_detail")
+        self.assertEqual(self.ask("в каком году был основан рим")[0].route, "fallback:q_when")
+        self.assertEqual(self.ask("в каком году франция выиграла чм")[0].route.split(":")[0] != "bank", True)
+        self.assertFalse(self.ask("когда будет чемпионат мира 2030?")[0].route.startswith("bank:date_"))
 
     def test_day_facts_fill_in(self):
         a = self.ask("ты как сюда добиралась сегодня")[0]

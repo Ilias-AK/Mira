@@ -27,6 +27,8 @@ EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]|\)\)|\(\(|:\)|:\(|\bахах
 KAZAKH = re.compile(r"[әіңғүұқөһӘІҢҒҮҰҚӨҺ]")
 BOTTY = re.compile(r"(?i)отличный\s+вопрос|безусловно|важно\s+отметить|надеюсь,?\s+(?:это\s+)?помо|как\s+(?:ии|искусственный|языковая\s+модель)"
                    r"|я\s+(?:бот|модель|нейросеть|программа)\b|chatgpt|claude|openai|во-первых")
+# скобки, кавычки, тире, двоеточия и прочее (дефис внутри слова, время 18:30 и . , ! ? … % можно)
+SYMBOLS = re.compile(r"[()\[\]{}«»\"“”„_*#~`^|\\<>@/+=;–—]|\s-\s|^-\s|(?<!\d):|:(?!\d)")
 SWEAR = re.compile(r"(?i)\b(?:бля\w*|хуй\w*|пизд\w*|еба\w*|ебу\w*|сука|нахуй)\b")
 
 
@@ -74,6 +76,10 @@ def check_answer(text, where, report):
         report("ERROR", where, f"звучит как бот: «{BOTTY.search(text).group(0)}»")
     if SWEAR.search(text):
         report("ERROR", where, "мат")
+    symbols = SYMBOLS.findall(re.sub(r"\{(?:x|X|ПОГОДА|ДОРОГА|ЗАВТРАК|ПРИШЛА|ОБЕД)\}", "", text))
+    if symbols:
+        report("WARN", where, f"знаки, которыми в чате не пишут ({' '.join(sorted(set(s.strip() for s in symbols)))}): "
+                              "рантайм их уберёт, но лучше писать без них")
     for rule, fragment in violations(text):
         report("ERROR", where, f"противоречит канону ({rule}): «{fragment}»")
 

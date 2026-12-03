@@ -125,6 +125,19 @@ def spoken_arithmetic(question: str) -> str | None:
     letters = re.search(r"\bсколько\s+букв\s+в\s+слове\s+[«\"']?([а-яa-z-]+)", q)
     if letters:
         return str(len(letters.group(1).replace("-", "")))
+    eq = re.search(r"(?:^|\s)(?:x|х|икс)\s*(\+|плюс|-|минус)\s*(\d+)\s*(?:=|равно|равняется)\s*(-?\d+)", q)
+    if eq:
+        a, b = int(eq.group(2)), int(eq.group(3))
+        x = b - a if eq.group(1) in ("+", "плюс") else b + a
+        return f"Икс равен {x}"   # «реши уравнение x плюс 5 равно 12» → «Икс равен 7»
+    edge = re.search(r"\b(перв|последн)\w*\s+букв\w*\s+(?:в\s+)?(?:слов\w*\s+)?[«\"']?([а-яa-z]+)", q)
+    if edge and edge.group(2) not in ("слове", "слова", "алфавите", "алфавита"):
+        word = edge.group(2)
+        letter = word[0] if edge.group(1) == "перв" else word[-1]
+        return letter.upper()   # «какая последняя буква в слове кошка» → «А»
+    alphabet = re.search(r"\b(перв|последн)\w*\s+букв\w*\s+(?:в\s+)?(?:русского\s+)?алфавит", q)
+    if alphabet:
+        return "А" if alphabet.group(1) == "перв" else "Я"
     for pattern, answer in FACTS:
         if re.search(pattern, q):
             return answer
