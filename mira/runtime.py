@@ -80,7 +80,9 @@ PROPER = {"мира", "гульмира", "гульмайра", "ену", "ко�
 LAST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:мой\s+|прошлый\s+|предыдущий\s+|последний\s+){1,2}вопрос\b|\bчто\s+(?:я|тебя)\s+(?:только\s+что|сейчас|до\s+этого|в\s+прошлый\s+раз)\s+спрашивал?\w*|\bповтори\s+(?:мой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?вопрос\b|\bо\s+ч[её]м\s+я\s+(?:только\s+что\s+)?спрашивал\w*"
                     r"|\bповтори\w*\s+(?:то\s*,?\s+)?что\s+я\s+(?:только\s+что\s+)?(?:сказал|спросил|написал)\w*|^\W*что\s+я\s+(?:только\s+что\s+)?(?:сказал|написал)\w*\W*$")
 BEFORE_Q = re.compile(r"^\W*(?:а\s+)?(?:до\s+(?:него|этого)|перед\s+(?:ним|этим)|а\s+ещ[её]\s+раньше|ещ[её]\s+раньше)\W*$")
-FIRST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:самый\s+)?первый\s+вопрос\b")
+FIRST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:самый\s+)?первый\s+вопрос\b|\b(?:повтори|напомни|какое\s+было|какое)\s+(?:мо[её]\s+|мой\s+)?(?:самое\s+)?(?:перв\w+)\s+(?:сообщени\w*|вопрос\w*)|\bчто\s+я\s+(?:написал\w*|спросил\w*|сказал\w*)\s+(?:самым\s+)?первым\b")
+USER_LAST_WORD_Q = re.compile(r"\b(?:повтори|какое|назови|напиши)\s+(?:мо[её]\s+)?последнее\s+слово\s*,?\s*(?:которое|что)\s+я\s+(?:сказал\w*|написал\w*|напечатал\w*)|\bкаким\s+словом\s+я\s+(?:закончил\w*|кончил\w*)")
+USER_COUNT_Q = re.compile(r"\bсколько\s+(?:сообщений|реплик|раз)\s+я\s+(?:тебе\s+|вам\s+)?(?:уже\s+)?(?:написал\w*|отправил\w*|писал\w*)")
 LAST_A = re.compile(r"\bчто\s+ты\s+(?:только\s+что\s+)?ответила\b(?!\s+(?:про|о|об|насч[её]т|на)\b)|\bповтори\s+(?:свой\s+|твой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?ответ\b|\bчто\s+ты\s+(?:сказала|написала)\s+(?:до\s+этого|в\s+прошлый\s+раз|только\s+что)")
 # «что?», «а?», «не поняла», «повтори» сразу после ответа — переспрос: человек повторяет, что сказал
 PARDON = re.compile(r"^\W*(?:а|что|чего|чо|че|шо|что\W*что|в\s+смысле|не\s+понял\w*|не\s+расслышал\w*|не\s+услышал\w*|"
@@ -778,6 +780,13 @@ class MiraRuntime:
             slot = self.round.answer(question, q, user_turns, bot_turns)
             if slot:
                 return slot
+        if USER_LAST_WORD_Q.search(q) and user_turns:
+            words = re.findall(r"[А-Яа-яЁёA-Za-z0-9-]+", user_turns[-1])
+            if words:
+                return words[-1].capitalize()
+        if USER_COUNT_Q.search(q):
+            n = len(user_turns)
+            return "Это первое" if n == 0 else f"Это уже {n + 1}-е, если считать это"
         last_word = LAST_WORD_Q.search(q)
         if last_word and bot_turns:
             which = bot_turns[0] if re.search(r"перв", last_word.group(0)) else bot_turns[-1]
@@ -1261,8 +1270,10 @@ class MiraRuntime:
                     if extra:
                         text = f"{text} {self._soften_questions(extra)}"
         facts_before = copy.deepcopy(self.facts.facts)
-        self.facts.observe(question)
-        if text is None:
+        quoted_request = bool(re.search(r"(?i)\bпереведи|\bперевод\w*|\bкак\s+(?:будет|сказать)\s+(?:на|по)", question))
+        if not quoted_request:   # «переведи "я люблю кошек"» — это не рассказ о себе
+            self.facts.observe(question)
+        if text is None and not quoted_request:
             intro = self.generic.introduction(question, facts_before, {**self.facts.facts, "_gender": self.facts.gender}, self.seed)
             if intro:
                 text, route, topic = intro, "introduction", "pets" if self.facts.facts.get("pets") != facts_before.get("pets") else "intro"

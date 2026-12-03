@@ -38,6 +38,12 @@ CASES = [
     ("меня зот Илияс", "илияс"),
     ("кем работают родители?", "медсестра"),
     ("во сколько закончится?", "до трёх"),
+    ("что ты думаешь о войне", "ужасно|горе"),
+    ("а про Токаева что думаешь", "не разбираюсь|не моя тема"),
+    ("за кого будешь голосовать", "тайн"),
+    ("у меня умерла бабушка", "соболез"),
+    ("переведи на английский я люблю кошек", "английск"),
+    ("а у меня плохо", "?"),
 ]
 
 
@@ -53,7 +59,7 @@ class LaptopCanon(unittest.TestCase):
             with self.subTest(question=question):
                 self.rt.reset()
                 text = self.rt.answer(question).text
-                self.assertIn(key, text.lower(), f"{question} -> {text}")
+                self.assertTrue(any(k in text.lower() for k in key.split("|")), f"{question} -> {text}")
                 self.assertFalse(violations(text), f"{question} -> {text}")
 
     def test_canon_rules(self):
