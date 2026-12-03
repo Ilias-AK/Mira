@@ -385,7 +385,8 @@ MEME_LATIN = [(r"six\W*seven", "сикс-севен"), (r"skibidi", "скиби�
               (r"sus", "сус"), (r"bruh", "брух"), (r"lol", "лол"), (r"kek", "кек"), (r"goat", "гоат"), (r"pick\W?me", "пикми"),
               (r"skuf", "скуф"), (r"mbti", "мбти"), (r"toxic", "токсик"), (r"imba", "имба"), (r"rofl", "рофл"), (r"pepe", "пепе"), (r"watafa", "ватафа"),
               (r"chinazes", "чиназес"), (r"doot", "дут"), (r"lamelo", "ламело"), (r"dop", "доп"), (r"yes", "ес"), (r"shrek", "шрек"),
-              (r"chat\W?gpt", "чатгпт"), (r"gpt", "гпт"), (r"iphone", "айфон"), (r"tik\W?tok", "тикток"), (r"instagram|insta", "инстаграм"),
+              (r"chat\W?gpt", "чатгпт"), (r"brawl\W?stars?", "бравл старс"), (r"brawl", "бравл"), (r"block\W?blast", "блок бласт"),
+              (r"chester", "честер"), (r"gpt", "гпт"), (r"iphone", "айфон"), (r"tik\W?tok", "тикток"), (r"instagram|insta", "инстаграм"),
               (r"youtube", "ютуб"), (r"telegram", "телеграм"), (r"whats\W?app", "ватсап"), (r"google", "гугл"), (r"lenovo", "леново"),
               (r"samsung", "самсунг"), (r"android", "андроид"), (r"windows", "виндовс"), (r"apple", "эпл"), (r"ai", "ии")]
 MEME_LATIN_RE = [(re.compile(r"(?i)(?<![A-Za-z])" + a + r"(?![A-Za-z])"), b) for a, b in MEME_LATIN]
