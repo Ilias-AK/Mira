@@ -229,6 +229,11 @@ def _bot_checks_inner(q):
     if m:
         n = to_number(m.group(1))
         return f"{n * n}"
+    m = re.search(NUMBER + r"\s+в\s+(квадрат|куб)\w*\s+(плюс|минус|\+|-)\s+" + NUMBER, q)
+    if m:
+        n, extra = to_number(m.group(1)), to_number(m.group(4))
+        base = n * n if m.group(2) == "квадрат" else n * n * n
+        return str(base + extra if m.group(3) in ("плюс", "+") else base - extra)
     m = re.search(NUMBER + r"\s+в\s+(квадрат|куб)\w*", q)
     if m:
         n = to_number(m.group(1))
