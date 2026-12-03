@@ -27,6 +27,7 @@ from mira.bank import Bank, cosine, fill_gender, grams, norm
 from mira.filters import clean, mentioned, persona_problem, score as fit_score, turn_problem, content_words
 from mira.user_facts import UserFacts
 from mira.works import find_work, followup as work_followup
+from mira.sayings import complete as complete_saying
 from mira.word_problems import CountingState, spoken_arithmetic
 from mira.generic import Generic
 from mira.frames import frame_answer, frame_key
@@ -383,7 +384,10 @@ MEME_LATIN = [(r"six\W*seven", "сикс-севен"), (r"skibidi", "скиби�
               (r"vibe", "вайб"), (r"red\W?flag", "ред флаг"), (r"green\W?flag", "грин флаг"), (r"npc", "нпс"), (r"based", "база"),
               (r"sus", "сус"), (r"bruh", "брух"), (r"lol", "лол"), (r"kek", "кек"), (r"goat", "гоат"), (r"pick\W?me", "пикми"),
               (r"skuf", "скуф"), (r"mbti", "мбти"), (r"toxic", "токсик"), (r"imba", "имба"), (r"rofl", "рофл"), (r"pepe", "пепе"), (r"watafa", "ватафа"),
-              (r"chinazes", "чиназес"), (r"doot", "дут"), (r"lamelo", "ламело"), (r"dop", "доп"), (r"yes", "ес"), (r"shrek", "шрек")]
+              (r"chinazes", "чиназес"), (r"doot", "дут"), (r"lamelo", "ламело"), (r"dop", "доп"), (r"yes", "ес"), (r"shrek", "шрек"),
+              (r"chat\W?gpt", "чатгпт"), (r"gpt", "гпт"), (r"iphone", "айфон"), (r"tik\W?tok", "тикток"), (r"instagram|insta", "инстаграм"),
+              (r"youtube", "ютуб"), (r"telegram", "телеграм"), (r"whats\W?app", "ватсап"), (r"google", "гугл"), (r"lenovo", "леново"),
+              (r"samsung", "самсунг"), (r"android", "андроид"), (r"windows", "виндовс"), (r"apple", "эпл"), (r"ai", "ии")]
 MEME_LATIN_RE = [(re.compile(r"(?i)(?<![A-Za-z])" + a + r"(?![A-Za-z])"), b) for a, b in MEME_LATIN]
 
 
@@ -1264,6 +1268,10 @@ class MiraRuntime:
             if options:
                 text, route, topic = self._pick(options, "name" + norm(question)) or options[0], "name_call", "short"
         if text is None:
+            saying = complete_saying(question)
+            if saying:
+                text, route, topic = saying, "saying", "riddle"
+        if text is None:
             counted = self.counting.answer(question) or spoken_arithmetic(question)
             if counted:
                 text, route, topic = re.sub(r"^-(?=\d)", "Минус ", counted), "counting", "riddle"
@@ -1413,6 +1421,14 @@ class MiraRuntime:
                 text = plain = "Ага"
             # «тупик.)» -> «тупик.»: точку в конце люди в чате обычно не ставят
             text, plain = (s[:-1] if s.endswith(".") and not s.endswith("..") else s for s in (text, plain))
+        if self.typo_rate and hall and not exact_hit and route and route.startswith(("bank", "examples", "favorite", "model")):
+            # люди на ходу пишут коротко: длинный ответ иногда обрезаем до первой содержательной фразы
+            parts = re.findall(r"[^.!?]+[.!?]?", text)
+            first = parts[0].strip() if parts else ""
+            coin = hashlib.sha256(f"{self.seed}|short|{question}|{len(self.history)}".encode("utf-8")).digest()[0]
+            if (len(parts) >= 2 and len(text) > 170 and len(first.split()) >= 5 and len(first) >= 40
+                    and not first.endswith("?") and coin % 2 == 0):
+                text = first.rstrip(".")
         if self.typo_rate and hall and text[:1].isupper() and not exact_hit:
             # живые люди в чате часто пишут с маленькой буквы: примерно каждый третий ответ
             coin = hashlib.sha256(f"{self.seed}|low|{question}|{len(self.history)}".encode("utf-8")).digest()[0]

@@ -119,9 +119,23 @@ def _eval_expr(expr):
 
 def spoken_arithmetic(question: str) -> str | None:
     q = question.lower().replace("ё", "е")
-    rev = re.search(r"\b(?:напиши|скажи|произнеси|запиши)\s+(?:слово\s+)?[«\"']?([а-яa-z-]+)[»\"']?\s+(?:наоборот|задом\s+наперед)", q)
-    if rev:
+    rev = re.search(r"(?:наоборот|задом\s+наперед|в\s+обратном\s+порядке)\s*[:,—-]?\s*(?:слово\s+)?[«\"']?([а-яa-z-]{2,})[»\"']?\W*$", q)
+    if not rev or rev.group(1) in ("слово", "это"):
+        rev = re.search(r"\b(?:напиши|скажи|произнеси|запиши|прочитай)\s+(?:слово\s+)?[«\"']?([а-яa-z-]+)[»\"']?\s+(?:наоборот|задом\s+наперед|в\s+обратном)", q)
+    if rev and rev.group(1) not in ("слово", "это", "мне"):
         return rev.group(1)[::-1]
+    vow = re.search(r"\bсколько\s+(гласн|согласн)\w*\s+(?:букв\s+|звуков\s+)?в\s+слове\s+[«\"']?([а-я-]+)", q)
+    if vow:
+        word = vow.group(2).replace("-", "")
+        n = sum(1 for c in word if c in "аеёиоуыэюя")
+        return str(n if vow.group(1) == "гласн" else sum(1 for c in word if c.isalpha() and c not in "аеёиоуыэюяьъ"))
+    nth = re.search(r"\b(?:какая\s+)?(?:буква\s+)?(\d+|перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят)\w*\s+(?:буква\s+)?(?:в\s+слове|слова)\s+[«\"']?([а-я-]+)", q)
+    if nth and re.search(r"\bбукв", q):
+        order = {"перв": 1, "втор": 2, "трет": 3, "четверт": 4, "четвёрт": 4, "пят": 5, "шест": 6, "седьм": 7, "восьм": 8, "девят": 9, "десят": 10}
+        k = int(nth.group(1)) if nth.group(1).isdigit() else order.get(nth.group(1))
+        word = nth.group(2).replace("-", "")
+        if k and 1 <= k <= len(word):
+            return word[k - 1].upper()
     letters = re.search(r"\bсколько\s+букв\s+в\s+слове\s+[«\"']?([а-яa-z-]+)", q)
     if letters:
         return str(len(letters.group(1).replace("-", "")))

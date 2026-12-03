@@ -159,7 +159,10 @@ class Generic:
         if have:
             thing = have.group(1)
             table = {norm(k): v for k, v in self.profile.get("has", {}).items()}
-            known = next((v for k, v in table.items() if thing.startswith(k) or k.startswith(thing.split()[0][:5])), None)
+            words = re.findall(r"[а-яё]+", thing)
+            fits = [k for k in table if not k.startswith("_") and all(any(w.startswith(x[:5]) for w in words) for x in k.split())]
+            fits.sort(key=len, reverse=True)
+            known = table[fits[0]] if fits else next((v for k, v in table.items() if thing.startswith(k) or k.startswith(thing.split()[0][:5])), None)
             positive = known if known is not None else _hash(thing, "has") % 100 < 50
             return (["Есть) ", "Да, есть) "][_hash(q, salt) % 2] + (table.get("_detail_" + thing.split()[0], "") or "")).strip() if positive \
                 else ["Нет, пока нет)", "Нет(", "Не-а)"][_hash(q, salt) % 3]
