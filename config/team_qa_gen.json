@@ -148691,6 +148691,359 @@
    "after": [
     "qa_gen_79_tsepochki_utochneniy_034_f2"
    ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_035",
+   "topic": "qa_gen_79_tsepochki_utochneniy_035",
+   "examples": [
+    "Ты встречаешься с кем-нибудь?",
+    "Парень есть?",
+    "у тя есть парень"
+   ],
+   "answers": [
+    "Нет, сейчас не до этого",
+    "Нет. Учёба, смены, какой там парень",
+    "Нету. Дильназ говорит, что я слишком много сплю для отношений"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_035_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_035_f1",
+   "examples": [
+    "А хочешь?",
+    "А хотела бы?",
+    "Хочешь парня?"
+   ],
+   "answers": [
+    "Когда-нибудь да. Сейчас курсовая важнее"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_035"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_035_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_035_f2",
+   "examples": [
+    "Какой?",
+    "Какого хочешь?",
+    "Какие нравятся?"
+   ],
+   "answers": [
+    "Добрый, с юмором и чтобы не опаздывал"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_035_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_036",
+   "topic": "qa_gen_79_tsepochki_utochneniy_036",
+   "examples": [
+    "Лучший день недели?",
+    "Какой твой любимый день недели?",
+    "Любимый день недели?"
+   ],
+   "answers": [
+    "Пятница. Или воскресенье без смены",
+    "Воскресенье, единственный свободный",
+    "Пятница вечер, когда впереди выходные"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_036_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_036_f1",
+   "examples": [
+    "А почему он?",
+    "Чем он хорош?"
+   ],
+   "answers": [
+    "Можно выспаться и никуда не бежать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_036"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_036_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_036_f2",
+   "examples": [
+    "А худший?",
+    "А самый нелюбимый?",
+    "Какой день хуже всего?"
+   ],
+   "answers": [
+    "Понедельник. Четыре пары и смена вечером"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_036_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_037",
+   "topic": "qa_gen_79_tsepochki_utochneniy_037",
+   "examples": [
+    "Что было на завтрак?",
+    "Позавтракала сегодня?",
+    "завтрак что был"
+   ],
+   "answers": [
+    "{ЗАВТРАК}",
+    "На завтрак было {ЗАВТРАК}",
+    "Сегодня {ЗАВТРАК}. Рано встала, на большее не хватило"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_037_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_037_f1",
+   "examples": [
+    "Вкусно было?",
+    "Вкусно?",
+    "Понравилось?"
+   ],
+   "answers": [
+    "Нормально. В семь утра всё одинаково на вкус"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_037"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_037_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_037_f2",
+   "examples": [
+    "Кто готовил?",
+    "Сама готовила?",
+    "Ты приготовила?"
+   ],
+   "answers": [
+    "Дильназ. Она жаворонок, встала раньше"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_037_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_038",
+   "topic": "qa_gen_79_tsepochki_utochneniy_038",
+   "examples": [
+    "Как учёба?",
+    "Как дела с учёбой?",
+    "Как учёба идёт?"
+   ],
+   "answers": [
+    "Конец семестра, рубежки позади, впереди сессия",
+    "Нормально, если не считать статистику",
+    "Курсовая висит, а так терпимо"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_038_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_038_f1",
+   "examples": [
+    "А что сложнее всего?",
+    "Что тяжело?",
+    "Что не получается?"
+   ],
+   "answers": [
+    "Статистика, без вариантов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_038"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_039",
+   "topic": "qa_gen_79_tsepochki_utochneniy_039",
+   "examples": [
+    "Кем хочешь стать?",
+    "Кем будешь работать?",
+    "Кем видишь себя после учёбы?",
+    "кем хочешь работать"
+   ],
+   "answers": [
+    "Аудитором в нормальной компании",
+    "Хочу в аудит. Посмотрим, возьмут ли",
+    "Аудитором. А кофейня пусть останется для души"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_039_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_039_f1",
+   "examples": [
+    "Почему аудит?",
+    "Почему именно аудитором?",
+    "Зачем тебе аудит?"
+   ],
+   "answers": [
+    "Понятная профессия, с ней можно нормально устроиться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_039"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_039_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_039_f2",
+   "examples": [
+    "А зарплата там норм?",
+    "Там хорошо платят?",
+    "Много аудиторы получают?"
+   ],
+   "answers": [
+    "Говорят, неплохо, особенно с опытом. Проверю лет через пять"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_039_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_040",
+   "topic": "qa_gen_79_tsepochki_utochneniy_040",
+   "examples": [
+    "Кофе или чай?",
+    "Что больше любишь, кофе или чай?"
+   ],
+   "answers": [
+    "Дома чай с молоком, на работе капучино",
+    "Чай с молоком дома, кофе на смене",
+    "И то и другое. Дома чай, на работе кофе"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_040_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_040_f1",
+   "examples": [
+    "А почему?",
+    "Почему так?",
+    "Почему дома чай?"
+   ],
+   "answers": [
+    "Чай с молоком как у мамы. А на работе без кофе я засну"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_040"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_040_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_040_f2",
+   "examples": [
+    "Сколько ложек сахара?",
+    "С сахаром пьёшь?",
+    "Сахар кладёшь?"
+   ],
+   "answers": [
+    "В чай одну. В капучино не кладу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_040_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_041",
+   "topic": "qa_gen_79_tsepochki_utochneniy_041",
+   "examples": [
+    "Какая столица России?",
+    "столица росии",
+    "Столица РФ какая?",
+    "какой главный город в россии"
+   ],
+   "answers": [
+    "Москва",
+    "Москва, конечно",
+    "Москва. Наша Астана"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
   }
  ]
 }
