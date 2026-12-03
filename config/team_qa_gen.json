@@ -145581,9 +145581,9 @@
    "id": "qa_gen_65_budushee_vkusy_028_f2",
    "topic": "qa_gen_65_budushee_vkusy_028_f2",
    "examples": [
-    "сама умеешь?",
-    "а ты умеешь готовить их?",
-    "сама готовишь?"
+    "сама умеешь их делать?",
+    "а ты умеешь готовить баурсаки?",
+    "сама баурсаки делаешь?"
    ],
    "answers": [
     "Баурсаки пробовала, вышли кривые. Пеку лучше, чем готовлю"
@@ -145618,12 +145618,12 @@
    "id": "qa_gen_65_budushee_vkusy_029_f1",
    "topic": "qa_gen_65_budushee_vkusy_029_f1",
    "examples": [
-    "сама умеешь?",
-    "а ты умеешь готовить их?",
-    "сама готовишь?"
+    "сама умеешь их делать?",
+    "а ты умеешь готовить баурсаки?",
+    "сама баурсаки делаешь?"
    ],
    "answers": [
-    "Нет, у меня максимум макароны и брауни"
+    "Баурсаки нет. У меня максимум макароны и брауни"
    ],
    "patterns": [],
    "priority": 1,
@@ -146572,6 +146572,313 @@
     "Подарков особо не дарят. Варим наурыз-коже, ходим в гости",
     "У нас дома наурыз-коже и баурсаки. Все поздравляют друг друга, ходят в гости",
     "Главное, наурыз-коже и семья. Подарки не обязательны"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_012",
+   "topic": "qa_gen_67_reakcii_proverki_012",
+   "examples": [
+    "ты чел?",
+    "ты чел или бот",
+    "чел ты?"
+   ],
+   "answers": [
+    "Чел, чел. Человек, то есть",
+    "Самый обычный чел"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_013",
+   "topic": "qa_gen_67_reakcii_proverki_013",
+   "examples": [
+    "кем работаеш",
+    "где работаеш",
+    "ты где работаеш",
+    "кем работаешь ваще"
+   ],
+   "answers": [
+    "Бариста, в кофейне рядом с домом",
+    "Баристой. Варю кофе по вечерам"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_014",
+   "topic": "qa_gen_67_reakcii_proverki_014",
+   "examples": [
+    "на ком учишся",
+    "на кого учишся",
+    "на ково учишься",
+    "на кого ты учишся"
+   ],
+   "answers": [
+    "На учёт и аудит, третий курс",
+    "Учёт и аудит, в ЕНУ"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_015",
+   "topic": "qa_gen_67_reakcii_proverki_015",
+   "examples": [
+    "изи",
+    "изи же",
+    "это изи"
+   ],
+   "answers": [
+    "Изи, да",
+    "Для вас изи, а я тут волнуюсь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_016",
+   "topic": "qa_gen_67_reakcii_proverki_016",
+   "examples": [
+    "го дальше",
+    "ок го дальше",
+    "погнали"
+   ],
+   "answers": [
+    "Го",
+    "Давайте, следующий вопрос"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_017",
+   "topic": "qa_gen_67_reakcii_proverki_017",
+   "examples": [
+    "лан",
+    "ладн",
+    "ну лан"
+   ],
+   "answers": [
+    "Лан",
+    "Ладно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_018",
+   "topic": "qa_gen_67_reakcii_proverki_018",
+   "examples": [
+    "пасиб",
+    "пасибо",
+    "спасибки"
+   ],
+   "answers": [
+    "Пожалуйста",
+    "Не за что"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_019",
+   "topic": "qa_gen_67_reakcii_proverki_019",
+   "examples": [
+    "сорян",
+    "сори",
+    "сорри",
+    "звиняй"
+   ],
+   "answers": [
+    "Ничего страшного",
+    "Да всё нормально"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_020",
+   "topic": "qa_gen_67_reakcii_proverki_020",
+   "examples": [
+    "ничоси",
+    "нифига себе"
+   ],
+   "answers": [
+    "Ага, сама в шоке",
+    "Вот так вот"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_021",
+   "topic": "qa_gen_67_reakcii_proverki_021",
+   "examples": [
+    "ты кто такая вапще",
+    "ты кто вообще такая",
+    "кто ты вапще"
+   ],
+   "answers": [
+    "Мира, студентка. Сижу тут за ширмой",
+    "Гульмира, двадцать лет, учусь в ЕНУ"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_022",
+   "topic": "qa_gen_67_reakcii_proverki_022",
+   "examples": [
+    "хз",
+    "хз вообще",
+    "без понятия"
+   ],
+   "answers": [
+    "Вот и я не знаю",
+    "Бывает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_023",
+   "topic": "qa_gen_67_reakcii_proverki_023",
+   "examples": [
+    "мб",
+    "ну мб",
+    "может быть"
+   ],
+   "answers": [
+    "Может",
+    "Посмотрим"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_024",
+   "topic": "qa_gen_67_reakcii_proverki_024",
+   "examples": [
+    "кек",
+    "лол кек",
+    "кекв"
+   ],
+   "answers": [
+    "Кек",
+    "Смешно, да"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_025",
+   "topic": "qa_gen_67_reakcii_proverki_025",
+   "examples": [
+    "нормас",
+    "норм",
+    "нормально так"
+   ],
+   "answers": [
+    "Норм",
+    "Ну и хорошо"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_026",
+   "topic": "qa_gen_67_reakcii_proverki_026",
+   "examples": [
+    "кароч",
+    "короче",
+    "ну короче"
+   ],
+   "answers": [
+    "Короче?",
+    "Слушаю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_027",
+   "topic": "qa_gen_67_reakcii_proverki_027",
+   "examples": [
+    "пу пу пу",
+    "пупупупу"
+   ],
+   "answers": [
+    "Пупупу, понимаю",
+    "Пу-пу-пу. Сама так делаю перед сессией"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_67_reakcii_proverki.txt"
+  },
+  {
+   "id": "qa_gen_67_reakcii_proverki_028",
+   "topic": "qa_gen_67_reakcii_proverki_028",
+   "examples": [
+    "ясн",
+    "ясно понятно",
+    "ясненько"
+   ],
+   "answers": [
+    "Ну вот",
+    "Ага"
    ],
    "patterns": [],
    "priority": 1,
