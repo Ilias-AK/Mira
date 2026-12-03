@@ -76,7 +76,7 @@ def check_answer(text, where, report):
         report("ERROR", where, f"звучит как бот: «{BOTTY.search(text).group(0)}»")
     if SWEAR.search(text):
         report("ERROR", where, "мат")
-    symbols = SYMBOLS.findall(re.sub(r"\{(?:x|X|ПОГОДА|ДОРОГА|ЗАВТРАК|ПРИШЛА|ОБЕД)\}", "", text))
+    symbols = SYMBOLS.findall(re.sub(r"\{(?:x|X|ПОГОДА|ПРОГНОЗ|ДОРОГА|ЗАВТРАК|ПРИШЛА|ОБЕД)\}", "", text))
     if symbols:
         report("WARN", where, f"знаки, которыми в чате не пишут ({' '.join(sorted(set(s.strip() for s in symbols)))}): "
                               "рантайм их уберёт, но лучше писать без них")

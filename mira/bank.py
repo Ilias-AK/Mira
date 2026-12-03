@@ -45,7 +45,7 @@ def cosine(a: Counter, b: Counter) -> float:
     return dot / math.sqrt(sum(v * v for v in a.values()) * sum(v * v for v in b.values()))
 
 
-DAY_MARK = re.compile(r"\{(ПОГОДА|ДОРОГА|ЗАВТРАК|ПРИШЛА|ОБЕД)\}")
+DAY_MARK = re.compile(r"\{(ПОГОДА|ПРОГНОЗ|ДОРОГА|ЗАВТРАК|ПРИШЛА|ОБЕД)\}")
 
 
 def load_today(path):
