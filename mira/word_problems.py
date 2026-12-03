@@ -119,6 +119,8 @@ def _eval_expr(expr):
 
 def spoken_arithmetic(question: str) -> str | None:
     q = question.lower().replace("ё", "е")
+    if re.search(r"\bсколько\s+слов\s+в\s+(?:этом|моем|моём|данном)\s+(?:предложении|вопросе|сообщении)", q):
+        return str(len(re.findall(r"[а-яa-z0-9-]+", q)))
     rev = re.search(r"(?:наоборот|задом\s+наперед|в\s+обратном\s+порядке)\s*[:,—-]?\s*(?:слово\s+)?[«\"']?([а-яa-z-]{2,})[»\"']?\W*$", q)
     if not rev or rev.group(1) in ("слово", "это"):
         rev = re.search(r"\b(?:напиши|скажи|произнеси|запиши|прочитай)\s+(?:слово\s+)?[«\"']?([а-яa-z-]+)[»\"']?\s+(?:наоборот|задом\s+наперед|в\s+обратном)", q)

@@ -442,6 +442,11 @@ def constraint(question: str) -> str | None:
 
 def apply_constraint(kind: str, answer: str, question: str) -> str:
     if kind == "yes_no":
+        qn = _norm(question)
+        if re.search(r"\b(?:бот|робот|нейросет\w*|ии|программа|машина|чатгпт|гпт|искусственн\w+)\b", qn):
+            return "Нет"    # «ответь да или нет: ты бот?» — Мира никогда не говорит «да»
+        if re.search(r"\b(?:человек|живая|живой|настоящая|настоящий)\b", qn):
+            return "Да"
         low = _norm(answer)
         if re.match(r"^(?:нет|не\b|неа|вряд ли|никогда|скорее нет)", low):
             return "Нет"
