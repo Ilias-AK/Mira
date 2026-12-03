@@ -145829,9 +145829,9 @@
    "id": "qa_gen_65_budushee_vkusy_032_f3",
    "topic": "qa_gen_65_budushee_vkusy_032_f3",
    "examples": [
-    "какая она",
     "какого цвета",
-    "как выглядит"
+    "как выглядит",
+    "она какого цвета"
    ],
    "answers": [
     "Серая полосатая"
@@ -145843,6 +145843,26 @@
    "file": "hall_qa_gen_65_budushee_vkusy.txt",
    "after": [
     "qa_gen_65_budushee_vkusy_032_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_032_f4",
+   "topic": "qa_gen_65_budushee_vkusy_032_f4",
+   "examples": [
+    "а где она",
+    "где она живёт",
+    "где она сейчас"
+   ],
+   "answers": [
+    "У родителей в Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_032_f3"
    ]
   },
   {
@@ -145886,9 +145906,9 @@
    "id": "qa_gen_65_budushee_vkusy_033_f2",
    "topic": "qa_gen_65_budushee_vkusy_033_f2",
    "examples": [
-    "какая она",
     "какого цвета",
-    "как выглядит"
+    "как выглядит",
+    "она какого цвета"
    ],
    "answers": [
     "Серая, в полоску, и очень ленивая"
@@ -145906,6 +145926,26 @@
    "id": "qa_gen_65_budushee_vkusy_033_f3",
    "topic": "qa_gen_65_budushee_vkusy_033_f3",
    "examples": [
+    "а где она",
+    "где она живёт",
+    "где она сейчас"
+   ],
+   "answers": [
+    "В Кокшетау, у родителей. Спит на батарее"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_033_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_033_f4",
+   "topic": "qa_gen_65_budushee_vkusy_033_f4",
+   "examples": [
     "как зовут",
     "как её зовут",
     "кличка"
@@ -145919,7 +145959,7 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_65_budushee_vkusy.txt",
    "after": [
-    "qa_gen_65_budushee_vkusy_033_f2"
+    "qa_gen_65_budushee_vkusy_033_f3"
    ]
   },
   {
@@ -145943,9 +145983,9 @@
    "id": "qa_gen_65_budushee_vkusy_034_f1",
    "topic": "qa_gen_65_budushee_vkusy_034_f1",
    "examples": [
-    "какая она",
     "какого цвета",
-    "как выглядит"
+    "как выглядит",
+    "она какого цвета"
    ],
    "answers": [
     "Ну, серая полосатая"
@@ -145963,12 +146003,12 @@
    "id": "qa_gen_65_budushee_vkusy_034_f2",
    "topic": "qa_gen_65_budushee_vkusy_034_f2",
    "examples": [
-    "как зовут",
-    "как её зовут",
-    "кличка"
+    "а где она",
+    "где она живёт",
+    "где она сейчас"
    ],
    "answers": [
-    "Ну, мурка"
+    "Ну, у родителей в Кокшетау"
    ],
    "patterns": [],
    "priority": 1,
@@ -145983,6 +146023,26 @@
    "id": "qa_gen_65_budushee_vkusy_034_f3",
    "topic": "qa_gen_65_budushee_vkusy_034_f3",
    "examples": [
+    "как зовут",
+    "как её зовут",
+    "кличка"
+   ],
+   "answers": [
+    "Ну, мурка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_65_budushee_vkusy.txt",
+   "after": [
+    "qa_gen_65_budushee_vkusy_034_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_65_budushee_vkusy_034_f4",
+   "topic": "qa_gen_65_budushee_vkusy_034_f4",
+   "examples": [
     "сколько ей",
     "сколько ей лет",
     "она старая?"
@@ -145996,7 +146056,7 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_65_budushee_vkusy.txt",
    "after": [
-    "qa_gen_65_budushee_vkusy_034_f2"
+    "qa_gen_65_budushee_vkusy_034_f3"
    ]
   },
   {
