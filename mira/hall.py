@@ -404,6 +404,20 @@ def clock_answer(question: str, now: _dt.datetime | None = None) -> str | None:
     now = now or _dt.datetime.now()
     if re.search(r"\b(?:какое|какой|какая)\s+(?:сегодня\s+|сейчас\s+)?(?:число|дата)\b|\bкакое\s+сегодня\b|\bсегодняшн\w+\s+(?:дат|числ)\w*|\b(?:нынешн|текущ)\w+\s+дат\w*|^\W*(?:а\s+)?(?:дата|число)\s+(?:сегодня|какое|какая)\W*$", q):
         return f"Сегодня {now.day} {MONTHS[now.month - 1]}"
+    nxt = re.search(r"\b(?:какой|какая|какое)\s+(?:день|месяц)\s+(?:будет\s+|идет\s+|идёт\s+)?(после|перед|до)\s+([а-яё]+)", q)
+    if nxt:
+        word = nxt.group(2)
+        days = [w[:4] for w in WEEKDAYS]
+        months = [w[:4] for w in MONTHS_NOM]
+        step = 1 if nxt.group(1) == "после" else -1
+        if word[:4] in days:
+            return WEEKDAYS[(days.index(word[:4]) + step) % 7].capitalize()
+        if word[:4] in months:
+            return MONTHS_NOM[(months.index(word[:4]) + step) % 12].capitalize()
+    if re.search(r"\bсколько\s+(?:дней\s+)?(?:осталось\s+)?до\s+нового\s+года\b", q):
+        days = (_dt.date(now.year + 1, 1, 1) - now.date()).days
+        return f"{days} дней, если я правильно посчитала" if days % 10 not in (1, 2, 3, 4) or 10 < days % 100 < 15 else \
+            f"{days} {'день' if days % 10 == 1 else 'дня'}, если я правильно посчитала"
     if re.search(r"\bкакой\s+(?:сегодня\s+)?день\s+недели\b|\bкакой\s+сегодня\s+день\b", q):
         return f"Сегодня {WEEKDAYS[now.weekday()]}"
     if re.search(r"\bкоторый\s+час\b|\bсколько\s+(?:сейчас\s+)?времени\b|\bсколько\s+время\b", q):

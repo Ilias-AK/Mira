@@ -27,7 +27,7 @@ from mira.bank import Bank, cosine, fill_gender, grams, norm
 from mira.filters import clean, mentioned, persona_problem, score as fit_score, turn_problem, content_words
 from mira.user_facts import UserFacts
 from mira.works import find_work, followup as work_followup
-from mira.sayings import complete as complete_saying
+from mira.sayings import complete as complete_saying, special as special_task
 from mira.word_problems import CountingState, spoken_arithmetic
 from mira.generic import Generic
 from mira.frames import frame_answer, frame_key
@@ -139,15 +139,11 @@ DEFINE = re.compile(r"^\W*(?:а\s+)?(?:кто\s+так(?:ой|ая|ие)|что\
                     re.IGNORECASE)
 VERB_LIKE = re.compile(r"\b\w+(?:ть|ться|ешь|ишь|ет|ит|ут|ют|ат|ят|ем|им|ете|ите|ла|ло|ли|л|сь)\b|\b(?:я|ты|мы|вы|он|она|они|мне|тебе|меня|тебя)\b",
                        re.IGNORECASE)
-TELL_ANSWERS = ["Про {x}? Сходу не расскажу, надо вспоминать.", "Про {x} я мало что знаю, если честно.",
-                "Ой, про {x} так сразу не соображу. Давайте что-нибудь попроще."]
-MAKE_ANSWERS = ["Ой, {x} я так сразу не выдам, честно.", "{X}? Это надо сесть и подумать, сходу не получится.",
-                "{X} с ходу не вспомню, извините. Давайте следующий."]
-DEFINE_ANSWERS = ["{X}? В общих чертах представляю, но объяснить нормально сходу не возьмусь.",
-                  "Слышала, конечно, но своими словами объяснить не смогу. Не моя тема.",
-                  "{X}... Примерно понимаю, но объяснять точно не буду, а то навру."]
-FRAGMENT_ANSWERS = ["{X}? Сходу не скажу, честно.", "{X}... Это не совсем ко мне, если честно.",
-                    "Хм, {x}. Тут я ничего умного не скажу."]
+TELL_ANSWERS = ["это долго рассказывать", "не знаю что рассказать", "сложно в двух словах", "ой, не, долго"]
+MAKE_ANSWERS = ["не, не умею такое", "не получится у меня", "я так не умею", "сложно, не буду"]
+DEFINE_ANSWERS = ["{X}? слышала, но объяснить не смогу", "не помню точно что это", "знаю примерно, но не объясню",
+                  "без понятия если честно", "{X}? хм, не знаю"]
+FRAGMENT_ANSWERS = ["в смысле?", "не поняла", "это вопрос?", "а подробнее?", "что?"]
 
 INTERJECTIONS = {"вот", "так", "ну", "и", "да", "нет", "капец", "блин", "жесть", "фу", "ммм", "мм", "правда", "реально", "серьезно",
                  "серьёзно", "точно", "ясно", "понятно", "ладно", "ок", "окей", "хорошо", "ого", "вау", "ничего", "себе", "интересно",
@@ -1099,7 +1095,7 @@ class MiraRuntime:
             return None
         if not x:
             return None
-        options = [a for a in answers if "{" in a] if x else answers
+        options = answers   # шаблоны с {x} и простые человеческие фразы вперемешку
         text = self._pick(options, kind + x)
         if not text:
             return None
@@ -1306,7 +1302,7 @@ class MiraRuntime:
             if options:
                 text, route, topic = self._pick(options, "name" + norm(question)) or options[0], "name_call", "short"
         if text is None:
-            saying = complete_saying(question)
+            saying = complete_saying(question) or special_task(question)
             if saying:
                 text, route, topic = saying, "saying", "riddle"
         if text is None:
@@ -1336,6 +1332,8 @@ class MiraRuntime:
                 text, route, topic = noted, "user_memory", "memory"
         if text is None:
             recalled = self.facts.recall(question) or self.dialog.recall_user(question, self._formal(question))
+            if recalled and recalled.startswith(("Вы мне этого", "Ты мне этого")) and re.search(r"(?i)\bугадай", question):
+                recalled = None   # «угадай, как меня зовут» — игра, а не проверка памяти
             if recalled:
                 text, route, topic = recalled, "user_memory", "memory"
                 rest = [s for s in SENTENCE.findall(question) if s.strip() and not self.facts.recall(s)]

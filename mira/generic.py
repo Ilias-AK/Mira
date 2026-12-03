@@ -198,14 +198,15 @@ class Generic:
             positive = _hash(phrase, "polarity") % 100 < 65
         self.said_polarity[key] = positive
         cap = mine[0].upper() + mine[1:]
+        skill = mine in {"умею", "пою", "танцую", "рисую", "готовлю", "играю", "плаваю", "говорю", "катаюсь", "вожу", "шью", "вяжу"}
         if positive:
-            options = [f"{cap}, но не очень хорошо)", f"Да, {mine}) А ты?", f"{cap}, конечно)", f"Ну да, {mine}. Иногда)"]
+            options = [f"Да, {mine}", "Да", f"{cap} конечно", f"Ну да, {mine}"] + ([f"{cap}, но так себе"] if skill else [])
             if PAST_FEM.match(mine):
-                options = [f"{cap}, один раз)", f"Да, {mine}) Давно, правда", f"{cap}, конечно) А ты?"]
+                options = [f"Да, {mine}", "Было дело", f"{cap} конечно"]
         else:
-            options = [f"Не {mine}, если честно)", f"Нет, не особо", f"Не-а) А ты?"]
+            options = ["Нет", "Не особо", "Неа", f"Не {mine}"]
             if PAST_FEM.match(mine):
-                options = [f"Не {mine} пока(", f"Нет, ни разу) А ты?"]
+                options = [f"Не {mine}", "Нет, ни разу", "Неа"]
         return options[_hash(q, salt) % len(options)]
 
     # ----------------------------------------------------------------- opinion
