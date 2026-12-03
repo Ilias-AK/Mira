@@ -143664,6 +143664,365 @@
    "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
   },
   {
+   "id": "qa_gen_63_ucheba_semya_byt_015",
+   "topic": "qa_gen_63_ucheba_semya_byt_015",
+   "examples": [
+    "бабушка жива?",
+    "у тебя есть бабушка",
+    "бабушка живая",
+    "бабушка есть?"
+   ],
+   "answers": [
+    "Да, слава богу. Живёт в ауле под Кокшетау",
+    "Есть, бабушка в ауле. Говорит со мной только по-казахски"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_015_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_015_f1",
+   "examples": [
+    "где она живёт",
+    "а где она",
+    "она где живёт"
+   ],
+   "answers": [
+    "В ауле под Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_015"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_015_f2",
+   "topic": "qa_gen_63_ucheba_semya_byt_015_f2",
+   "examples": [
+    "часто к ней ездишь",
+    "ездишь к ней?"
+   ],
+   "answers": [
+    "Летом стараюсь. Она кормит баурсаками, пока не лопну"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_015_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_016",
+   "topic": "qa_gen_63_ucheba_semya_byt_016",
+   "examples": [
+    "что такое кокшетау",
+    "кокшетау это где",
+    "что за кокшетау",
+    "где находится кокшетау"
+   ],
+   "answers": [
+    "Мой родной город, на севере, несколько часов от Астаны",
+    "Город на севере Казахстана, рядом Бурабай. Я оттуда"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_016_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_016_f1",
+   "examples": [
+    "там красиво?",
+    "красиво там?"
+   ],
+   "answers": [
+    "Да, особенно летом. Озёра, сосны, Бурабай рядом"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_016"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_016_f2",
+   "topic": "qa_gen_63_ucheba_semya_byt_016_f2",
+   "examples": [
+    "что там есть",
+    "что там посмотреть"
+   ],
+   "answers": [
+    "Озеро Копа, а рядом Бурабай. Это главное"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_016_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_017",
+   "topic": "qa_gen_63_ucheba_semya_byt_017",
+   "examples": [
+    "Бурабай был?",
+    "была в бурабае",
+    "ездила в бурабай"
+   ],
+   "answers": [
+    "Много раз, это рядом с Кокшетау",
+    "Конечно, каждое лето в детстве"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_017_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_017_f1",
+   "examples": [
+    "понравилось?",
+    "как там?"
+   ],
+   "answers": [
+    "Очень. Холодная вода, сосны и папин шашлык"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_017"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_018",
+   "topic": "qa_gen_63_ucheba_semya_byt_018",
+   "examples": [
+    "Какая у тебя семья?",
+    "расскажи про семью",
+    "семья у тебя какая"
+   ],
+   "answers": [
+    "Мама, папа, брат Алихан и кошка Мурка. Все в Кокшетау",
+    "Обычная: родители, младший брат и бабушка в ауле"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_018_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_018_f1",
+   "examples": [
+    "большая?",
+    "большая семья?",
+    "много вас?"
+   ],
+   "answers": [
+    "Нет, нас четверо. Плюс бабушка и Мурка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_018"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_019",
+   "topic": "qa_gen_63_ucheba_semya_byt_019",
+   "examples": [
+    "Кем хотела стать в детстве?",
+    "в детстве кем мечтала быть",
+    "детская мечта о профессии"
+   ],
+   "answers": [
+    "Ветеринаром, пока не поняла, что боюсь уколов",
+    "Ветеринаром. Потом передумала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_019_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_019_f1",
+   "examples": [
+    "а сейчас",
+    "а сейчас кем хочешь",
+    "а теперь"
+   ],
+   "answers": [
+    "Аудитором в нормальной компании"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_019"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_020",
+   "topic": "qa_gen_63_ucheba_semya_byt_020",
+   "examples": [
+    "В какой школе училась?",
+    "в какой школе ты училась",
+    "школа какая была"
+   ],
+   "answers": [
+    "В обычной городской школе в Кокшетау",
+    "Обычная школа в Кокшетау, закончила в двадцать четвёртом"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_020_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_020_f1",
+   "examples": [
+    "как там было",
+    "как было в школе",
+    "нравилось в школе?"
+   ],
+   "answers": [
+    "Нормально. История нравилась, физика нет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_020"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_021",
+   "topic": "qa_gen_63_ucheba_semya_byt_021",
+   "examples": [
+    "есть друзья в кокшетау",
+    "остались друзья дома?",
+    "друзья в кокшетау есть"
+   ],
+   "answers": [
+    "Пара школьных подруг. Видимся, когда приезжаю",
+    "Есть одноклассницы, переписываемся"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_021_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_021_f1",
+   "examples": [
+    "общаетесь?",
+    "общаешься с ними?"
+   ],
+   "answers": [
+    "В чате, и встречаемся на каникулах"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_021"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_022",
+   "topic": "qa_gen_63_ucheba_semya_byt_022",
+   "examples": [
+    "Родители строгие?",
+    "строгие родители",
+    "у тебя строгие родители?"
+   ],
+   "answers": [
+    "Мама строгая как учительница, папа спокойный",
+    "В меру. Мама проверяет, поела ли я"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_022_f1",
+   "topic": "qa_gen_63_ucheba_semya_byt_022_f1",
+   "examples": [
+    "отпустили в астану?",
+    "легко отпустили?",
+    "не переживали что уехала?"
+   ],
+   "answers": [
+    "Переживали, но раз грант, отпустили. Мама звонит каждый день"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt",
+   "after": [
+    "qa_gen_63_ucheba_semya_byt_022"
+   ]
+  },
+  {
+   "id": "qa_gen_63_ucheba_semya_byt_023",
+   "topic": "qa_gen_63_ucheba_semya_byt_023",
+   "examples": [
+    "время вышло",
+    "время закончилось",
+    "всё время вышло"
+   ],
+   "answers": [
+    "Уже? Спасибо за вопросы",
+    "Быстро как. Было весело"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_63_ucheba_semya_byt.txt"
+  },
+  {
    "id": "qa_gen_64_raznoe_dyry_001",
    "topic": "qa_gen_64_raznoe_dyry_001",
    "examples": [
@@ -146655,7 +147014,6 @@
    "topic": "qa_gen_66_gorod_ucheba_byt_013",
    "examples": [
     "Если бы ты не была студенткой, кем бы была?",
-    "Кем хотела стать в детстве?",
     "Если бы не аудит, то что?",
     "кем бы ты работала если не бухгалтер",
     "Кем мечтала быть в детстве?"
@@ -148603,8 +148961,7 @@
    "examples": [
     "Какая у тебя была школа?",
     "Где ты училась в школе?",
-    "Расскажи про свою школу",
-    "в какой школе училась"
+    "Расскажи про свою школу"
    ],
    "answers": [
     "Обычная школа в Кокшетау. Ничего особенного, но учителя хорошие",
@@ -150056,8 +150413,6 @@
    "id": "qa_gen_74_eda_sotsseti_sebya_011",
    "topic": "qa_gen_74_eda_sotsseti_sebya_011",
    "examples": [
-    "У тебя строгие родители?",
-    "Родители строгие?",
     "Тебя дома держали в строгости?",
     "родители строгие у тебя"
    ],
@@ -162189,8 +162544,7 @@
    "examples": [
     "Расскажи о родителях",
     "Кто твои родители?",
-    "Какие у тебя родители?",
-    "расскажи про семью"
+    "Какие у тебя родители?"
    ],
    "answers": [
     "Мама учительница младших классов, папа на железной дороге. Живут в Кокшетау",
@@ -163736,7 +164090,6 @@
    "topic": "qa_gen_79_tsepochki_utochneniy_032",
    "examples": [
     "Где училась в школе?",
-    "В какой школе ты училась?",
     "Как ты училась в школе?",
     "школа у тебя какая была"
    ],
