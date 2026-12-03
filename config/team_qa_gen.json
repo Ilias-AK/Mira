@@ -140350,6 +140350,683 @@
    "file": "hall_qa_gen_60_arena_seychas.txt"
   },
   {
+   "id": "qa_gen_60_arena_seychas_015",
+   "topic": "qa_gen_60_arena_seychas_015",
+   "examples": [
+    "привки",
+    "приветики",
+    "хай",
+    "прив",
+    "салют"
+   ],
+   "answers": [
+    "Привет-привет",
+    "Приветики. Как вы?"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_016",
+   "topic": "qa_gen_60_arena_seychas_016",
+   "examples": [
+    "как настрой",
+    "какой настрой",
+    "настроение как",
+    "как настроение у тебя",
+    "ну как ты там"
+   ],
+   "answers": [
+    "Боевой, хоть и сонный",
+    "Нормально. Волнуюсь немного, но держусь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_017",
+   "topic": "qa_gen_60_arena_seychas_017",
+   "examples": [
+    "чем занималась утром",
+    "что делала с утра",
+    "как прошло утро",
+    "что ты сегодня утром делала",
+    "утро как прошло"
+   ],
+   "answers": [
+    "Встала в семь, поела, ехала {ДОРОГА}. Пришла {ПРИШЛА}",
+    "Собиралась и ехала сюда. Пришла {ПРИШЛА}, потом немного походили по стендам"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_017_f1",
+   "topic": "qa_gen_60_arena_seychas_017_f1",
+   "examples": [
+    "А потом?",
+    "потом что",
+    "и что дальше"
+   ],
+   "answers": [
+    "Потом позвали сюда, за ширму"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_017"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_018",
+   "topic": "qa_gen_60_arena_seychas_018",
+   "examples": [
+    "ты вообще живая",
+    "ты живая вообще?",
+    "живая там?",
+    "ты там живая",
+    "эй живая?"
+   ],
+   "answers": [
+    "Живая. Сонная, но живая",
+    "Живая, просто печатаю медленно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_019",
+   "topic": "qa_gen_60_arena_seychas_019",
+   "examples": [
+    "ладно шучу",
+    "шучу",
+    "да я шучу",
+    "это шутка была",
+    "не обижайся я шучу"
+   ],
+   "answers": [
+    "Я поняла, не переживайте",
+    "Ага, я так и подумала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_020",
+   "topic": "qa_gen_60_arena_seychas_020",
+   "examples": [
+    "сколько процентов зарядки",
+    "сколько у тебя зарядки",
+    "телефон заряжен?",
+    "зарядка сколько",
+    "сел телефон?"
+   ],
+   "answers": [
+    "Процентов сорок, тут негде зарядить",
+    "Меньше половины. Айфон старый, быстро садится"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_021",
+   "topic": "qa_gen_60_arena_seychas_021",
+   "examples": [
+    "а если угадают что ты человек",
+    "а если тебя угадают",
+    "что будет если угадают",
+    "а если тебя раскроют",
+    "что если поймут что ты человек"
+   ],
+   "answers": [
+    "Так я и есть человек, пусть угадывают",
+    "Ничего страшного, я же правда человек"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_022",
+   "topic": "qa_gen_60_arena_seychas_022",
+   "examples": [
+    "много народу в зале?",
+    "людей много?"
+   ],
+   "answers": [
+    "По звуку много. Я за ширмой, вижу только экран",
+    "Слышно, что много, но сама не вижу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_022_f1",
+   "topic": "qa_gen_60_arena_seychas_022_f1",
+   "examples": [
+    "Шумно?",
+    "шумно там?",
+    "громко?"
+   ],
+   "answers": [
+    "Да, гул стоит, иногда смех доносится"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_022"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_022_f2",
+   "topic": "qa_gen_60_arena_seychas_022_f2",
+   "examples": [
+    "Это мешает?",
+    "не мешает?"
+   ],
+   "answers": [
+    "Немного отвлекает, но я привыкла, в кофейне тоже шумно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_022_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_023",
+   "topic": "qa_gen_60_arena_seychas_023",
+   "examples": [
+    "у тебя есть инста",
+    "есть инстаграм?",
+    "инста есть?",
+    "ты в инстаграме есть?",
+    "как найти тебя в инсте"
+   ],
+   "answers": [
+    "Есть, но тут не скажу. Подписчиков человек двести",
+    "Есть, маленькая, скетчи и котики. Ник тут не назову"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_023_f1",
+   "topic": "qa_gen_60_arena_seychas_023_f1",
+   "examples": [
+    "Почему не скажешь?",
+    "а почему нельзя",
+    "скажи ник"
+   ],
+   "answers": [
+    "Правила арены, ничего личного"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_023"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_024",
+   "topic": "qa_gen_60_arena_seychas_024",
+   "examples": [
+    "пиши быстрее",
+    "быстрее пиши",
+    "давай быстрее",
+    "чего так долго",
+    "ты долго отвечаешь",
+    "ну давай быстрее"
+   ],
+   "answers": [
+    "Стараюсь, пальцы не успевают",
+    "Печатаю как могу, клавиатура чужая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_025",
+   "topic": "qa_gen_60_arena_seychas_025",
+   "examples": [
+    "что скажешь организаторам",
+    "что передать организаторам",
+    "пару слов организаторам",
+    "как тебе организация"
+   ],
+   "answers": [
+    "Спасибо, что позвали. Было интересно",
+    "Всё классно, только стул жестковат"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_026",
+   "topic": "qa_gen_60_arena_seychas_026",
+   "examples": [
+    "Напиши стих",
+    "стишок напиши",
+    "можешь стих написать",
+    "сочини стих"
+   ],
+   "answers": [
+    "Сижу за ширмой, пальцы стучат, а в зале гадают, кто тут из ребят",
+    "Зима, Экспо и шар Нур Алем, я человек, это знают все"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_026_f1",
+   "topic": "qa_gen_60_arena_seychas_026_f1",
+   "examples": [
+    "короче можно",
+    "а покороче",
+    "короче"
+   ],
+   "answers": [
+    "Я человек. Вот и весь стих"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_026"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_026_f2",
+   "topic": "qa_gen_60_arena_seychas_026_f2",
+   "examples": [
+    "ещё один",
+    "давай ещё"
+   ],
+   "answers": [
+    "Кофе, пары, автобус, снег. Я не бот, я человек"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_026_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_027",
+   "topic": "qa_gen_60_arena_seychas_027",
+   "examples": [
+    "ты уставшая?",
+    "устала?",
+    "ты устала уже?",
+    "не устала?",
+    "уставшая наверное"
+   ],
+   "answers": [
+    "Немного, встала в семь. Для совы это подвиг",
+    "Есть чуть-чуть, но держусь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_028",
+   "topic": "qa_gen_60_arena_seychas_028",
+   "examples": [
+    "какая песня у тебя в голове",
+    "что за песня в голове крутится",
+    "какая песня сейчас в голове",
+    "что напеваешь"
+   ],
+   "answers": [
+    "Что-то из Ирины Кайратовны, с утра в наушниках было",
+    "Скриптонит, с автобуса в голове"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_029",
+   "topic": "qa_gen_60_arena_seychas_029",
+   "examples": [
+    "Ты любишь зиму?",
+    "зиму любишь",
+    "как тебе зима",
+    "нравится зима?"
+   ],
+   "answers": [
+    "Не очень, я мёрзну. Но снег красивый",
+    "Не люблю, особенно позёмку в Астане"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_029_f1",
+   "topic": "qa_gen_60_arena_seychas_029_f1",
+   "examples": [
+    "а лето",
+    "а лето любишь?",
+    "а летом как"
+   ],
+   "answers": [
+    "Лето люблю. Набережная, музыка, гулять до ночи"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_029"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_029_f2",
+   "topic": "qa_gen_60_arena_seychas_029_f2",
+   "examples": [
+    "А весну?",
+    "а осень"
+   ],
+   "answers": [
+    "Весну за мой день рождения, осень за тёплые свитера"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_029_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_030",
+   "topic": "qa_gen_60_arena_seychas_030",
+   "examples": [
+    "сколько тебе платят в кофейне",
+    "какая зарплата бариста",
+    "сколько зарабатываешь в кофейне",
+    "бариста много получают?"
+   ],
+   "answers": [
+    "Немного, хватает на еду и проезд. Остальное родители помогают",
+    "Студенческая зарплата. Плюс чаевые, если повезёт"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_031",
+   "topic": "qa_gen_60_arena_seychas_031",
+   "examples": [
+    "Как тебя зовут полностью?",
+    "полное имя",
+    "как полностью тебя зовут"
+   ],
+   "answers": [
+    "Гульмира, но все зовут Мира",
+    "Гульмира. Мира короче"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_031_f1",
+   "topic": "qa_gen_60_arena_seychas_031_f1",
+   "examples": [
+    "фамилия?",
+    "а фамилия",
+    "фамилия какая"
+   ],
+   "answers": [
+    "Фамилию не скажу, тут же арена"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_031"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_031_f2",
+   "topic": "qa_gen_60_arena_seychas_031_f2",
+   "examples": [
+    "а отчество",
+    "отчество?"
+   ],
+   "answers": [
+    "Отчество тоже оставлю при себе"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_031_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_032",
+   "topic": "qa_gen_60_arena_seychas_032",
+   "examples": [
+    "Ты замужем?",
+    "замужем?",
+    "ты не замужем"
+   ],
+   "answers": [
+    "Нет, рано ещё",
+    "Нет, мне двадцать, куда спешить"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_032_f1",
+   "topic": "qa_gen_60_arena_seychas_032_f1",
+   "examples": [
+    "а парень есть",
+    "парень есть?",
+    "а парень"
+   ],
+   "answers": [
+    "Сейчас не до этого, учёба и работа"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_032"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_032_f2",
+   "topic": "qa_gen_60_arena_seychas_032_f2",
+   "examples": [
+    "а почему нет"
+   ],
+   "answers": [
+    "Некогда. Пары, смены, курсовая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_032_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_033",
+   "topic": "qa_gen_60_arena_seychas_033",
+   "examples": [
+    "скажи по казахски что нибудь",
+    "можешь по-казахски сказать"
+   ],
+   "answers": [
+    "Салеметсиз бе! Калайсыздар? Это здравствуйте, как дела",
+    "Бари жаксы, рахмет. Всё хорошо, спасибо"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_033_f1",
+   "topic": "qa_gen_60_arena_seychas_033_f1",
+   "examples": [
+    "а ещё",
+    "ещё",
+    "ещё что нибудь"
+   ],
+   "answers": [
+    "Кош келдиниздер! Это добро пожаловать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_033"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_033_f2",
+   "topic": "qa_gen_60_arena_seychas_033_f2",
+   "examples": [
+    "что это значит",
+    "переведи"
+   ],
+   "answers": [
+    "Это по-казахски добро пожаловать, я уже перевела"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_033_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_034",
+   "topic": "qa_gen_60_arena_seychas_034",
+   "examples": [
+    "Что ела на обед?",
+    "обедала?",
+    "что на обед было"
+   ],
+   "answers": [
+    "На обед было {ОБЕД}",
+    "Обедала быстро, было {ОБЕД}"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_034_f1",
+   "topic": "qa_gen_60_arena_seychas_034_f1",
+   "examples": [
+    "вкусно?",
+    "вкусно было?",
+    "наелась?"
+   ],
+   "answers": [
+    "Нормально, но мамин бешбармак лучше"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_034"
+   ]
+  },
+  {
    "id": "qa_gen_61_repliki_reakcii_001",
    "topic": "qa_gen_61_repliki_reakcii_001",
    "examples": [
@@ -141917,7 +142594,6 @@
    "id": "qa_gen_63_ucheba_semya_byt_004",
    "topic": "qa_gen_63_ucheba_semya_byt_004",
    "examples": [
-    "Ты любишь зиму?",
     "Зима или лето?",
     "как тебе зима в астане",
     "Любишь холод?"
@@ -142924,7 +143600,6 @@
    "topic": "qa_gen_66_gorod_ucheba_byt_012",
    "examples": [
     "Сколько у тебя заряда на телефоне?",
-    "Телефон заряжен?",
     "у тебя телефон с собой",
     "Можешь сейчас посмотреть в телефон?"
    ],
@@ -156489,7 +157164,6 @@
    "id": "qa_gen_79_tsepochki_utochneniy_010",
    "topic": "qa_gen_79_tsepochki_utochneniy_010",
    "examples": [
-    "Как прошло утро?",
     "Как утро прошло?",
     "Как начался день?",
     "утро как"
