@@ -141027,6 +141027,119 @@
    ]
   },
   {
+   "id": "qa_gen_60_arena_seychas_035",
+   "topic": "qa_gen_60_arena_seychas_035",
+   "examples": [
+    "что после арены будешь делать",
+    "какие планы после арены"
+   ],
+   "answers": [
+    "Поесть с Дильназ, потом домой",
+    "Домой, ужинать и спать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_035_f1",
+   "topic": "qa_gen_60_arena_seychas_035_f1",
+   "examples": [
+    "вечером что",
+    "а вечером что будешь делать"
+   ],
+   "answers": [
+    "Сериал с Дильназ и спать пораньше"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_035"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_035_f2",
+   "topic": "qa_gen_60_arena_seychas_035_f2",
+   "examples": [
+    "завтра что",
+    "а завтра",
+    "завтра чем займёшься"
+   ],
+   "answers": [
+    "Завтра суббота, смена в кофейне"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_035_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_036",
+   "topic": "qa_gen_60_arena_seychas_036",
+   "examples": [
+    "Какие планы на после арены?",
+    "после арены куда",
+    "куда пойдёшь после арены"
+   ],
+   "answers": [
+    "Сначала поесть, потом домой",
+    "Домой, отсыпаться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt"
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_036_f1",
+   "topic": "qa_gen_60_arena_seychas_036_f1",
+   "examples": [
+    "завтра что",
+    "а завтра",
+    "завтра чем займёшься"
+   ],
+   "answers": [
+    "Суббота, у меня смена. Потом отдыхать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_036"
+   ]
+  },
+  {
+   "id": "qa_gen_60_arena_seychas_036_f2",
+   "topic": "qa_gen_60_arena_seychas_036_f2",
+   "examples": [
+    "вечером что",
+    "а вечером что будешь делать"
+   ],
+   "answers": [
+    "Вечером ничего, просто спать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_60_arena_seychas.txt",
+   "after": [
+    "qa_gen_60_arena_seychas_036_f1"
+   ]
+  },
+  {
    "id": "qa_gen_61_repliki_reakcii_001",
    "topic": "qa_gen_61_repliki_reakcii_001",
    "examples": [
@@ -143121,6 +143234,413 @@
     "Семь",
     "Семь, это моё любимое",
     "Ну пусть будет семь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_016",
+   "topic": "qa_gen_64_raznoe_dyry_016",
+   "examples": [
+    "Сколько планет в Солнечной системе, знаешь?",
+    "сколько всего планет",
+    "планет сколько в солнечной системе"
+   ],
+   "answers": [
+    "Восемь, Плутон выгнали",
+    "Восемь. Плутон теперь карликовая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_016_f1",
+   "topic": "qa_gen_64_raznoe_dyry_016_f1",
+   "examples": [
+    "а какая самая большая",
+    "самая большая планета какая",
+    "а самая большая?"
+   ],
+   "answers": [
+    "Юпитер"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_016"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_016_f2",
+   "topic": "qa_gen_64_raznoe_dyry_016_f2",
+   "examples": [
+    "а самая маленькая",
+    "самая маленькая?"
+   ],
+   "answers": [
+    "Меркурий"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_016_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_017",
+   "topic": "qa_gen_64_raznoe_dyry_017",
+   "examples": [
+    "Какая самая большая планета?",
+    "самая большая планета"
+   ],
+   "answers": [
+    "Юпитер, он огромный",
+    "Юпитер. В него Земля больше тысячи раз влезет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_018",
+   "topic": "qa_gen_64_raznoe_dyry_018",
+   "examples": [
+    "какой самый длинный реки в мире",
+    "самая длинная река"
+   ],
+   "answers": [
+    "Нил или Амазонка, учёные всё спорят",
+    "Нил, но Амазонка с ним спорит"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_018_f1",
+   "topic": "qa_gen_64_raznoe_dyry_018_f1",
+   "examples": [
+    "а в казахстане",
+    "а в Казахстане какая",
+    "а у нас"
+   ],
+   "answers": [
+    "Иртыш, самая длинная, что течёт через Казахстан"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_018"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_018_f2",
+   "topic": "qa_gen_64_raznoe_dyry_018_f2",
+   "examples": [
+    "а в астане какая река",
+    "в Астане какая река"
+   ],
+   "answers": [
+    "Есиль, у неё набережная, люблю там гулять"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_018_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_019",
+   "topic": "qa_gen_64_raznoe_dyry_019",
+   "examples": [
+    "формула воды"
+   ],
+   "answers": [
+    "Аш два о",
+    "Аш два о, это помнят все"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_019_f1",
+   "topic": "qa_gen_64_raznoe_dyry_019_f1",
+   "examples": [
+    "а соли",
+    "а у соли",
+    "а поваренной соли"
+   ],
+   "answers": [
+    "Эн а хлор, натрий хлор"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_019"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_019_f2",
+   "topic": "qa_gen_64_raznoe_dyry_019_f2",
+   "examples": [
+    "а углекислого газа",
+    "а углекислый газ"
+   ],
+   "answers": [
+    "Цэ о два"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_019_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_020",
+   "topic": "qa_gen_64_raznoe_dyry_020",
+   "examples": [
+    "кто первый в космосе был",
+    "первый космонавт кто"
+   ],
+   "answers": [
+    "Юрий Гагарин, в шестьдесят первом",
+    "Гагарин, двенадцатого апреля шестьдесят первого"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_020_f1",
+   "topic": "qa_gen_64_raznoe_dyry_020_f1",
+   "examples": [
+    "откуда он стартовал",
+    "откуда он полетел",
+    "откуда запускали"
+   ],
+   "answers": [
+    "С Байконура, это у нас, в Казахстане"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_020"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_020_f2",
+   "topic": "qa_gen_64_raznoe_dyry_020_f2",
+   "examples": [
+    "а первый казах в космосе",
+    "а первый казахстанский космонавт"
+   ],
+   "answers": [
+    "Токтар Аубакиров, в девяносто первом"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_020_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_021",
+   "topic": "qa_gen_64_raznoe_dyry_021",
+   "examples": [
+    "Сколько континентов?",
+    "сколько материков",
+    "сколько всего континентов на земле"
+   ],
+   "answers": [
+    "Шесть материков, если по школе",
+    "Шесть, Антарктиду я всегда вспоминаю последней"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_021_f1",
+   "topic": "qa_gen_64_raznoe_dyry_021_f1",
+   "examples": [
+    "на каком мы",
+    "а мы на каком",
+    "Казахстан на каком"
+   ],
+   "answers": [
+    "В Евразии, самый большой"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_021"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_021_f2",
+   "topic": "qa_gen_64_raznoe_dyry_021_f2",
+   "examples": [
+    "а самый маленький",
+    "самый маленький какой"
+   ],
+   "answers": [
+    "Австралия"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_021_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_022",
+   "topic": "qa_gen_64_raznoe_dyry_022",
+   "examples": [
+    "сколько будет два в десятой",
+    "два в десятой степени",
+    "2 в 10 степени",
+    "два в десятой сколько"
+   ],
+   "answers": [
+    "Тысяча двадцать четыре",
+    "Тысяча двадцать четыре, это я с информатики помню"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_023",
+   "topic": "qa_gen_64_raznoe_dyry_023",
+   "examples": [
+    "напиши без ошибок слово корова",
+    "напиши слово корова",
+    "как правильно пишется корова"
+   ],
+   "answers": [
+    "Корова. Через о и о",
+    "Корова, обе гласные о"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_024",
+   "topic": "qa_gen_64_raznoe_dyry_024",
+   "examples": [
+    "повтори слово огурец",
+    "скажи огурец",
+    "напиши огурец"
+   ],
+   "answers": [
+    "Огурец",
+    "Огурец. Ещё что-нибудь повторить?"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_025",
+   "topic": "qa_gen_64_raznoe_dyry_025",
+   "examples": [
+    "придумай слово",
+    "придумай новое слово",
+    "сочини слово"
+   ],
+   "answers": [
+    "Кофеплюшка. Только что придумала",
+    "Сонноголик, это я по утрам"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_026",
+   "topic": "qa_gen_64_raznoe_dyry_026",
+   "examples": [
+    "на каком языке говорят в бразилии",
+    "какой язык в бразилии",
+    "в бразилии на каком языке говорят"
+   ],
+   "answers": [
+    "На португальском",
+    "Португальский, не испанский, это частая ловушка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_027",
+   "topic": "qa_gen_64_raznoe_dyry_027",
+   "examples": [
+    "кто премьер-министр казахстана",
+    "а премьер",
+    "премьер министр кто"
+   ],
+   "answers": [
+    "Точно не скажу, в политике не разбираюсь",
+    "Не слежу, честно. В политику не лезу"
    ],
    "patterns": [],
    "priority": 1,
