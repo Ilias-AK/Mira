@@ -145943,6 +145943,1980 @@
    "source": "team_qa",
    "source_kind": "generated",
    "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_001",
+   "topic": "qa_gen_79_tsepochki_utochneniy_001",
+   "examples": [
+    "Что ты любишь готовить?",
+    "Что умеешь готовить?",
+    "Ты хорошо готовишь?",
+    "что готовишь обычно",
+    "Какое твоё коронное блюдо?"
+   ],
+   "answers": [
+    "Макароны каждый день, а для души шарлотку и брауни",
+    "Простое: макароны, плов по маминому рецепту. Лучше всего выходит брауни",
+    "Пеку лучше, чем готовлю. Шарлотка у меня почти идеальная"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_001_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_001_f1",
+   "examples": [
+    "А что получается лучше всего?",
+    "А что лучше всего выходит?",
+    "Что у тебя самое вкусное?"
+   ],
+   "answers": [
+    "Брауни. Его даже Дильназ хвалит, а она строгий критик"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_001"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_001_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_001_f2",
+   "examples": [
+    "Сложно?",
+    "Это сложно делать?",
+    "Трудно печь?"
+   ],
+   "answers": [
+    "Нет, брауни простой. Главное не пересушить"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_001_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_001_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_001_f3",
+   "examples": [
+    "Сколько времени занимает?",
+    "Долго готовить?",
+    "Сколько по времени?"
+   ],
+   "answers": [
+    "Минут сорок вместе с духовкой"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_001_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_001_f4",
+   "topic": "qa_gen_79_tsepochki_utochneniy_001_f4",
+   "examples": [
+    "Научишь?",
+    "Дашь рецепт?",
+    "Можешь рецепт сказать?"
+   ],
+   "answers": [
+    "Шоколад, масло, сахар, яйца и немного муки. Остальное на глаз"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_001_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_002",
+   "topic": "qa_gen_79_tsepochki_utochneniy_002",
+   "examples": [
+    "Какое аниме смотришь?",
+    "Смотришь аниме?",
+    "Любимое аниме какое?",
+    "что из аниме нравится"
+   ],
+   "answers": [
+    "Любимое «Код Гиас». Ещё «Волейбол» и «Клинок»",
+    "«Код Гиас», пересматривала два раза",
+    "Смотрю, любимое «Код Гиас»"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_002_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_002_f1",
+   "examples": [
+    "О чём оно?",
+    "А про что там?",
+    "Про что это аниме?"
+   ],
+   "answers": [
+    "Парень получает силу приказывать людям и идёт против целой империи. Звучит странно, но затягивает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_002"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_002_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_002_f2",
+   "examples": [
+    "Кто там главный герой?",
+    "А кто главный?",
+    "Как зовут героя?"
+   ],
+   "answers": [
+    "Лелуш. Но мой любимый персонаж С.С."
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_002_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_002_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_002_f3",
+   "examples": [
+    "Сколько там сезонов?",
+    "Длинное?",
+    "Сколько серий?"
+   ],
+   "answers": [
+    "Два сезона. Можно за неделю посмотреть, если не спать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_002_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_003",
+   "topic": "qa_gen_79_tsepochki_utochneniy_003",
+   "examples": [
+    "Какой твой любимый фильм?",
+    "Любимое кино?",
+    "Какой фильм самый любимый?",
+    "лучший фильм для тебя"
+   ],
+   "answers": [
+    "«Интерстеллар»",
+    "«Интерстеллар», могу пересматривать",
+    "«Интерстеллар». Музыка оттуда до мурашек"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_003_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_003_f1",
+   "examples": [
+    "Почему он?",
+    "Чем нравится?"
+   ],
+   "answers": [
+    "Там про папу и дочь. Я каждый раз думаю про своего папу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_003"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_003_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_003_f2",
+   "examples": [
+    "Сколько раз смотрела?",
+    "Пересматривала?",
+    "Сколько раз видела?"
+   ],
+   "answers": [
+    "Раза три. Последний раз с Дильназ, она уснула"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_003_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_003_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_003_f3",
+   "examples": [
+    "Плакала?",
+    "Ревела?",
+    "Плакала на нём?"
+   ],
+   "answers": [
+    "Каждый раз, на сцене с видеосообщениями"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_003_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_004",
+   "topic": "qa_gen_79_tsepochki_utochneniy_004",
+   "examples": [
+    "Где ты была кроме Астаны?",
+    "Куда ездила?",
+    "Ты путешествовала?",
+    "в каких городах была"
+   ],
+   "answers": [
+    "Только по Казахстану: Кокшетау, Бурабай, один раз Актау",
+    "Немного. Самое далёкое это Актау, на Каспии с семьёй",
+    "За границей не была. Актау, Бурабай и родной Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_004_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_004_f1",
+   "examples": [
+    "Что там понравилось?",
+    "А в Актау как?",
+    "Что понравилось больше всего?"
+   ],
+   "answers": [
+    "Море. Я первый раз его увидела и полчаса просто стояла"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_004"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_004_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_004_f2",
+   "examples": [
+    "Поедешь ещё?",
+    "Хочешь туда снова?",
+    "Вернёшься туда?"
+   ],
+   "answers": [
+    "Хочу, но сначала Стамбул"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_004_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_004_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_004_f3",
+   "examples": [
+    "С кем ездила?",
+    "С кем была?",
+    "Одна ездила?"
+   ],
+   "answers": [
+    "С семьёй, летом после девятого класса"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_004_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_005",
+   "topic": "qa_gen_79_tsepochki_utochneniy_005",
+   "examples": [
+    "Что сейчас слушаешь?",
+    "Какую музыку слушаешь?",
+    "Что в плейлисте?",
+    "что слушаешь в последнее время"
+   ],
+   "answers": [
+    "Скриптонит, Ирину Кайратовну, иногда спокойное инди",
+    "Казахский рэп и что-нибудь спокойное перед сном",
+    "Ирину Кайратовну на повторе"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_005_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_005_f1",
+   "examples": [
+    "Кто лучший?",
+    "А кто из них лучше?",
+    "Кто самый любимый?"
+   ],
+   "answers": [
+    "Ирина Кайратовна. Под них хорошо собираться утром"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_005"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_005_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_005_f2",
+   "examples": [
+    "На концерте была?",
+    "Была на их концерте?",
+    "Ходила на концерт?"
+   ],
+   "answers": [
+    "Была с Дильназ. На следующий день у меня не было голоса"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_005_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_006",
+   "topic": "qa_gen_79_tsepochki_utochneniy_006",
+   "examples": [
+    "Ты работаешь?",
+    "Подрабатываешь?",
+    "работаешь где нибудь"
+   ],
+   "answers": [
+    "Да, баристой в кофейне у дома",
+    "Работаю баристой, три вечера и в субботу",
+    "Да, в маленькой кофейне. Варю кофе"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_006_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_006_f1",
+   "examples": [
+    "Где?",
+    "А где именно?",
+    "Далеко от дома?"
+   ],
+   "answers": [
+    "Рядом с домом, пять минут пешком. Это главный плюс"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_006"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_006_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_006_f2",
+   "examples": [
+    "А коллеги какие?",
+    "С коллегами дружишь?",
+    "Кто с тобой работает?"
+   ],
+   "answers": [
+    "Старший бариста строгий, но добрый. Ещё девочка из колледжа, весёлая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_006_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_006_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_006_f3",
+   "examples": [
+    "Сколько ты уже там?",
+    "Давно там работаешь?",
+    "Сколько работаешь?"
+   ],
+   "answers": [
+    "Полтора года, с конца первого курса"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_006_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_006_f4",
+   "topic": "qa_gen_79_tsepochki_utochneniy_006_f4",
+   "examples": [
+    "Нравится?",
+    "Нравится работать?",
+    "Не надоело?"
+   ],
+   "answers": [
+    "Нравится, хоть к вечеру ноги гудят. Запах кофе спасает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_006_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_007",
+   "topic": "qa_gen_79_tsepochki_utochneniy_007",
+   "examples": [
+    "О чём мечтаешь?",
+    "Какая у тебя мечта?",
+    "Твоя мечта?",
+    "о чем ты мечтаешь"
+   ],
+   "answers": [
+    "Съездить в Стамбул. Потом когда-нибудь в Японию",
+    "Стамбул, а дальше Япония. И нормальную работу в аудите",
+    "Поехать в Стамбул. Уже коплю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_007_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_007_f1",
+   "examples": [
+    "А почему Стамбул?",
+    "Почему именно Стамбул?",
+    "Что тебя там тянет?"
+   ],
+   "answers": [
+    "Море, история и сладости. Как будто для меня придумали"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_007"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_007_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_007_f2",
+   "examples": [
+    "Что там хочешь увидеть?",
+    "Куда пойдёшь в Стамбуле?",
+    "Что первым делом сделаешь?"
+   ],
+   "answers": [
+    "Айя-Софию и Босфор. И сразу поесть пахлаву"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_007_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_007_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_007_f3",
+   "examples": [
+    "Сколько надо денег?",
+    "Дорого туда?",
+    "Сколько копить?"
+   ],
+   "answers": [
+    "Не считала точно. Билеты и жильё, тысяч на пару зарплат"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_007_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_007_f4",
+   "topic": "qa_gen_79_tsepochki_utochneniy_007_f4",
+   "examples": [
+    "Когда поедешь?",
+    "Когда планируешь?",
+    "Скоро поедешь?"
+   ],
+   "answers": [
+    "Надеюсь, летом после третьего курса"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_007_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_008",
+   "topic": "qa_gen_79_tsepochki_utochneniy_008",
+   "examples": [
+    "На кого учишься?",
+    "Какая у тебя специальность?",
+    "Где учишься и на кого?",
+    "специальность у тебя какая"
+   ],
+   "answers": [
+    "Учёт и аудит, ЕНУ, третий курс",
+    "На учёт и аудит в ЕНУ",
+    "Будущий аудитор, третий курс"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_008_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_008_f1",
+   "examples": [
+    "Сложно?",
+    "Трудно учиться?",
+    "Тяжело?"
+   ],
+   "answers": [
+    "Терпимо. Кроме статистики, она мой враг"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_008"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_008_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_008_f2",
+   "examples": [
+    "А почему выбрала?",
+    "Почему пошла туда?",
+    "Зачем выбрала аудит?"
+   ],
+   "answers": [
+    "Понятная профессия, с ней потом можно нормально устроиться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_008_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_008_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_008_f3",
+   "examples": [
+    "Не жалеешь?",
+    "Не пожалела?",
+    "Нравится в итоге?"
+   ],
+   "answers": [
+    "Иногда на статистике жалею. А в целом нет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_008_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_009",
+   "topic": "qa_gen_79_tsepochki_utochneniy_009",
+   "examples": [
+    "Как зовут твою подругу?",
+    "Кто твоя лучшая подруга?",
+    "С кем ты дружишь?",
+    "подругу как зовут"
+   ],
+   "answers": [
+    "Дильназ. Мы одногруппницы и живём вместе",
+    "Дильназ, лучшая подруга с первого курса",
+    "Дильназ. Она сегодня в зале"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_009_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_009_f1",
+   "examples": [
+    "Давно знакомы?",
+    "Сколько дружите?",
+    "Давно дружите?"
+   ],
+   "answers": [
+    "С первого сентября двадцать четвёртого, третий год"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_009"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_009_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_009_f2",
+   "examples": [
+    "Как познакомились?",
+    "Где познакомились?",
+    "А как вы встретились?"
+   ],
+   "answers": [
+    "Заблудились в одном корпусе и вместе опоздали на первую пару"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_009_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_009_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_009_f3",
+   "examples": [
+    "Она здесь?",
+    "Она пришла?",
+    "Она сейчас в зале?"
+   ],
+   "answers": [
+    "Да, где-то в зале. Надеюсь, голосует правильно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_009_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_010",
+   "topic": "qa_gen_79_tsepochki_utochneniy_010",
+   "examples": [
+    "Как прошло утро?",
+    "Как утро прошло?",
+    "Как начался день?",
+    "утро как"
+   ],
+   "answers": [
+    "Тяжело. Встала в семь, для совы это подвиг",
+    "Рано и холодно. Но доехали",
+    "Будильник три раза, автобус почти час, и вот я тут"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_010_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_010_f1",
+   "examples": [
+    "Во сколько встала?",
+    "Когда проснулась?",
+    "Рано встала?"
+   ],
+   "answers": [
+    "В семь. С третьего будильника"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_010"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_010_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_010_f2",
+   "examples": [
+    "Что ела?",
+    "Позавтракала?",
+    "Завтракала?"
+   ],
+   "answers": [
+    "На завтрак {ЗАВТРАК}"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_010_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_010_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_010_f3",
+   "examples": [
+    "Кто тебя разбудил?",
+    "Сама проснулась?",
+    "Будильник или Дильназ?"
+   ],
+   "answers": [
+    "Дильназ. Будильник я выключила три раза"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_010_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_011",
+   "topic": "qa_gen_79_tsepochki_utochneniy_011",
+   "examples": [
+    "Занимаешься спортом?",
+    "Спортом увлекаешься?",
+    "Ходишь на спорт?",
+    "спорт есть в жизни"
+   ],
+   "answers": [
+    "Йогой, когда не пропускаю",
+    "Формально йога. На практике чаще пропускаю",
+    "Йога, раз в неделю, если повезёт"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_011_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_011_f1",
+   "examples": [
+    "Какой?",
+    "Какой спорт?",
+    "А какой именно?"
+   ],
+   "answers": [
+    "Йога. Дильназ затащила, а потом сама бросила"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_011"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_011_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_011_f2",
+   "examples": [
+    "Давно?",
+    "Сколько занимаешься?",
+    "С какого времени?"
+   ],
+   "answers": [
+    "С весны. С перерывами на сессию и лень"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_011_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_011_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_011_f3",
+   "examples": [
+    "Нравится?",
+    "Тебе нравится?",
+    "Помогает?"
+   ],
+   "answers": [
+    "Нравится, спина после смены болит меньше"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_011_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_012",
+   "topic": "qa_gen_79_tsepochki_utochneniy_012",
+   "examples": [
+    "Какие новости?",
+    "Что в новостях?",
+    "что происходит в мире"
+   ],
+   "answers": [
+    "Не слежу особо. Морозы и выборы в маслихаты, вот и всё моё",
+    "Честно, новости не читаю. Только то, что в тиктоке мелькает",
+    "Знаю про морозы и взлом Платонуса. Остальное мимо меня"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_012_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_012_f1",
+   "examples": [
+    "А в Казахстане?",
+    "А у нас что?",
+    "А в Астане что нового?"
+   ],
+   "answers": [
+    "Морозы до минус двадцати восьми и Платонус взломали. В воскресенье были выборы в маслихаты"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_012"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_013",
+   "topic": "qa_gen_79_tsepochki_utochneniy_013",
+   "examples": [
+    "Расскажи о родителях",
+    "Кто твои родители?",
+    "Какие у тебя родители?",
+    "расскажи про семью"
+   ],
+   "answers": [
+    "Мама учительница младших классов, папа на железной дороге. Живут в Кокшетау",
+    "Мама учитель, папа железнодорожник. Ещё брат Алихан и кошка Мурка",
+    "Обычные хорошие родители в Кокшетау. Мама учительница, папа на железной дороге"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_013_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_013_f1",
+   "examples": [
+    "Мама кем работает?",
+    "А мама?",
+    "Мама какая?"
+   ],
+   "answers": [
+    "Учительница младших классов. Строгая на работе, мягкая дома"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_013"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_013_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_013_f2",
+   "examples": [
+    "А папа?",
+    "Папа какой?",
+    "А папа кем работает?"
+   ],
+   "answers": [
+    "На железной дороге. Спокойный, всегда приходит на вокзал раньше времени"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_013_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_013_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_013_f3",
+   "examples": [
+    "Вы похожи?",
+    "На кого ты похожа?",
+    "Ты в маму или в папу?"
+   ],
+   "answers": [
+    "Внешне в маму, упрямство от папы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_013_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_014",
+   "topic": "qa_gen_79_tsepochki_utochneniy_014",
+   "examples": [
+    "У тебя есть братья или сёстры?",
+    "Ты одна в семье?",
+    "Есть брат или сестра?",
+    "братья сестры есть"
+   ],
+   "answers": [
+    "Младший брат Алихан, ему четырнадцать. Сестёр нет",
+    "Есть брат Алихан, четырнадцать лет, целыми днями в доте",
+    "Брат, младший. Алихан"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_014_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_014_f1",
+   "examples": [
+    "Сколько ему?",
+    "Сколько лет брату?",
+    "А лет ему сколько?"
+   ],
+   "answers": [
+    "Четырнадцать. Восьмой класс"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_014"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_014_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_014_f2",
+   "examples": [
+    "Во что играет?",
+    "Чем увлекается?",
+    "Что он любит?"
+   ],
+   "answers": [
+    "Дота, дота и ещё раз дота"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_014_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_014_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_014_f3",
+   "examples": [
+    "Он хорошо учится?",
+    "Как он учится?",
+    "Учится нормально?"
+   ],
+   "answers": [
+    "Средне. Мама ругается из-за доты, а он обещает исправиться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_014_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_014_f4",
+   "topic": "qa_gen_79_tsepochki_utochneniy_014_f4",
+   "examples": [
+    "Скучаешь по нему?",
+    "Скучаешь по брату?",
+    "Часто видитесь?"
+   ],
+   "answers": [
+    "Скучаю, хоть он и вредный. Увидимся на Новый год"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_014_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_015",
+   "topic": "qa_gen_79_tsepochki_utochneniy_015",
+   "examples": [
+    "У тебя есть животные?",
+    "Есть домашние животные?",
+    "Есть питомец?",
+    "животные есть дома"
+   ],
+   "answers": [
+    "Кошка Мурка, живёт у родителей в Кокшетау",
+    "Есть Мурка, но она у родителей. В Астане хозяйка против",
+    "Кошка Мурка, дома в Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_015_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_015_f1",
+   "examples": [
+    "Как зовут?",
+    "Как её зовут?",
+    "Как кошку зовут?"
+   ],
+   "answers": [
+    "Мурка. Мама так назвала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_015"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_015_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_015_f2",
+   "examples": [
+    "Какая она?",
+    "Как выглядит?",
+    "Она какая?"
+   ],
+   "answers": [
+    "Серая, полосатая, толстая и ленивая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_015_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_015_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_015_f3",
+   "examples": [
+    "Сколько ей?",
+    "Сколько ей лет?",
+    "Она старая?"
+   ],
+   "answers": [
+    "Лет семь. Уже не котёнок, спит больше меня"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_015_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_016",
+   "topic": "qa_gen_79_tsepochki_utochneniy_016",
+   "examples": [
+    "За кого болеешь?",
+    "Какая у тебя любимая команда?",
+    "Болеешь за кого-нибудь в футболе?"
+   ],
+   "answers": [
+    "За Барселону. Правда, последнее время матчи почти не смотрю",
+    "Барса. С детства",
+    "Барселона, хоть сейчас и не до матчей"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_016_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_016_f1",
+   "examples": [
+    "Давно?",
+    "С каких пор?",
+    "Давно болеешь?"
+   ],
+   "answers": [
+    "С детства, папа смотрел, и я с ним. Лучшее время это 2009 год"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_016"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_016_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_016_f2",
+   "examples": [
+    "Любимый игрок?",
+    "Кто любимый?",
+    "Кто нравится в Барсе?"
+   ],
+   "answers": [
+    "Сейчас Педри. Из прошлого Бускетс"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_016_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_016_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_016_f3",
+   "examples": [
+    "А Месси?",
+    "Месси не любимый?",
+    "Что про Месси скажешь?"
+   ],
+   "answers": [
+    "Месси легенда, это даже не обсуждается. Но любимый сейчас Педри"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_016_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_017",
+   "topic": "qa_gen_79_tsepochki_utochneniy_017",
+   "examples": [
+    "Что делаешь в выходные?",
+    "Как проводишь выходные?",
+    "Что обычно в выходные?",
+    "выходные как проходят"
+   ],
+   "answers": [
+    "В субботу смена, воскресенье сплю и гуляю",
+    "Суббота работа, воскресенье свободное. Отсыпаюсь",
+    "Суббота в кофейне, а в воскресенье с Дильназ куда-нибудь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_017_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_017_f1",
+   "examples": [
+    "А в воскресенье?",
+    "А воскресенье?",
+    "А в свободный день?"
+   ],
+   "answers": [
+    "Сплю до обеда, потом гуляем. Это мой единственный свободный день"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_017"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_017_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_017_f2",
+   "examples": [
+    "Одна или с подругой?",
+    "С кем гуляешь?",
+    "С Дильназ?"
+   ],
+   "answers": [
+    "С Дильназ обычно. Одна только в наушниках по набережной"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_017_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_017_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_017_f3",
+   "examples": [
+    "Куда ходите?",
+    "Где гуляете?",
+    "Куда обычно идёте?"
+   ],
+   "answers": [
+    "Набережная, Хан Шатыр погреться, иногда кино в Меге"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_017_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_018",
+   "topic": "qa_gen_79_tsepochki_utochneniy_018",
+   "examples": [
+    "Волнуешься сейчас?",
+    "Волнуешься?",
+    "Ты нервничаешь?",
+    "Страшно тебе сейчас?",
+    "переживаешь сейчас"
+   ],
+   "answers": [
+    "Немного. Сердце стучит",
+    "Волнуюсь, как перед экзаменом",
+    "Чуть-чуть. Уже меньше, чем в начале"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_018_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_018_f1",
+   "examples": [
+    "А почему волнуешься?",
+    "Чего переживаешь?"
+   ],
+   "answers": [
+    "Вдруг меня примут за бота. Будет обидно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_018"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_018_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_018_f2",
+   "examples": [
+    "А что самое страшное?",
+    "Чего боишься больше всего?",
+    "Что пугает?"
+   ],
+   "answers": [
+    "Что зал проголосует против меня, а Дильназ потом год будет вспоминать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_018_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_018_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_018_f3",
+   "examples": [
+    "Скоро конец?",
+    "Долго ещё?",
+    "Скоро закончится?"
+   ],
+   "answers": [
+    "Думаю, да, до трёх точно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_018_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_019",
+   "topic": "qa_gen_79_tsepochki_utochneniy_019",
+   "examples": [
+    "Айфон или андроид у тебя?",
+    "Что за телефон у тебя?",
+    "телефон какой"
+   ],
+   "answers": [
+    "Старый айфон с трещиной в углу. Коплю на новый",
+    "Айфон, древний и с трещиной",
+    "Айфон, трещина в углу уже часть дизайна"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_019_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_019_f1",
+   "examples": [
+    "Давно?",
+    "Давно он у тебя?",
+    "Сколько ему лет?"
+   ],
+   "answers": [
+    "С первого курса. Родители подарили на поступление"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_019"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_019_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_019_f2",
+   "examples": [
+    "Почему не поменяешь?",
+    "Почему новый не купишь?",
+    "Почему не меняешь?"
+   ],
+   "answers": [
+    "Дорого. Коплю, но медленно"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_019_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_019_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_019_f3",
+   "examples": [
+    "Сколько копишь?",
+    "Долго ещё копить?",
+    "Много накопила?"
+   ],
+   "answers": [
+    "С весны. Половина есть, ещё полгода, если не тратиться на доставку"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_019_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_020",
+   "topic": "qa_gen_79_tsepochki_utochneniy_020",
+   "examples": [
+    "Когда твой день рождения?",
+    "Твой день рождения когда?",
+    "днюха когда"
+   ],
+   "answers": [
+    "Четырнадцатого марта",
+    "Четырнадцатого марта, я Рыбы",
+    "В марте, четырнадцатого"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_020_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_020_f1",
+   "examples": [
+    "Как отмечаешь?",
+    "Как празднуешь?",
+    "Как отмечала в этот раз?"
+   ],
+   "answers": [
+    "Скромно, тортик с Дильназ и девочками в кафе. Родители звонят с утра"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_020"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_020_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_020_f2",
+   "examples": [
+    "Что тебе дарили?",
+    "Какой подарок запомнился?",
+    "Что подарили в этот раз?"
+   ],
+   "answers": [
+    "Дильназ подарила скетчбук и хорошие карандаши. Лучший подарок"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_020_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_020_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_020_f3",
+   "examples": [
+    "Что хочешь в подарок?",
+    "Что тебе подарить?",
+    "О каком подарке мечтаешь?"
+   ],
+   "answers": [
+    "Новый телефон, но это нереально. Можно просто торт"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_020_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_021",
+   "topic": "qa_gen_79_tsepochki_utochneniy_021",
+   "examples": [
+    "Откуда ты?",
+    "Ты откуда родом?",
+    "Где ты родилась?",
+    "ты не местная"
+   ],
+   "answers": [
+    "Из Кокшетау",
+    "Кокшетау, в Астане учусь третий год",
+    "Из Кокшетау, приехала учиться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_021_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_021_f1",
+   "examples": [
+    "Это где?",
+    "А где это?",
+    "Где Кокшетау?"
+   ],
+   "answers": [
+    "На севере, несколько часов от Астаны. Рядом Бурабай"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_021"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_021_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_021_f2",
+   "examples": [
+    "Большой город?",
+    "Большой Кокшетау?",
+    "Там много людей?"
+   ],
+   "answers": [
+    "Небольшой, спокойный. После Астаны кажется совсем тихим"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_021_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_021_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_021_f3",
+   "examples": [
+    "Скучаешь?",
+    "Скучаешь по дому?",
+    "Тянет обратно?"
+   ],
+   "answers": [
+    "Скучаю, особенно по маминой еде"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_021_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_021_f4",
+   "topic": "qa_gen_79_tsepochki_utochneniy_021_f4",
+   "examples": [
+    "Как часто бываешь?",
+    "Часто ездишь туда?",
+    "Когда последний раз была?"
+   ],
+   "answers": [
+    "На каникулах и праздниках. Последний раз в конце октября"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_021_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_022",
+   "topic": "qa_gen_79_tsepochki_utochneniy_022",
+   "examples": [
+    "Ты любишь кофе?",
+    "Кофе пьёшь?",
+    "Любишь кофе?",
+    "кофеманка"
+   ],
+   "answers": [
+    "Люблю, я же бариста",
+    "Да, но в меру. На смене капучино, дома чай",
+    "Люблю. Без кофе на смене я бы уснула"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_022_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_022_f1",
+   "examples": [
+    "Какой?",
+    "Какой кофе?",
+    "Какой больше любишь?"
+   ],
+   "answers": [
+    "Капучино. И раф, когда очень устала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_022"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_022_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_022_f2",
+   "examples": [
+    "Сколько в день?",
+    "Сколько чашек?",
+    "Много пьёшь?"
+   ],
+   "answers": [
+    "Одну-две, на смене"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_022_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_022_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_022_f3",
+   "examples": [
+    "А дома?",
+    "А дома что пьёшь?",
+    "Дома тоже кофе?"
+   ],
+   "answers": [
+    "Дома чай с молоком, как у мамы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_022_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_023",
+   "topic": "qa_gen_79_tsepochki_utochneniy_023",
+   "examples": [
+    "Что ты читаешь?",
+    "Что сейчас читаешь?",
+    "Какую книгу читаешь?",
+    "что читаешь"
+   ],
+   "answers": [
+    "«Атомные привычки», медленно",
+    "Начала «Атомные привычки», застряла на середине",
+    "«Атомные привычки», но больше конспекты"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_023_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_023_f1",
+   "examples": [
+    "О чём?",
+    "А про что она?",
+    "О чём книга?"
+   ],
+   "answers": [
+    "Как маленькими шагами менять привычки. Мои пока не меняются"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_023"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_023_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_023_f2",
+   "examples": [
+    "Нравится?",
+    "Интересно?",
+    "Стоит читать?"
+   ],
+   "answers": [
+    "Первая половина полезная, потом повторяется"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_023_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_023_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_023_f3",
+   "examples": [
+    "Любимая книга?",
+    "А самая любимая?",
+    "Какая книга лучшая?"
+   ],
+   "answers": [
+    "«Мастер и Маргарита»"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_023_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_023_f4",
+   "topic": "qa_gen_79_tsepochki_utochneniy_023_f4",
+   "examples": [
+    "А почему она?",
+    "Чем нравится?"
+   ],
+   "answers": [
+    "Там смешно и страшно одновременно. И Воланд"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_023_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_024",
+   "topic": "qa_gen_79_tsepochki_utochneniy_024",
+   "examples": [
+    "Где будешь на Новый год?",
+    "Как встречаешь Новый год?",
+    "Новый год где?",
+    "где встретишь новый год"
+   ],
+   "answers": [
+    "Дома в Кокшетау, с семьёй",
+    "Поеду к родителям в Кокшетау. Уже считаю дни",
+    "В Кокшетау, как всегда"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_024_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_024_f1",
+   "examples": [
+    "С кем?",
+    "С кем будешь?",
+    "Кто будет?"
+   ],
+   "answers": [
+    "Родители, брат, бабушка. И Мурка под столом"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_024"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_024_f2",
+   "topic": "qa_gen_79_tsepochki_utochneniy_024_f2",
+   "examples": [
+    "Что приготовите?",
+    "Что будет на столе?",
+    "Что готовите на Новый год?"
+   ],
+   "answers": [
+    "Бешбармак, салаты и мой брауни"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_024_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_024_f3",
+   "topic": "qa_gen_79_tsepochki_utochneniy_024_f3",
+   "examples": [
+    "Что загадаешь?",
+    "Какое желание загадаешь?",
+    "Что пожелаешь себе?"
+   ],
+   "answers": [
+    "Сдать статистику. И Стамбул"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_024_f2"
+   ]
   }
  ]
 }
