@@ -80,7 +80,9 @@ SENTENCE = re.compile(r"[^.!?]+[.!?]*")
 KAZAKH = re.compile(r"[әіңғүұқөһӘІҢҒҮҰҚӨҺ]")
 PROPER = {"мира", "гульмира", "гульмайра", "ену", "кокшетау", "астана", "астане", "дильназ", "алихан", "мурка", "абай", "друзей",
           "лелуш", "купер", "фиби", "булгаков", "нолан", "мастер", "интерстеллар", "камила", "ерлан", "токаев", "педри", "барса",
-          "lenovo", "экспо", "ирина", "димаш", "скриптонит", "гумилёв", "лев", "николай", "касымбек", "сыдыков", "мбаппе", "месси"}
+          "lenovo", "экспо", "ирина", "димаш", "скриптонит", "гумилёв", "лев", "николай", "касымбек", "сыдыков", "мбаппе", "месси",
+          "пушкин", "канберра", "честер", "реал", "аль", "интер", "хан", "стамбул", "бурабай", "алматы", "шымкент", "казахстан",
+          "рэйчел", "моника", "росс", "чендлер", "лелуш", "мёрф", "камилу", "камила", "ирину", "кокшетаудан"}
 LAST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:мой\s+|прошлый\s+|предыдущий\s+|последний\s+){1,2}вопрос\b|\bчто\s+(?:я|тебя)\s+(?:только\s+что|сейчас|до\s+этого|в\s+прошлый\s+раз)\s+спрашивал?\w*|\bповтори\s+(?:мой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?вопрос\b|\bо\s+ч[её]м\s+я\s+(?:только\s+что\s+)?спрашивал\w*"
                     r"|\bповтори\w*\s+(?:то\s*,?\s+)?что\s+я\s+(?:только\s+что\s+)?(?:сказал|спросил|написал)\w*|^\W*что\s+я\s+(?:только\s+что\s+)?(?:сказал|написал)\w*\W*$")
 BEFORE_Q = re.compile(r"^\W*(?:а\s+)?(?:до\s+(?:него|этого)|перед\s+(?:ним|этим)|а\s+ещ[её]\s+раньше|ещ[её]\s+раньше)\W*$")
@@ -203,7 +205,7 @@ def fit_polarity(answer, polarity):
     """Keeps an existing reply only if its yes/no fits the question; «Нет, я человек» -> «Да, я человек»."""
     if not polarity:
         return answer
-    no_lead = re.match(r"^\s*Нет\s*[,.!]?\s*", answer)
+    no_lead = re.match(r"(?i)^\s*нет\s*[,.!]?\s*", answer)
     if re.search(r"\bно\s+нет\b", answer, re.IGNORECASE):
         return None
     if not no_lead:
@@ -785,6 +787,41 @@ class MiraRuntime:
                 answer = previous_a.rstrip()
                 return f"{lead} {self._lower_first(answer)}"
         return None
+
+    def _humanize(self, text, route, question):
+        """Живой режим зала: рядом отвечают двое настоящих людей, поэтому ответ должен выглядеть набранным на ходу.
+
+        Короче (без «пояснительного хвоста»), иногда без запятых и дефисов, без «ё», иногда с маленькой буквы,
+        а на незнакомый вопрос иногда просто «не знаю». Всё детерминировано: тот же вопрос в том же месте разговора
+        даёт тот же ответ."""
+        def coin(tag, n):
+            return hashlib.sha256(f"{self.seed}|{tag}|{question}|{len(self.history)}".encode("utf-8")).digest()[0] % n == 0
+        asking = re.match(r"fallback:(?:q_|question_|define|request)", route)
+        if asking and coin("idk", 3):
+            short = self._pick(["не знаю", "хз честно", "без понятия", "не помню", "даже не знаю", "сложно сказать",
+                                "хм не знаю", "не знаю если честно", "тут я пас"], "idk" + question)
+            if short:
+                text = short
+        if route.startswith(("bank", "examples", "favorite", "model", "why", "opinion", "work_followup")):
+            parts = re.findall(r"[^.!?]+[.!?]?", text)
+            first = parts[0].strip() if parts else ""
+            interjection = re.fullmatch(r"(?i)\W*(?:привет|здравствуйте|хм+|ой|ну|так|ладно|блин|слушайте|кстати|честно|да|нет|ага|угу)\W*", first)
+            wants_more = re.search(r"(?i)\b(?:расскажи\w*|опиши\w*|подробн\w*|объясни\w*|почему|зачем|как\s+(?:сделать|приготовить|готовить|пожарить|сварить)|что\s+такое|о\s+себе)\b", question)
+            if (len(parts) >= 2 and len(text) > 45 and len(first.split()) >= 2 and not interjection and not wants_more
+                    and not first.endswith("?") and coin("short", 2)):
+                text = first.rstrip(".")
+        if coin("comma", 4):
+            lead = re.match(r"(?i)^\W*(?:да|нет|не|ну|ой|хм|ладно|блин|конечно|неа|ага),\s*", text)   # «Нет, прав нет» — эту запятую оставляем
+            head, tail = (text[:lead.end()], text[lead.end():]) if lead else ("", text)
+            text = head + re.sub(r"(?<!\d),(?!\d)\s*", " ", tail)
+        if coin("hyphen", 3):
+            text = re.sub(r"(?i)(?<=[а-яё])-(?=(?:то|нибудь|либо|таки)\b)|(?<=\bпо)-(?=[а-яё])", " ", text)
+        if not coin("yo", 3):
+            text = text.replace("ё", "е").replace("Ё", "Е")
+        two_names = re.match(r"^[А-ЯЁA-Z][а-яёa-z]+(?:[\s-]+[А-ЯЁA-Z][а-яёa-z]+)", text)   # «Ерлан Сыдыков», «Хан-Тенгри»
+        if text[:1].isupper() and not two_names and coin("low", 3):
+            text = self._lower_first(text)
+        return re.sub(r"\s{2,}", " ", text).strip()
 
     def _meta_memory(self, question):
         q = to_ty(question)
@@ -1422,19 +1459,8 @@ class MiraRuntime:
                 text = plain = "Ага"
             # «тупик.)» -> «тупик.»: точку в конце люди в чате обычно не ставят
             text, plain = (s[:-1] if s.endswith(".") and not s.endswith("..") else s for s in (text, plain))
-        if self.typo_rate and hall and not exact_hit and route and route.startswith(("bank", "examples", "favorite", "model")):
-            # люди на ходу пишут коротко: длинный ответ иногда обрезаем до первой содержательной фразы
-            parts = re.findall(r"[^.!?]+[.!?]?", text)
-            first = parts[0].strip() if parts else ""
-            coin = hashlib.sha256(f"{self.seed}|short|{question}|{len(self.history)}".encode("utf-8")).digest()[0]
-            if (len(parts) >= 2 and len(text) > 170 and len(first.split()) >= 5 and len(first) >= 40
-                    and not first.endswith("?") and coin % 2 == 0):
-                text = first.rstrip(".")
-        if self.typo_rate and hall and text[:1].isupper() and not exact_hit:
-            # живые люди в чате часто пишут с маленькой буквы: примерно каждый третий ответ
-            coin = hashlib.sha256(f"{self.seed}|low|{question}|{len(self.history)}".encode("utf-8")).digest()[0]
-            if coin % 3 == 0:
-                text = self._lower_first(text)
+        if self.typo_rate and hall and not exact_hit and route:
+            text = self._humanize(text, route, question)
         first_number = re.match(r"^\W*(?:(минус)\s+)?(-?\d+)\b", text, re.I)
         self._last_number = (int(first_number.group(2)) * (-1 if first_number.group(1) else 1)
                              if route == "counting" and first_number else None)

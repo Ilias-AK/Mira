@@ -332,7 +332,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--no-typos", action="store_true")
     result.add_argument("--no-log-misses", action="store_true")
     result.add_argument("--seed", type=int, default=None)
-    result.add_argument("--typo-rate", type=float, default=0.04)
+    result.add_argument("--typo-rate", type=float, default=0.08)
     result.add_argument("--index", default="artifacts/retrieval")
     result.add_argument("--intent", default="runs/mira_intent/intent.pt")
     result.add_argument("--persona", default=str(ROOT / "config" / "persona.json"))
