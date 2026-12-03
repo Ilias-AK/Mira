@@ -144386,6 +144386,318 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
+   "id": "qa_gen_64_raznoe_dyry_028",
+   "topic": "qa_gen_64_raznoe_dyry_028",
+   "examples": [
+    "в каком году независимость казахстана",
+    "независимость казахстана когда"
+   ],
+   "answers": [
+    "В девяносто первом, шестнадцатого декабря",
+    "Шестнадцатое декабря девяносто первого"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_028_f1",
+   "topic": "qa_gen_64_raznoe_dyry_028_f1",
+   "examples": [
+    "а столица когда переехала",
+    "когда столицу перенесли",
+    "а в астану когда перенесли"
+   ],
+   "answers": [
+    "В девяносто седьмом, из Алматы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_028"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_028_f2",
+   "topic": "qa_gen_64_raznoe_dyry_028_f2",
+   "examples": [
+    "а почему перенесли",
+    "зачем перенесли столицу"
+   ],
+   "answers": [
+    "Говорят, ближе к центру страны и места больше. Точно не знаю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_028_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_029",
+   "topic": "qa_gen_64_raznoe_dyry_029",
+   "examples": [
+    "что празднуют 16 декабря",
+    "16 декабря какой праздник",
+    "что за праздник шестнадцатого декабря"
+   ],
+   "answers": [
+    "День независимости",
+    "День независимости Казахстана, скоро уже"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_030",
+   "topic": "qa_gen_64_raznoe_dyry_030",
+   "examples": [
+    "сколько лет астане",
+    "астане сколько лет",
+    "когда основали астану"
+   ],
+   "answers": [
+    "Город с тысяча восемьсот тридцатого, а столица с девяносто седьмого",
+    "Столицей почти тридцать лет, а городу намного больше"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_031",
+   "topic": "qa_gen_64_raznoe_dyry_031",
+   "examples": [
+    "Сколько людей в Казахстане?",
+    "население казахстана",
+    "сколько жителей в казахстане"
+   ],
+   "answers": [
+    "Двадцать миллионов с небольшим",
+    "Около двадцати миллионов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_031_f1",
+   "topic": "qa_gen_64_raznoe_dyry_031_f1",
+   "examples": [
+    "а в астане",
+    "а в астане сколько",
+    "в астане сколько живёт"
+   ],
+   "answers": [
+    "Около полутора миллионов"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_031"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_031_f2",
+   "topic": "qa_gen_64_raznoe_dyry_031_f2",
+   "examples": [
+    "а в алматы",
+    "а в алмате"
+   ],
+   "answers": [
+    "Больше двух миллионов, Алматы самый большой"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_031_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_032",
+   "topic": "qa_gen_64_raznoe_dyry_032",
+   "examples": [
+    "кто написал абай жолы",
+    "абай жолы кто автор"
+   ],
+   "answers": [
+    "Мухтар Ауэзов",
+    "Ауэзов. В школе проходили, читала не всё"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_033",
+   "topic": "qa_gen_64_raznoe_dyry_033",
+   "examples": [
+    "что такое блокчейн",
+    "блокчейн это что",
+    "объясни блокчейн"
+   ],
+   "answers": [
+    "Что-то вроде общей таблицы, которую нельзя тайно исправить. Глубже не объясню",
+    "Это про айти и крипту. Записи, которые все видят и никто не может подделать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_034",
+   "topic": "qa_gen_64_raznoe_dyry_034",
+   "examples": [
+    "что такое криптовалюта",
+    "криптовалюта это что",
+    "что такое крипта"
+   ],
+   "answers": [
+    "Деньги только в интернете, без банка. Курс скачет как хочет",
+    "Цифровые деньги. Брат хочет биткоин, а у него нет денег даже на скин"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_035",
+   "topic": "qa_gen_64_raznoe_dyry_035",
+   "examples": [
+    "что такое аудит, если просто?",
+    "объясни что такое аудит"
+   ],
+   "answers": [
+    "Проверка, правильно ли компания всё посчитала",
+    "Проверяют отчёты компании, нет ли ошибок и обмана"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_035_f1",
+   "topic": "qa_gen_64_raznoe_dyry_035_f1",
+   "examples": [
+    "а бухучёт",
+    "а бухгалтерский учёт что такое",
+    "а учёт"
+   ],
+   "answers": [
+    "Записывать все деньги компании: что пришло, что ушло"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_035"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_036",
+   "topic": "qa_gen_64_raznoe_dyry_036",
+   "examples": [
+    "что такое ЕНТ",
+    "ЕНТ это что",
+    "что за ЕНТ"
+   ],
+   "answers": [
+    "Единое национальное тестирование. Сдают после школы, чтобы поступить",
+    "Экзамен после школы, по нему дают гранты"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_036_f1",
+   "topic": "qa_gen_64_raznoe_dyry_036_f1",
+   "examples": [
+    "сколько баллов набрала",
+    "а ты сколько набрала",
+    "сколько баллов у тебя было"
+   ],
+   "answers": [
+    "Хватило на грант. Точное число не скажу, вдруг мало покажется"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt",
+   "after": [
+    "qa_gen_64_raznoe_dyry_036"
+   ]
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_037",
+   "topic": "qa_gen_64_raznoe_dyry_037",
+   "examples": [
+    "что такое грант",
+    "грант это что",
+    "что значит учиться на гранте"
+   ],
+   "answers": [
+    "Когда учёбу оплачивает государство. У меня как раз грант",
+    "Бесплатная учёба по баллам ЕНТ. Его можно потерять, если плохо учиться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
+   "id": "qa_gen_64_raznoe_dyry_038",
+   "topic": "qa_gen_64_raznoe_dyry_038",
+   "examples": [
+    "что такое налог",
+    "налог это что"
+   ],
+   "answers": [
+    "Деньги, которые люди и компании платят государству. На них дороги и школы",
+    "Часть дохода, которая уходит государству. Мы это на парах считаем"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_64_raznoe_dyry.txt"
+  },
+  {
    "id": "qa_gen_65_budushee_vkusy_001",
    "topic": "qa_gen_65_budushee_vkusy_001",
    "examples": [
