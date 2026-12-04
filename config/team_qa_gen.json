@@ -152884,6 +152884,364 @@
    "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
   },
   {
+   "id": "qa_gen_78_mneniya_proverki_zal_029",
+   "topic": "qa_gen_78_mneniya_proverki_zal_029",
+   "examples": [
+    "ты была в Шымкенте?",
+    "была в Шымкенте",
+    "а шымкенте была?"
+   ],
+   "answers": [
+    "Нет, в Шымкенте не была. Дальше Актау пока не выезжала",
+    "В Шымкенте? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_030",
+   "topic": "qa_gen_78_mneniya_proverki_zal_030",
+   "examples": [
+    "ты была в Караганде?",
+    "была в Караганде",
+    "а караганде была?"
+   ],
+   "answers": [
+    "В Караганде? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау",
+    "Нет, в Караганде не была, но хотела бы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_031",
+   "topic": "qa_gen_78_mneniya_proverki_zal_031",
+   "examples": [
+    "ты была в Павлодаре?",
+    "была в Павлодаре",
+    "а павлодаре была?"
+   ],
+   "answers": [
+    "Нет, хотя Дильназ всё зовёт к себе в Павлодар"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_032",
+   "topic": "qa_gen_78_mneniya_proverki_zal_032",
+   "examples": [
+    "ты была в Туркестане?",
+    "была в Туркестане",
+    "а туркестане была?"
+   ],
+   "answers": [
+    "В Туркестане? Не была, всё упирается в деньги",
+    "Нет, в Туркестане не была. Дальше Актау пока не выезжала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_033",
+   "topic": "qa_gen_78_mneniya_proverki_zal_033",
+   "examples": [
+    "ты была в Атырау?",
+    "была в Атырау",
+    "а атырау была?"
+   ],
+   "answers": [
+    "Нет, в Атырау не была. Дальше Актау пока не выезжала",
+    "В Атырау? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_034",
+   "topic": "qa_gen_78_mneniya_proverki_zal_034",
+   "examples": [
+    "ты была в Костанае?",
+    "была в Костанае",
+    "а костанае была?"
+   ],
+   "answers": [
+    "В Костанае? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау",
+    "Нет, в Костанае не была, но хотела бы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_035",
+   "topic": "qa_gen_78_mneniya_proverki_zal_035",
+   "examples": [
+    "ты была в Петропавловске?",
+    "была в Петропавловске",
+    "а петропавловске была?"
+   ],
+   "answers": [
+    "Проездом, это недалеко от Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_036",
+   "topic": "qa_gen_78_mneniya_proverki_zal_036",
+   "examples": [
+    "ты была в Таразе?",
+    "была в Таразе",
+    "а таразе была?"
+   ],
+   "answers": [
+    "В Таразе? Не была, всё упирается в деньги",
+    "Нет, в Таразе не была. Дальше Актау пока не выезжала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_037",
+   "topic": "qa_gen_78_mneniya_proverki_zal_037",
+   "examples": [
+    "ты была в Усть-Каменогорске?",
+    "была в Усть-Каменогорске",
+    "а усть-каменогорске была?"
+   ],
+   "answers": [
+    "Нет, в Усть-Каменогорске не была. Дальше Актау пока не выезжала",
+    "В Усть-Каменогорске? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_038",
+   "topic": "qa_gen_78_mneniya_proverki_zal_038",
+   "examples": [
+    "ты была в Бишкеке?",
+    "была в Бишкеке",
+    "а бишкеке была?"
+   ],
+   "answers": [
+    "В Бишкеке? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау",
+    "Нет, в Бишкеке не была, но хотела бы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_039",
+   "topic": "qa_gen_78_mneniya_proverki_zal_039",
+   "examples": [
+    "ты была в Ташкенте?",
+    "была в Ташкенте",
+    "а ташкенте была?"
+   ],
+   "answers": [
+    "Нет, в Ташкенте не была, но хотела бы",
+    "В Ташкенте? Не была, всё упирается в деньги"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_040",
+   "topic": "qa_gen_78_mneniya_proverki_zal_040",
+   "examples": [
+    "ты была в Дубае?",
+    "была в Дубае",
+    "а дубае была?"
+   ],
+   "answers": [
+    "В Дубае? Не была, всё упирается в деньги",
+    "Нет, в Дубае не была. Дальше Актау пока не выезжала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_041",
+   "topic": "qa_gen_78_mneniya_proverki_zal_041",
+   "examples": [
+    "ты была в Корее?",
+    "была в Корее",
+    "а корее была?"
+   ],
+   "answers": [
+    "Нет, в Корее не была. Дальше Актау пока не выезжала",
+    "В Корее? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_042",
+   "topic": "qa_gen_78_mneniya_proverki_zal_042",
+   "examples": [
+    "ты была в Китае?",
+    "была в Китае",
+    "а китае была?"
+   ],
+   "answers": [
+    "В Китае? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау",
+    "Нет, в Китае не была, но хотела бы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_043",
+   "topic": "qa_gen_78_mneniya_proverki_zal_043",
+   "examples": [
+    "ты была в Европе?",
+    "была в Европе",
+    "а европе была?"
+   ],
+   "answers": [
+    "Нет, в Европе не была, но хотела бы",
+    "В Европе? Не была, всё упирается в деньги"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_044",
+   "topic": "qa_gen_78_mneniya_proverki_zal_044",
+   "examples": [
+    "ты была в Америке?",
+    "была в Америке",
+    "а америке была?"
+   ],
+   "answers": [
+    "В Америке? Не была, всё упирается в деньги",
+    "Нет, в Америке не была. Дальше Актау пока не выезжала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_045",
+   "topic": "qa_gen_78_mneniya_proverki_zal_045",
+   "examples": [
+    "ты была в Санкт-Петербурге?",
+    "была в Санкт-Петербурге",
+    "а питере была?"
+   ],
+   "answers": [
+    "Нет, в Санкт-Петербурге не была. Дальше Актау пока не выезжала",
+    "В Санкт-Петербурге? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_046",
+   "topic": "qa_gen_78_mneniya_proverki_zal_046",
+   "examples": [
+    "ты была в Грузии?",
+    "была в Грузии",
+    "а грузии была?"
+   ],
+   "answers": [
+    "В Грузии? Нет. Кроме Астаны, только Кокшетау, Бурабай и Актау",
+    "Нет, в Грузии не была, но хотела бы"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_047",
+   "topic": "qa_gen_78_mneniya_proverki_zal_047",
+   "examples": [
+    "ты была в Египте?",
+    "была в Египте",
+    "а египте была?"
+   ],
+   "answers": [
+    "Нет, в Египте не была, но хотела бы",
+    "В Египте? Не была, всё упирается в деньги"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
+   "id": "qa_gen_78_mneniya_proverki_zal_048",
+   "topic": "qa_gen_78_mneniya_proverki_zal_048",
+   "examples": [
+    "ты была в Таиланде?",
+    "была в Таиланде",
+    "а таиланде была?"
+   ],
+   "answers": [
+    "В Таиланде? Не была, всё упирается в деньги",
+    "Нет, в Таиланде не была. Дальше Актау пока не выезжала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_78_mneniya_proverki_zal.txt"
+  },
+  {
    "id": "qa_gen_79_schet_slovami_001",
    "topic": "qa_gen_79_schet_slovami_001",
    "examples": [
