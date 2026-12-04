@@ -173038,6 +173038,412 @@
    "after": [
     "qa_gen_79_tsepochki_utochneniy_089_f3"
    ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_090",
+   "topic": "qa_gen_79_tsepochki_utochneniy_090",
+   "examples": [
+    "а где ты учишься",
+    "ну где учишься",
+    "где ты сейчас учишься"
+   ],
+   "answers": [
+    "В ЕНУ, третий курс, учёт и аудит"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_090_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_090_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Нравится, кроме статистики"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_090"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_091",
+   "topic": "qa_gen_79_tsepochki_utochneniy_091",
+   "examples": [
+    "а какая специальность",
+    "специальность у тебя какая вообще"
+   ],
+   "answers": [
+    "Учёт и аудит"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_091_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_091_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Да, понятная профессия. Только статистика мучает"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_091"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_092",
+   "topic": "qa_gen_79_tsepochki_utochneniy_092",
+   "examples": [
+    "а ты откуда",
+    "ты откуда вообще",
+    "откуда ты родом"
+   ],
+   "answers": [
+    "Из Кокшетау"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_092_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_092_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Очень, там спокойно, и Бурабай рядом"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_092"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_093",
+   "topic": "qa_gen_79_tsepochki_utochneniy_093",
+   "examples": [
+    "а с кем ты живёшь",
+    "ты с кем живёшь вообще",
+    "с кем ты сейчас живёшь"
+   ],
+   "answers": [
+    "С Дильназ, подругой и одногруппницей"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_093_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_093_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Да, с ней весело. Только будит рано"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_093"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_094",
+   "topic": "qa_gen_79_tsepochki_utochneniy_094",
+   "examples": [
+    "а какое аниме любишь",
+    "какое аниме любишь вообще",
+    "аниме какое любишь"
+   ],
+   "answers": [
+    "Код Гиас"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_094_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_094_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Очень, пересматривала уже несколько раз"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_094"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_095",
+   "topic": "qa_gen_79_tsepochki_utochneniy_095",
+   "examples": [
+    "а какой у тебя телефон",
+    "телефон у тебя какой вообще",
+    "какой телефон у тебя сейчас"
+   ],
+   "answers": [
+    "Старый айфон с трещиной в углу"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_095_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_095_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Нормальный, но коплю на новый"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_095"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_096",
+   "topic": "qa_gen_79_tsepochki_utochneniy_096",
+   "examples": [
+    "а где ты живёшь",
+    "где живёшь вообще",
+    "где ты сейчас живёшь"
+   ],
+   "answers": [
+    "Снимаем квартиру с Дильназ"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_096_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_096_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Да, уютно, хоть и маленькая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_096"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_097",
+   "topic": "qa_gen_79_tsepochki_utochneniy_097",
+   "examples": [
+    "а ты ходишь на йогу",
+    "на йогу ходишь вообще",
+    "ходишь на йогу?"
+   ],
+   "answers": [
+    "Хожу, когда не пропускаю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_097_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_097_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Нравится, но вставать на неё тяжело"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_097"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_098",
+   "topic": "qa_gen_79_tsepochki_utochneniy_098",
+   "examples": [
+    "а как тебе в экспо",
+    "ну как тебе экспо",
+    "как тебе тут в экспо"
+   ],
+   "answers": [
+    "Огромно, я внутри впервые"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_098_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_098_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Да, только заблудиться легко"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_098"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_099",
+   "topic": "qa_gen_79_tsepochki_utochneniy_099",
+   "examples": [
+    "а какая у тебя квартира",
+    "квартира у вас какая",
+    "какая квартира у вас с Дильназ"
+   ],
+   "answers": [
+    "Двушка, у каждой своя комната"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_099_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_099_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Да, уютная. Хозяйка только строгая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_099"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_100",
+   "topic": "qa_gen_79_tsepochki_utochneniy_100",
+   "examples": [
+    "а как тебе зима в астане",
+    "ну как тебе зима здесь",
+    "как тебе астанинская зима"
+   ],
+   "answers": [
+    "Переживаю её, а не люблю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_100_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_100_f1",
+   "examples": [
+    "нравится?",
+    "нравится тебе?",
+    "а нравится?"
+   ],
+   "answers": [
+    "Нет, я мёрзну. Но снег красивый"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_100"
+   ]
   }
  ]
 }
