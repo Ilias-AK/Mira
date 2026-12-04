@@ -412,8 +412,11 @@ def clock_answer(question: str, now: _dt.datetime | None = None) -> str | None:
         step = 1 if nxt.group(1) == "после" else -1
         if word[:4] in days:
             return WEEKDAYS[(days.index(word[:4]) + step) % 7].capitalize()
-        if word[:4] in months:
-            return MONTHS_NOM[(months.index(word[:4]) + step) % 12].capitalize()
+        stems = [r"январ", r"феврал", r"март", r"апрел", r"ма[йяюеё]", r"июн", r"июл", r"август", r"сентябр", r"октябр", r"ноябр", r"декабр"]
+        for i, stem in enumerate(stems):
+            if re.match(stem, word):
+                return MONTHS_NOM[(i + step) % 12].capitalize()
+        return None
     if re.search(r"\bсколько\s+(?:дней\s+)?(?:осталось\s+)?до\s+нового\s+года\b", q):
         days = (_dt.date(now.year + 1, 1, 1) - now.date()).days
         return f"{days} дней, если я правильно посчитала" if days % 10 not in (1, 2, 3, 4) or 10 < days % 100 < 15 else \

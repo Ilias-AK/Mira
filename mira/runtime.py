@@ -30,7 +30,7 @@ from mira.works import find_work, followup as work_followup
 from mira.context_followups import find_context, followup as context_followup
 from mira.sayings import complete as complete_saying, special as special_task
 from mira.word_problems import CountingState, spoken_arithmetic
-from mira.generic import Generic
+from mira.generic import Generic, neutral_reply
 from mira.frames import frame_answer, frame_key
 from mira.dialog_memory import DialogMemory
 from mira.hall import to_ty, hall_style, clock_answer, future_answer, constraint, apply_constraint, plain_chat, PLAIN_OK
@@ -83,7 +83,10 @@ PROPER = {"мира", "гульмира", "гульмайра", "ену", "ко�
           "лелуш", "купер", "фиби", "булгаков", "нолан", "мастер", "интерстеллар", "камила", "ерлан", "токаев", "педри", "барса",
           "lenovo", "экспо", "ирина", "димаш", "скриптонит", "гумилёв", "лев", "николай", "касымбек", "сыдыков", "мбаппе", "месси",
           "пушкин", "канберра", "честер", "реал", "аль", "интер", "хан", "стамбул", "бурабай", "алматы", "шымкент", "казахстан",
-          "рэйчел", "моника", "росс", "чендлер", "лелуш", "мёрф", "камилу", "камила", "ирину", "кокшетаудан"}
+          "рэйчел", "моника", "росс", "чендлер", "лелуш", "мёрф", "камилу", "камила", "ирину", "кокшетаудан",
+          "трамп", "путин", "москва", "париж", "лондон", "берлин", "токио", "пекин", "рим", "мадрид", "анкара", "вашингтон",
+          "ташкент", "бишкек", "оттава", "каир", "сеул", "минск", "киев", "тбилиси", "душанбе", "ашхабад", "баку", "ереван",
+          "лиссабон", "варшава", "ауэзов", "мухтар", "унесенные", "унесённые", "король", "актау"}
 LAST_Q = re.compile(r"\bкакой\s+(?:был\s+)?(?:мой\s+|прошлый\s+|предыдущий\s+|последний\s+){1,2}вопрос\b|\bчто\s+(?:я|тебя)\s+(?:только\s+что|сейчас|до\s+этого|в\s+прошлый\s+раз)\s+спрашивал?\w*|\bповтори\s+(?:мой\s+)?(?:последний\s+|прошлый\s+|предыдущий\s+)?вопрос\b|\bо\s+ч[её]м\s+я\s+(?:только\s+что\s+)?спрашивал\w*"
                     r"|\bповтори\w*\s+(?:то\s*,?\s+)?что\s+я\s+(?:только\s+что\s+)?(?:сказал|спросил|написал)\w*|^\W*что\s+я\s+(?:только\s+что\s+)?(?:сказал|написал)\w*\W*$")
 BEFORE_Q = re.compile(r"^\W*(?:а\s+)?(?:до\s+(?:него|этого)|перед\s+(?:ним|этим)|а\s+ещ[её]\s+раньше|ещ[её]\s+раньше)\W*$")
@@ -354,6 +357,8 @@ REPLY_LIKE = re.compile(r"(?i)^\W*(?:сказала|ответила|напис�
 ADVICE_LIKE = re.compile(r"(?i)^\W*(?:я\s+бы|посоветовала|совет|лучше|стоит|надо|нужно|главное|сначала|обязательно|не\s+бой|не\s+спеш|"
                          r"не\s+стесня|попроб|[а-яё]+(?:ться|ть|ти|йте|ите)\b|(?!(?:они|мои|твои|свои|такси|ничего)\b)[а-яё]{4,}(?:и|й|ь)\b)"
                          r"|\bпосоветовала\s+бы\b|\bя\s+бы\b")
+OPINIONATED = re.compile(r"(?i)\b(?:важнее|лучше|хуже|положительно|отрицательно|поддерживаю|правильно\s+делает|за\s+него|за\s+нее|"
+                         r"нормально\s+отношусь|хорошо\s+отношусь|плохо\s+отношусь|уважаю|не\s+уважаю|молодец|виноват\w*)\b")
 WHY_ITEM = re.compile(r"почему|зачем|отчего|объясн|как\s+работ|устро|что\s+такое|из-за")
 
 
@@ -740,8 +745,17 @@ class MiraRuntime:
                 and item.get("priority", 0) < 0 and "?" not in question
                 and re.search(r"\b(?:я|мне|меня|мой|моя|мое|мои|у\s+меня)\b", question)):
             return None, None, None    # the asker's own story: acknowledge, don't lecture on the topic
+        if not candidate:
+            neutral = neutral_reply(question, self.seed)
+            if neutral:
+                # спорная тема: только точные данные команды или нейтральный ответ, без модели, «или» и «мнений»
+                near = self._example_reply(original)
+                if near and not OPINIONATED.search(near[0]):
+                    return near
+                return neutral, "neutral", "neutral"
         regex_item = item if candidate else None
-        model = None if regex_item else self._model_reply(original, None, need=0.85, min_margin=0.3)  # very sure
+        # точный пример команды важнее уверенной модели: «я врач» → реплика из данных, а не «Нет, учительница»
+        model = None if regex_item or self._exact_example(original) else self._model_reply(original, None, need=0.85, min_margin=0.3)
         if model:
             return model
         if not candidate:
@@ -984,6 +998,22 @@ class MiraRuntime:
             return None
         self._pending_pin = self._key_for(best, text)
         return choice, f"examples:{best['id']}", best.get("topic")
+
+    @staticmethod
+    def _example_key(text):
+        return " ".join(re.sub(r"[^а-яa-z0-9]+", " ", norm(text)).split())
+
+    def _exact_example(self, text):
+        """True, если вопрос дословно (без знаков) совпадает с примером из данных команды."""
+        if getattr(self, "_example_exact", None) is None:
+            self._example_exact = set()
+            for item in self.bank.intents:
+                if item.get("mode") and item["mode"] != self.mode:
+                    continue
+                for example in item.get("examples", []) or []:
+                    self._example_exact.add(self._example_key(example))
+        key = self._example_key(text)
+        return bool(key) and key in self._example_exact
 
     def _example_reply(self, text):
         """Team Q&A topics: the question is close to one of the team's example questions.

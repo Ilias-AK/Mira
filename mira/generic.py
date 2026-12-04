@@ -60,6 +60,42 @@ SENSITIVE_OPINION = re.compile(r"войн|теракт|террор|убийст
                                r"лгбт|гей|аборт|смертн\w+\s+казн")
 
 
+# Спорные темы, где мнение Миры выдаёт либо бота, либо позицию: политика, языки, религия, нации, острые
+# общественные вопросы. Срабатывает только на вопросы-мнения и выборы («как относишься», «что важнее», «или»).
+OPINION_ASK = re.compile(r"\bили\b|\bважнее\b|\bлучше\b|\bхуже\b|\bотносишься\b|\bотноситесь\b|\bдумаешь\b|\bдумаете\b|\bсчитаешь\b|"
+                         r"\bмнение\b|\bза\s+кого\b|\bподдерживаешь\b|\bнравится\b|\bправ\w*\b|\bсогласна\b|\bнужн\w*\s+ли\b|\bнадо\s+ли\b|"
+                         r"\bхорош\w*\s+или\b|\bплох\w*\b|\bкто\s+виноват\b|\bза\s+или\s+против\b")
+NEUTRAL_TOPICS = [
+    ("latin", re.compile(r"латиниц"), ["мне без разницы, и так и так прочитаю", "привыкнем, наверное"]),
+    ("lang", re.compile(r"\b(?:казахск|русск|английск|кириллиц|латиниц)\w*\b.{0,30}\b(?:казахск|русск|английск|язык|кириллиц|латиниц)\w*|"
+                        r"\bгосударственн\w+\s+язык|\bязык\w*\s+(?:важнее|лучше)|\bпереход\w*\s+на\s+латиниц"),
+     ["оба нужны, я на обоих говорю", "оба важны, дома на казахском, с друзьями по разному", "я на обоих говорю, не выбираю"]),
+    ("religion", re.compile(r"религи|ислам|мусульман|христиан|православ|атеист|хиджаб|никаб|намаз|мечет|церк|\bбог\w*\b|\bвер[уаы]\w*\s+в\s+бога"),
+     ["это личное, не хочу тут об этом", "это у каждого свое", "это личное, давайте другое"]),
+    ("politics", re.compile(r"токаев|назарбаев|путин|зеленск|трамп|байден|си\s+цзиньпин|президент|правительств|парти[ияюей]|\bвыбор(?:ы|ах|ов)\b|депутат|"
+                            r"парламент|мажилис|курултай|курылтай|акимат|аким\b|митинг|оппозиц|санкци|\bвойн|нато\b|израил|палестин|"
+                            r"росси\w*\s+или\s+украин|украин\w*\s+или\s+росси|\bвласт\w*|политик|референдум|коммунизм|капитализм|ссср"),
+     ["я в политику не лезу", "не моя тема, честно", "я в политике не разбираюсь"]),
+    ("nations", re.compile(r"\b(?:казах|русск|узбек|кыргыз|киргиз|китай|американ|татар|уйгур)\w*\s+или\s+(?:казах|русск|узбек|кыргыз|киргиз|китай|американ|татар|уйгур)|"
+                           r"\bкака\w+\s+наци\w*\s+лучше|\bнациональност\w*\s+лучше"),
+     ["все нормальные, от человека зависит", "от человека зависит, не от нации"]),
+    ("social", re.compile(r"лгбт|\bгеи\b|\bгей\w*|аборт|смертн\w+\s+казн|феминизм|феминист|мигрант|эмигрант|оружи\w+\s+(?:разреш|легал)|"
+                          r"легализ|многоженств|токал"),
+     ["это сложная тема, не хочу тут спорить", "это у каждого свое, не хочу спорить"]),
+]
+
+
+def neutral_reply(question: str, salt=0) -> str | None:
+    """Нейтральный ответ на мнение о политике, языках, религии и спорных темах; None — тема не спорная."""
+    q = norm(question)
+    if not OPINION_ASK.search(q):
+        return None
+    for name, rx, options in NEUTRAL_TOPICS:
+        if rx.search(q):
+            return options[_hash(q, salt) % len(options)]
+    return None
+
+
 class Generic:
     def __init__(self, profile: dict):
         self.profile = profile
@@ -163,9 +199,9 @@ class Generic:
             fits = [k for k in table if not k.startswith("_") and all(any(w.startswith(x[:5]) for w in words) for x in k.split())]
             fits.sort(key=len, reverse=True)
             known = table[fits[0]] if fits else next((v for k, v in table.items() if thing.startswith(k) or k.startswith(thing.split()[0][:5])), None)
-            positive = known if known is not None else _hash(thing, "has") % 100 < 50
+            positive = bool(known)   # чего нет в профиле, того у Миры нет: не выдумываем «Да, есть»
             return (["Есть) ", "Да, есть) "][_hash(q, salt) % 2] + (table.get("_detail_" + thing.split()[0], "") or "")).strip() if positive \
-                else ["Нет, пока нет)", "Нет(", "Не-а)"][_hash(q, salt) % 3]
+                else ["Нет, пока нет", "Нет", "Не-а"][_hash(q, salt) % 3]
         conditional = bool(re.search(r"\bбы\b", q))
         m = YESNO.match(q) or YESNO_NO_TY.match(q) or YESNO_PAST.match(q)
         if not m:
@@ -190,12 +226,13 @@ class Generic:
         key = phrase[:40]
         if key in self.said_polarity:
             positive = self.said_polarity[key]
-        elif any(phrase.startswith(x) or x.startswith(phrase) for x in self.known_true if x.split()[0] == mine):
-            positive = True
-        elif any(phrase.startswith(x) or x.startswith(phrase) for x in self.known_false if x.split()[0] == mine):
-            positive = False
+        elif self._known_len(self.known_true, mine, phrase) >= 0 or self._known_len(self.known_false, mine, phrase) >= 0:
+            # самое длинное совпадение решает: «играю на гитаре» (нет) точнее, чем «играю» (да)
+            positive = self._known_len(self.known_true, mine, phrase) > self._known_len(self.known_false, mine, phrase)
+        elif PAST_FEM.match(mine) or mine in {"умею", "пою", "танцую", "играю", "плаваю", "катаюсь", "вожу", "шью", "вяжу"}:
+            positive = False   # навыки и опыт, которого нет в легенде, не придумываем: «была, один раз» → «нет, ни разу»
         else:
-            positive = _hash(phrase, "polarity") % 100 < 65
+            positive = _hash(phrase, "polarity") % 100 < 30
         self.said_polarity[key] = positive
         cap = mine[0].upper() + mine[1:]
         skill = mine in {"умею", "пою", "танцую", "рисую", "готовлю", "играю", "плаваю", "говорю", "катаюсь", "вожу", "шью", "вяжу"}
@@ -205,9 +242,15 @@ class Generic:
                 options = [f"Да, {mine}", "Было дело", f"{cap} конечно"]
         else:
             options = ["Нет", "Не особо", "Неа", f"Не {mine}"]
+            if mine in {"умею", "пою", "танцую", "играю", "плаваю", "катаюсь", "вожу", "шью", "вяжу"}:
+                options = [f"Не {mine}", "Нет, не умею", "Неа", "Не особо"]
             if PAST_FEM.match(mine):
-                options = [f"Не {mine}", "Нет, ни разу", "Неа"]
+                options = [f"Не {mine}", "Нет, ни разу", "Неа", "Нет, не доводилось"]
         return options[_hash(q, salt) % len(options)]
+
+    @staticmethod
+    def _known_len(known, mine, phrase):
+        return max((len(x) for x in known if x.split()[0] == mine and (phrase.startswith(x) or x.startswith(phrase))), default=-1)
 
     # ----------------------------------------------------------------- opinion
     def opinion(self, question: str, salt=0) -> str | None:
@@ -253,7 +296,15 @@ class Generic:
             kind, name = next(iter(pets.items()))
             parts.append(["{} — классное имя)".format(name), "{}, ахах, мило)".format(name)][_hash(name) % 2])
         if "origin" in new and "name" not in new:
-            parts.append(["О, а я из Кокшетау)", "Ого, ни разу там не была)"][_hash(question, salt) % 2])
+            place = norm(str(new["origin"]))
+            if re.search(r"кокше|кокчетав", place):
+                parts.append(["Да ладно, земляки!", "Да ладно, земляки, я тоже оттуда"][_hash(question, salt) % 2])
+            elif re.search(r"астан|нур-?султан|целиноград|акмол", place):
+                parts.append("О, а я из Кокшетау, но живу тут уже третий год")
+            elif re.search(r"бурабай|боровое|щучинск|актау", place):
+                parts.append("О, я там была один раз)")
+            else:
+                parts.append(["О, а я из Кокшетау)", "Ого, ни разу там не была)"][_hash(question, salt) % 2])
         if "studies" in new:
             value = new["studies"]
             if norm(value).startswith("на "):
