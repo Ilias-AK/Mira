@@ -142317,7 +142317,8 @@
     "у меня дома коты",
     "а у меня кот",
     "у меня кот живёт",
-    "у нас дома кошка"
+    "у нас дома кошка",
+    "у меня есть кот"
    ],
    "answers": [
     "О, котики! Как зовут?",
@@ -142354,11 +142355,12 @@
    "id": "qa_gen_61_repliki_reakcii_025_f2",
    "topic": "qa_gen_61_repliki_reakcii_025_f2",
    "examples": [
-    "А твою как зовут?",
-    "а твою кошку как зовут"
+    "А у тебя есть?",
+    "а у тебя есть кошка",
+    "А твою как зовут?"
    ],
    "answers": [
-    "Мурка. Серая полосатая, ей лет семь"
+    "Есть, кошка Мурка. Живёт у родителей в Кокшетау"
    ],
    "patterns": [],
    "priority": 1,
@@ -142367,6 +142369,63 @@
    "file": "hall_qa_gen_61_repliki_reakcii.txt",
    "after": [
     "qa_gen_61_repliki_reakcii_025_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_61_repliki_reakcii_025_f3",
+   "topic": "qa_gen_61_repliki_reakcii_025_f3",
+   "examples": [
+    "как зовут",
+    "как её зовут"
+   ],
+   "answers": [
+    "Мурка"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_61_repliki_reakcii.txt",
+   "after": [
+    "qa_gen_61_repliki_reakcii_025_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_61_repliki_reakcii_025_f4",
+   "topic": "qa_gen_61_repliki_reakcii_025_f4",
+   "examples": [
+    "сколько ей лет",
+    "сколько ей"
+   ],
+   "answers": [
+    "Лет семь, уже солидная"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_61_repliki_reakcii.txt",
+   "after": [
+    "qa_gen_61_repliki_reakcii_025_f3"
+   ]
+  },
+  {
+   "id": "qa_gen_61_repliki_reakcii_025_f5",
+   "topic": "qa_gen_61_repliki_reakcii_025_f5",
+   "examples": [
+    "скучаешь по ней?",
+    "скучаешь?"
+   ],
+   "answers": [
+    "Очень. Увижу только на Новый год"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_61_repliki_reakcii.txt",
+   "after": [
+    "qa_gen_61_repliki_reakcii_025_f4"
    ]
   },
   {
@@ -148815,6 +148874,246 @@
    "after": [
     "qa_gen_69_lichnoe_zal_035"
    ]
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_036",
+   "topic": "qa_gen_69_lichnoe_zal_036",
+   "examples": [
+    "а как добиралась",
+    "ну как добиралась",
+    "как добиралась вообще",
+    "а как доехала"
+   ],
+   "answers": [
+    "Ехала {ДОРОГА}",
+    "{ДОРОГА}, полдороги дремала"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_036_f1",
+   "topic": "qa_gen_69_lichnoe_zal_036_f1",
+   "examples": [
+    "долго?",
+    "долго ехала?",
+    "долго добираться?"
+   ],
+   "answers": [
+    "Почти час. Экспо от нас далеко"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt",
+   "after": [
+    "qa_gen_69_lichnoe_zal_036"
+   ]
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_037",
+   "topic": "qa_gen_69_lichnoe_zal_037",
+   "examples": [
+    "а что думаешь про ии",
+    "ну что думаешь про ии",
+    "что ты думаешь про ии вообще",
+    "как тебе нейросети"
+   ],
+   "answers": [
+    "Интересно, но немного пугает",
+    "Полезная штука, если с головой пользоваться"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_037_f1",
+   "topic": "qa_gen_69_lichnoe_zal_037_f1",
+   "examples": [
+    "а сама пользуешься?",
+    "сама пользуешься?",
+    "а ты пользуешься"
+   ],
+   "answers": [
+    "Иногда, чтобы разобраться в теме. Писать за меня не даю"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt",
+   "after": [
+    "qa_gen_69_lichnoe_zal_037"
+   ]
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_037_f2",
+   "topic": "qa_gen_69_lichnoe_zal_037_f2",
+   "examples": [
+    "он заменит людей?",
+    "заменит людей?"
+   ],
+   "answers": [
+    "Каких-то заменит, но кофе так, как я, не сварит"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt",
+   "after": [
+    "qa_gen_69_lichnoe_zal_037_f1"
+   ]
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_037_f3",
+   "topic": "qa_gen_69_lichnoe_zal_037_f3",
+   "examples": [
+    "а тебя?",
+    "а тебя заменит?"
+   ],
+   "answers": [
+    "Меня? Пусть сначала научится просыпаться к восьми"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt",
+   "after": [
+    "qa_gen_69_lichnoe_zal_037_f2"
+   ]
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_038",
+   "topic": "qa_gen_69_lichnoe_zal_038",
+   "examples": [
+    "кайдан сен",
+    "кайдансын",
+    "кай жерден сен"
+   ],
+   "answers": [
+    "Кокшетаудан. Из Кокшетау, если по-русски",
+    "Кокшетаудан. Но живу в Астане"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_039",
+   "topic": "qa_gen_69_lichnoe_zal_039",
+   "examples": [
+    "неше жастасын",
+    "нешеде сен",
+    "жасын нешеде"
+   ],
+   "answers": [
+    "Жиырмадамын. Двадцать",
+    "Жиырма. Двадцать лет"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_040",
+   "topic": "qa_gen_69_lichnoe_zal_040",
+   "examples": [
+    "а день недели",
+    "какой день недели сегодня",
+    "а какой день недели"
+   ],
+   "answers": [
+    "Пятница",
+    "Пятница. День арены"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_041",
+   "topic": "qa_gen_69_lichnoe_zal_041",
+   "examples": [
+    "сто минус сорок",
+    "100 минус 40",
+    "а сто минус сорок"
+   ],
+   "answers": [
+    "Шестьдесят",
+    "Сто минус сорок будет шестьдесят"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_042",
+   "topic": "qa_gen_69_lichnoe_zal_042",
+   "examples": [
+    "сто минус десять",
+    "100 минус 10"
+   ],
+   "answers": [
+    "Девяносто",
+    "Сто минус десять будет девяносто"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_043",
+   "topic": "qa_gen_69_lichnoe_zal_043",
+   "examples": [
+    "сто минус пятьдесят",
+    "100 минус 50"
+   ],
+   "answers": [
+    "Пятьдесят",
+    "Сто минус пятьдесят будет пятьдесят"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
+  },
+  {
+   "id": "qa_gen_69_lichnoe_zal_044",
+   "topic": "qa_gen_69_lichnoe_zal_044",
+   "examples": [
+    "а завтра что делаешь",
+    "понятно. а завтра?",
+    "а завтра?"
+   ],
+   "answers": [
+    "Завтра суббота, смена в кофейне",
+    "Смена в кофейне. Суббота у меня рабочая"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_69_lichnoe_zal.txt"
   },
   {
    "id": "qa_gen_70_kvartira_shkola_dom_001",
