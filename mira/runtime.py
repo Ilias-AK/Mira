@@ -844,11 +844,15 @@ class MiraRuntime:
             first = parts[0].strip() if parts else ""
             interjection = re.fullmatch(r"(?i)\W*(?:привет|здравствуйте|хм+|ой|ну|так|ладно|блин|слушайте|кстати|честно|да|нет|ага|угу)\W*", first)
             wants_more = re.search(r"(?i)\b(?:расскажи\w*|опиши\w*|подробн\w*|объясни\w*|почему|зачем|как\s+(?:сделать|приготовить|готовить|пожарить|сварить)|что\s+такое|о\s+себе)\b", question)
+            if wants_more and len(text) > 90 and len(first.split()) >= 6 and not re.search(
+                    r"(?i)\b(?:расскажи\w*|опиши\w*|подробн\w*|объясни\w*|как\s+(?:сделать|приготовить|готовить|пожарить|сварить)|о\s+себе)\b", question):
+                wants_more = None   # «почему небо голубое?»: первой фразы хватает, «это из школьной физики…» уже лишнее
             stems = lambda t: {w[:5] for w in re.findall(r"[а-яё]{4,}", t.lower())}
             asked = stems(question) - {"какой", "какая", "какое", "сколь", "когда", "почем", "зачем", "котор", "тебя", "тебе"}
             tail_answers = bool(asked & (stems(text[len(first):]) - stems(first)))   # ответ на вопрос — во второй фразе
             if (len(parts) >= 2 and len(text) > 45 and len(first.split()) >= 2 and not interjection and not wants_more
-                    and not tail_answers and not first.endswith("?") and coin("short", 2)):
+                    and not tail_answers and not first.endswith("?") and (len(text) > 60 or coin("short", 2))):
+                # длинный ответ с лишними подробностями выдаёт ИИ: люди за соседними ширмами пишут коротко
                 text = first.rstrip(".")
         if coin("comma", 4):
             lead = re.match(r"(?i)^\W*(?:да|нет|не|ну|ой|хм|ладно|блин|конечно|неа|ага),\s*", text)   # «Нет, прав нет» — эту запятую оставляем
