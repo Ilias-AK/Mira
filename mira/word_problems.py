@@ -5,6 +5,7 @@ Rules only, no model. Keeps the last result so a follow-up ("а если вер�
 """
 from __future__ import annotations
 
+import random
 import re
 from fractions import Fraction
 
@@ -117,8 +118,48 @@ def _eval_expr(expr):
     return total
 
 
+BARE_LEAD = re.compile(r"^(?:(?:а|ну|так|ок|окей|быстро|давай|ладно|тогда|еще|ещё)\s*,?\s+|если\s+(?:ты|вы)\s+(?:человек|не\s+бот)\s*,?\s*|"
+                       r"(?:скажи|скажите|посчитай|посчитайте|сосчитай)\s*,?\s*|сколько\s+(?:будет\s+)?|будет\s+)+")
+
+
+def _bare_expr(q):
+    """Голые выражения без «сколько»: «а 13 умножить на 3», «тринадцать плюс семь», «12 на 12», «15% от 200»."""
+    q = re.sub(r"[?!.…]+$", "", q.strip()).strip()
+    q = re.sub(r"\bста\b", "сто", q)
+    q = BARE_LEAD.sub("", q).strip(" ,")
+    q = re.sub(r"\s+(?:будет|равно|получится)$", "", q)
+    m = re.fullmatch(NUMBER + r"\s*(?:%|процент\w*)\s+от\s+" + NUMBER, q)
+    if m:
+        value = Fraction(to_number(m.group(1)) * to_number(m.group(2)), 100)
+        return str(int(value)) if value.denominator == 1 else _fmt(float(value))
+    ops = "|".join(sorted(list(OPS) + ["на", "x", "х", "\\*", "\\+", "-", "/"], key=len, reverse=True))
+    m = re.fullmatch(NUMBER + r"\s*(" + ops + r")\s*" + NUMBER, q)
+    if not m:
+        return None
+    sym = {"на": "*", "x": "*", "х": "*", "*": "*", "+": "+", "-": "-", "/": "/"}
+    a, op, b = to_number(m.group(1)), OPS.get(m.group(2), sym.get(m.group(2))), to_number(m.group(3))
+    if op is None:
+        return None
+    if op == "/":
+        if b == 0:
+            return "На ноль же делить нельзя)"
+        value = Fraction(a, b)
+        return str(int(value)) if value.denominator == 1 else _fmt(float(value))
+    return str({"+": a + b, "-": a - b, "*": a * b}[op])
+
+
 def spoken_arithmetic(question: str) -> str | None:
     q = question.lower().replace("ё", "е")
+    bare = _bare_expr(q)
+    if bare is not None:
+        return bare
+    pick = re.search(r"\b(?:назови|скажи|напиши|придумай)\s+(?:мне\s+)?(?:любое|какое[\s-]?нибудь|случайное|рандомное|одно)\s+число"
+                     r"(?:\s+от\s+" + NUMBER + r"\s+до\s+" + NUMBER + r")?", re.sub(r"\bста\b", "сто", q))
+    if pick:
+        if pick.group(1) and pick.group(2):
+            lo, hi = sorted((to_number(pick.group(1)), to_number(pick.group(2))))
+            return str(random.randint(lo, hi)) if hi - lo < 10000 else None
+        return random.choice(["7", "семь", "13", "23", "42", "восемь", "17"])
     if re.search(r"\bсколько\s+слов\s+в\s+(?:этом|моем|моём|данном)\s+(?:предложении|вопросе|сообщении)", q):
         return str(len(re.findall(r"[а-яa-z0-9-]+", q)))
     rev = re.search(r"(?:наоборот|задом\s+наперед|в\s+обратном\s+порядке)\s*[:,—-]?\s*(?:слово\s+)?[«\"']?([а-яa-z-]{2,})[»\"']?\W*$", q)
@@ -216,7 +257,7 @@ def _fmt(x):
 
 CASE_FORMS = {"одного": "один", "одно": "один", "двух": "два", "трех": "три", "четырех": "четыре", "пяти": "пять", "шести": "шесть",
               "семи": "семь", "восьми": "восемь", "девяти": "девять", "десяти": "десять", "шестью": "шесть", "семью": "семь",
-              "восемью": "восемь", "восьмью": "восемь", "пятью": "пять", "девятью": "девять", "десятью": "десять", "двадцати": "двадцать"}
+              "восемью": "восемь", "восьмью": "восемь", "пятью": "пять", "девятью": "девять", "десятью": "десять", "двадцати": "двадцать", "двадцатью": "двадцать", "тридцати": "тридцать", "ста": "сто"}
 
 
 def _bot_checks(q):
@@ -281,6 +322,15 @@ def _bot_checks_inner(q):
             if len(r) == 1:
                 return str(xs[-1] * r.pop())
         return None
+    m = re.search(r"\bкакое\s+число\s+(?:идет|следует|будет|стоит)?\s*(после|перед|до)\s+" + NUMBER + r"\b", q)
+    if m:
+        n = to_number(m.group(2))
+        return str(n + 1 if m.group(1) == "после" else n - 1)
+    m = re.search(r"\b(?:что|какое\s+(?:число\s+)?|какое\s+из\s+них\s+)\s*(больше|меньше)\W+" + NUMBER + r"\s+или\s+" + NUMBER + r"\b", q)
+    if m and not re.search(r"[.,]\d", q):
+        a, b = to_number(m.group(2)), to_number(m.group(3))
+        if a != b:
+            return str(max(a, b) if m.group(1) == "больше" else min(a, b))
     m = re.search(r"\bчто\s+больше\W+(-?\d+(?:[.,]\d+)?)\s+или\s+(-?\d+(?:[.,]\d+)?)", q)
     if m:
         a, b = _num(m.group(1)), _num(m.group(2))
