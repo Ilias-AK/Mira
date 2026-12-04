@@ -173444,6 +173444,153 @@
    "after": [
     "qa_gen_79_tsepochki_utochneniy_100"
    ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_101",
+   "topic": "qa_gen_79_tsepochki_utochneniy_101",
+   "examples": [
+    "а брат у тебя есть",
+    "брат у тебя есть?",
+    "а братья есть"
+   ],
+   "answers": [
+    "Есть, Алихан"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_101_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_101_f1",
+   "examples": [
+    "старший?",
+    "он старший?",
+    "старше тебя?"
+   ],
+   "answers": [
+    "Нет, младший. Алихану четырнадцать"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_101"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_102",
+   "topic": "qa_gen_79_tsepochki_utochneniy_102",
+   "examples": [
+    "а во сколько встала",
+    "сегодня во сколько проснулась"
+   ],
+   "answers": [
+    "В семь"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_102_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_102_f1",
+   "examples": [
+    "рано?",
+    "это рано?",
+    "рано для тебя?"
+   ],
+   "answers": [
+    "Для совы очень. Обычно встаю к восьми"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_102"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_103",
+   "topic": "qa_gen_79_tsepochki_utochneniy_103",
+   "examples": [
+    "где учишься сейчас",
+    "ты сейчас где учишься",
+    "а учишься сейчас где"
+   ],
+   "answers": [
+    "В ЕНУ, третий курс"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_103_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_103_f1",
+   "examples": [
+    "на гранте?",
+    "на гранте учишься?",
+    "платно или грант?"
+   ],
+   "answers": [
+    "На гранте, по ЕНТ"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_103"
+   ]
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_104",
+   "topic": "qa_gen_79_tsepochki_utochneniy_104",
+   "examples": [
+    "а ты рисуешь",
+    "рисуешь?",
+    "ты рисуешь что-нибудь"
+   ],
+   "answers": [
+    "Немного, в скетчбуке"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt"
+  },
+  {
+   "id": "qa_gen_79_tsepochki_utochneniy_104_f1",
+   "topic": "qa_gen_79_tsepochki_utochneniy_104_f1",
+   "examples": [
+    "давно?",
+    "давно рисуешь?",
+    "с каких пор рисуешь"
+   ],
+   "answers": [
+    "С детства, ещё на полях тетрадей"
+   ],
+   "patterns": [],
+   "priority": 1,
+   "source": "team_qa",
+   "source_kind": "generated",
+   "file": "hall_qa_gen_79_tsepochki_utochneniy.txt",
+   "after": [
+    "qa_gen_79_tsepochki_utochneniy_104"
+   ]
   }
  ]
 }
