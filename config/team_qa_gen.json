@@ -144341,63 +144341,6 @@
    "id": "qa_gen_64_raznoe_dyry_016",
    "topic": "qa_gen_64_raznoe_dyry_016",
    "examples": [
-    "Сколько планет в Солнечной системе, знаешь?",
-    "сколько всего планет",
-    "планет сколько в солнечной системе"
-   ],
-   "answers": [
-    "Восемь, Плутон выгнали",
-    "Восемь. Плутон теперь карликовая"
-   ],
-   "patterns": [],
-   "priority": 1,
-   "source": "team_qa",
-   "source_kind": "generated",
-   "file": "hall_qa_gen_64_raznoe_dyry.txt"
-  },
-  {
-   "id": "qa_gen_64_raznoe_dyry_016_f1",
-   "topic": "qa_gen_64_raznoe_dyry_016_f1",
-   "examples": [
-    "а какая самая большая",
-    "самая большая планета какая",
-    "а самая большая?"
-   ],
-   "answers": [
-    "Юпитер"
-   ],
-   "patterns": [],
-   "priority": 1,
-   "source": "team_qa",
-   "source_kind": "generated",
-   "file": "hall_qa_gen_64_raznoe_dyry.txt",
-   "after": [
-    "qa_gen_64_raznoe_dyry_016"
-   ]
-  },
-  {
-   "id": "qa_gen_64_raznoe_dyry_016_f2",
-   "topic": "qa_gen_64_raznoe_dyry_016_f2",
-   "examples": [
-    "а самая маленькая",
-    "самая маленькая?"
-   ],
-   "answers": [
-    "Меркурий"
-   ],
-   "patterns": [],
-   "priority": 1,
-   "source": "team_qa",
-   "source_kind": "generated",
-   "file": "hall_qa_gen_64_raznoe_dyry.txt",
-   "after": [
-    "qa_gen_64_raznoe_dyry_016_f1"
-   ]
-  },
-  {
-   "id": "qa_gen_64_raznoe_dyry_017",
-   "topic": "qa_gen_64_raznoe_dyry_017",
-   "examples": [
     "Какая самая большая планета?",
     "самая большая планета"
    ],
@@ -144412,8 +144355,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_018",
-   "topic": "qa_gen_64_raznoe_dyry_018",
+   "id": "qa_gen_64_raznoe_dyry_017",
+   "topic": "qa_gen_64_raznoe_dyry_017",
    "examples": [
     "какой самый длинный реки в мире",
     "самая длинная река"
@@ -144429,8 +144372,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_018_f1",
-   "topic": "qa_gen_64_raznoe_dyry_018_f1",
+   "id": "qa_gen_64_raznoe_dyry_017_f1",
+   "topic": "qa_gen_64_raznoe_dyry_017_f1",
    "examples": [
     "а в казахстане",
     "а в Казахстане какая",
@@ -144445,12 +144388,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_018"
+    "qa_gen_64_raznoe_dyry_017"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_018_f2",
-   "topic": "qa_gen_64_raznoe_dyry_018_f2",
+   "id": "qa_gen_64_raznoe_dyry_017_f2",
+   "topic": "qa_gen_64_raznoe_dyry_017_f2",
    "examples": [
     "а в астане какая река",
     "в Астане какая река"
@@ -144464,12 +144407,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_018_f1"
+    "qa_gen_64_raznoe_dyry_017_f1"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_019",
-   "topic": "qa_gen_64_raznoe_dyry_019",
+   "id": "qa_gen_64_raznoe_dyry_018",
+   "topic": "qa_gen_64_raznoe_dyry_018",
    "examples": [
     "формула воды"
    ],
@@ -144484,8 +144427,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_019_f1",
-   "topic": "qa_gen_64_raznoe_dyry_019_f1",
+   "id": "qa_gen_64_raznoe_dyry_018_f1",
+   "topic": "qa_gen_64_raznoe_dyry_018_f1",
    "examples": [
     "а соли",
     "а у соли",
@@ -144500,12 +144443,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_019"
+    "qa_gen_64_raznoe_dyry_018"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_019_f2",
-   "topic": "qa_gen_64_raznoe_dyry_019_f2",
+   "id": "qa_gen_64_raznoe_dyry_018_f2",
+   "topic": "qa_gen_64_raznoe_dyry_018_f2",
    "examples": [
     "а углекислого газа",
     "а углекислый газ"
@@ -144519,12 +144462,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_019_f1"
+    "qa_gen_64_raznoe_dyry_018_f1"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_020",
-   "topic": "qa_gen_64_raznoe_dyry_020",
+   "id": "qa_gen_64_raznoe_dyry_019",
+   "topic": "qa_gen_64_raznoe_dyry_019",
    "examples": [
     "кто первый в космосе был",
     "первый космонавт кто"
@@ -144540,8 +144483,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_020_f1",
-   "topic": "qa_gen_64_raznoe_dyry_020_f1",
+   "id": "qa_gen_64_raznoe_dyry_019_f1",
+   "topic": "qa_gen_64_raznoe_dyry_019_f1",
    "examples": [
     "откуда он стартовал",
     "откуда он полетел",
@@ -144556,12 +144499,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_020"
+    "qa_gen_64_raznoe_dyry_019"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_020_f2",
-   "topic": "qa_gen_64_raznoe_dyry_020_f2",
+   "id": "qa_gen_64_raznoe_dyry_019_f2",
+   "topic": "qa_gen_64_raznoe_dyry_019_f2",
    "examples": [
     "а первый казах в космосе",
     "а первый казахстанский космонавт"
@@ -144575,12 +144518,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_020_f1"
+    "qa_gen_64_raznoe_dyry_019_f1"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_021",
-   "topic": "qa_gen_64_raznoe_dyry_021",
+   "id": "qa_gen_64_raznoe_dyry_020",
+   "topic": "qa_gen_64_raznoe_dyry_020",
    "examples": [
     "Сколько континентов?",
     "сколько материков",
@@ -144597,8 +144540,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_021_f1",
-   "topic": "qa_gen_64_raznoe_dyry_021_f1",
+   "id": "qa_gen_64_raznoe_dyry_020_f1",
+   "topic": "qa_gen_64_raznoe_dyry_020_f1",
    "examples": [
     "на каком мы",
     "а мы на каком",
@@ -144613,12 +144556,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_021"
+    "qa_gen_64_raznoe_dyry_020"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_021_f2",
-   "topic": "qa_gen_64_raznoe_dyry_021_f2",
+   "id": "qa_gen_64_raznoe_dyry_020_f2",
+   "topic": "qa_gen_64_raznoe_dyry_020_f2",
    "examples": [
     "а самый маленький",
     "самый маленький какой"
@@ -144632,12 +144575,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_021_f1"
+    "qa_gen_64_raznoe_dyry_020_f1"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_022",
-   "topic": "qa_gen_64_raznoe_dyry_022",
+   "id": "qa_gen_64_raznoe_dyry_021",
+   "topic": "qa_gen_64_raznoe_dyry_021",
    "examples": [
     "сколько будет два в десятой",
     "два в десятой степени",
@@ -144655,8 +144598,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_023",
-   "topic": "qa_gen_64_raznoe_dyry_023",
+   "id": "qa_gen_64_raznoe_dyry_022",
+   "topic": "qa_gen_64_raznoe_dyry_022",
    "examples": [
     "напиши без ошибок слово корова",
     "напиши слово корова",
@@ -144673,8 +144616,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_024",
-   "topic": "qa_gen_64_raznoe_dyry_024",
+   "id": "qa_gen_64_raznoe_dyry_023",
+   "topic": "qa_gen_64_raznoe_dyry_023",
    "examples": [
     "повтори слово огурец",
     "скажи огурец",
@@ -144691,8 +144634,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_025",
-   "topic": "qa_gen_64_raznoe_dyry_025",
+   "id": "qa_gen_64_raznoe_dyry_024",
+   "topic": "qa_gen_64_raznoe_dyry_024",
    "examples": [
     "придумай слово",
     "придумай новое слово",
@@ -144709,8 +144652,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_026",
-   "topic": "qa_gen_64_raznoe_dyry_026",
+   "id": "qa_gen_64_raznoe_dyry_025",
+   "topic": "qa_gen_64_raznoe_dyry_025",
    "examples": [
     "на каком языке говорят в бразилии",
     "какой язык в бразилии",
@@ -144727,8 +144670,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_027",
-   "topic": "qa_gen_64_raznoe_dyry_027",
+   "id": "qa_gen_64_raznoe_dyry_026",
+   "topic": "qa_gen_64_raznoe_dyry_026",
    "examples": [
     "кто премьер-министр казахстана",
     "а премьер",
@@ -144745,8 +144688,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_028",
-   "topic": "qa_gen_64_raznoe_dyry_028",
+   "id": "qa_gen_64_raznoe_dyry_027",
+   "topic": "qa_gen_64_raznoe_dyry_027",
    "examples": [
     "в каком году независимость казахстана",
     "независимость казахстана когда"
@@ -144762,8 +144705,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_028_f1",
-   "topic": "qa_gen_64_raznoe_dyry_028_f1",
+   "id": "qa_gen_64_raznoe_dyry_027_f1",
+   "topic": "qa_gen_64_raznoe_dyry_027_f1",
    "examples": [
     "а столица когда переехала",
     "когда столицу перенесли",
@@ -144778,12 +144721,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_028"
+    "qa_gen_64_raznoe_dyry_027"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_028_f2",
-   "topic": "qa_gen_64_raznoe_dyry_028_f2",
+   "id": "qa_gen_64_raznoe_dyry_027_f2",
+   "topic": "qa_gen_64_raznoe_dyry_027_f2",
    "examples": [
     "а почему перенесли",
     "зачем перенесли столицу"
@@ -144797,12 +144740,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_028_f1"
+    "qa_gen_64_raznoe_dyry_027_f1"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_029",
-   "topic": "qa_gen_64_raznoe_dyry_029",
+   "id": "qa_gen_64_raznoe_dyry_028",
+   "topic": "qa_gen_64_raznoe_dyry_028",
    "examples": [
     "что празднуют 16 декабря",
     "16 декабря какой праздник",
@@ -144819,8 +144762,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_030",
-   "topic": "qa_gen_64_raznoe_dyry_030",
+   "id": "qa_gen_64_raznoe_dyry_029",
+   "topic": "qa_gen_64_raznoe_dyry_029",
    "examples": [
     "сколько лет астане",
     "астане сколько лет",
@@ -144837,8 +144780,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_031",
-   "topic": "qa_gen_64_raznoe_dyry_031",
+   "id": "qa_gen_64_raznoe_dyry_030",
+   "topic": "qa_gen_64_raznoe_dyry_030",
    "examples": [
     "Сколько людей в Казахстане?",
     "население казахстана",
@@ -144855,8 +144798,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_031_f1",
-   "topic": "qa_gen_64_raznoe_dyry_031_f1",
+   "id": "qa_gen_64_raznoe_dyry_030_f1",
+   "topic": "qa_gen_64_raznoe_dyry_030_f1",
    "examples": [
     "а в астане",
     "а в астане сколько",
@@ -144871,12 +144814,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_031"
+    "qa_gen_64_raznoe_dyry_030"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_031_f2",
-   "topic": "qa_gen_64_raznoe_dyry_031_f2",
+   "id": "qa_gen_64_raznoe_dyry_030_f2",
+   "topic": "qa_gen_64_raznoe_dyry_030_f2",
    "examples": [
     "а в алматы",
     "а в алмате"
@@ -144890,12 +144833,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_031_f1"
+    "qa_gen_64_raznoe_dyry_030_f1"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_032",
-   "topic": "qa_gen_64_raznoe_dyry_032",
+   "id": "qa_gen_64_raznoe_dyry_031",
+   "topic": "qa_gen_64_raznoe_dyry_031",
    "examples": [
     "кто написал абай жолы",
     "абай жолы кто автор"
@@ -144911,8 +144854,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_033",
-   "topic": "qa_gen_64_raznoe_dyry_033",
+   "id": "qa_gen_64_raznoe_dyry_032",
+   "topic": "qa_gen_64_raznoe_dyry_032",
    "examples": [
     "что такое блокчейн",
     "блокчейн это что",
@@ -144929,8 +144872,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_034",
-   "topic": "qa_gen_64_raznoe_dyry_034",
+   "id": "qa_gen_64_raznoe_dyry_033",
+   "topic": "qa_gen_64_raznoe_dyry_033",
    "examples": [
     "что такое криптовалюта",
     "криптовалюта это что",
@@ -144947,8 +144890,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_035",
-   "topic": "qa_gen_64_raznoe_dyry_035",
+   "id": "qa_gen_64_raznoe_dyry_034",
+   "topic": "qa_gen_64_raznoe_dyry_034",
    "examples": [
     "что такое аудит, если просто?",
     "объясни что такое аудит"
@@ -144964,8 +144907,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_035_f1",
-   "topic": "qa_gen_64_raznoe_dyry_035_f1",
+   "id": "qa_gen_64_raznoe_dyry_034_f1",
+   "topic": "qa_gen_64_raznoe_dyry_034_f1",
    "examples": [
     "а бухучёт",
     "а бухгалтерский учёт что такое",
@@ -144980,12 +144923,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_035"
+    "qa_gen_64_raznoe_dyry_034"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_036",
-   "topic": "qa_gen_64_raznoe_dyry_036",
+   "id": "qa_gen_64_raznoe_dyry_035",
+   "topic": "qa_gen_64_raznoe_dyry_035",
    "examples": [
     "что такое ЕНТ",
     "ЕНТ это что",
@@ -145002,8 +144945,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_036_f1",
-   "topic": "qa_gen_64_raznoe_dyry_036_f1",
+   "id": "qa_gen_64_raznoe_dyry_035_f1",
+   "topic": "qa_gen_64_raznoe_dyry_035_f1",
    "examples": [
     "сколько баллов набрала",
     "а ты сколько набрала",
@@ -145018,12 +144961,12 @@
    "source_kind": "generated",
    "file": "hall_qa_gen_64_raznoe_dyry.txt",
    "after": [
-    "qa_gen_64_raznoe_dyry_036"
+    "qa_gen_64_raznoe_dyry_035"
    ]
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_037",
-   "topic": "qa_gen_64_raznoe_dyry_037",
+   "id": "qa_gen_64_raznoe_dyry_036",
+   "topic": "qa_gen_64_raznoe_dyry_036",
    "examples": [
     "что такое грант",
     "грант это что",
@@ -145040,8 +144983,8 @@
    "file": "hall_qa_gen_64_raznoe_dyry.txt"
   },
   {
-   "id": "qa_gen_64_raznoe_dyry_038",
-   "topic": "qa_gen_64_raznoe_dyry_038",
+   "id": "qa_gen_64_raznoe_dyry_037",
+   "topic": "qa_gen_64_raznoe_dyry_037",
    "examples": [
     "что такое налог",
     "налог это что"
@@ -162737,7 +162680,7 @@
    "topic": "qa_gen_79_tsepochki_utochneniy_003",
    "examples": [
     "Какой твой любимый фильм?",
-    "Какое кино любишь больше всего?",
+    "Какой фильм пересматриваешь?",
     "Какой фильм самый любимый?",
     "лучший фильм для тебя"
    ],
