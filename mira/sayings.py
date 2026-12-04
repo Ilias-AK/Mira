@@ -98,6 +98,8 @@ def capital(question: str) -> str | None:
     if not m:
         return None
     country = m.group(1).strip()
+    if re.match(r"израил|палестин|тайван|косов", country):
+        return "не помню, честно"   # спорные столицы: без политики
     for pattern, city in CAPITALS:
         if re.match(pattern, country):
             if city in CAPITAL_HARD:

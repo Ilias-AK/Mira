@@ -393,7 +393,8 @@ class HallFixes(unittest.TestCase):
                   "кто победил на выборах в курултай?": "bank:kurultai_2026"}
         for q, route in routes.items():
             self.assertEqual(self.ask(q)[0].route, route, q)
-        self.assertIn("маслихат", self.ask("ты голосовала на выборах?")[0].text)
+        vote = self.ask("ты голосовала на выборах?")[0].text.lower()
+        self.assertTrue("не скажу" in vote or "тайна" in vote, vote)   # без подробностей о своём голосовании (04.12)
 
     def test_event_dates_and_dilnaz(self):
         routes = {"когда Казахстан получил независимость?": "bank:date_independence",
